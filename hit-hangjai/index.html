@@ -1,0 +1,287 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A hit hangjai</title>
+<meta name="claude:search" content="Kereshető énekeskönyv: A hit hangjai mind a 774 éneke kottával. Énekszámra, címre vagy a szöveg egy részletére keresve megnyílik az ének teljes kottája, versszakokkal, nagyítható. Tárgymutató szerinti böngészés, kedvencek, előző–következő ének. Hymnal, songbook, sheet music finder.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121012);--ink:light-dark(#1b1416,#efe9ea);--mute:light-dark(#6d6265,#a89ea1);
+--wine:light-dark(#6e1a2c,#4a1220);--wine2:light-dark(#8f2a3f,#7a2238);--gold:light-dark(#c8962e,#e0b04a);
+--line:light-dark(#e8e1e2,#2c2629);--card:light-dark(#faf7f7,#1b1719);--paper:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+header{background:var(--wine);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:20px}
+header h1{font:700 clamp(30px,6vw,46px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 4px;cursor:pointer}
+header p{margin:0 0 16px;color:#f1d9de;font-size:15px}
+.sb{display:flex;gap:8px;position:relative}
+#q{flex:1;font:500 18px Inter,system-ui,sans-serif;padding:14px 46px 14px 16px;border-radius:12px;border:2px solid transparent;background:#fff;color:#1b1416;outline:none}
+#q:focus{border-color:var(--gold)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;font-size:22px;color:#8a7d80;cursor:pointer;border-radius:8px}
+.tabs{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:600 14px Inter,sans-serif;color:#f6e6e9;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#2a1a08}
+main{padding-block:18px 60px}
+.meta{color:var(--mute);font-size:14px;margin:4px 0 10px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li a{display:flex;gap:14px;align-items:baseline;padding:12px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:48px}
+ul.list li a:hover,ul.list li a:focus-visible{background:var(--card);outline:none}
+.num{flex:none;width:3.2em;text-align:right;font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--wine2)}
+.tt{flex:1;font-size:17px}
+.tt small{display:block;color:var(--mute);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt mark{background:light-dark(#f7e3a8,#5a4512);color:inherit;border-radius:3px}
+.st{color:var(--gold);font-size:14px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+.topics button{text-align:left;font:15px/1.3 Inter,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;min-height:48px}
+.th{font:700 19px "Libre Caslon Text",Georgia,serif;color:var(--wine2);margin:22px 0 10px}
+.topics+.topics{margin-top:8px}
+.topics button b{color:var(--wine2);flex:none}
+.topics button span.c{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
+.big{font:700 22px "Libre Caslon Text",Georgia,serif;margin:6px 0 12px}
+/* song view */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:focus-visible,#q:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.on{background:var(--gold);color:#2a1a08;border-color:var(--gold)}
+.sp{flex:1}
+@media(max-width:460px){.lbl{display:none}.bar .btn{padding:0 12px}}
+.songhead{display:flex;align-items:baseline;gap:14px;margin:16px 0 10px}
+.songhead .n{font:700 40px/1 "Libre Caslon Text",Georgia,serif;color:var(--wine2)}
+.songhead h2{font:700 clamp(22px,4.5vw,32px)/1.15 "Libre Caslon Text",Georgia,serif;margin:0}
+.sv{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sheet{margin:0 auto}
+.sheet img{display:block;width:100%;height:auto;background:var(--paper);border-radius:6px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+:root[data-theme=dark] .sheet img{filter:invert(.9) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sheet img{filter:invert(.9) hue-rotate(180deg)}}
+.ph{background:var(--card);border-radius:6px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.nav2{display:flex;gap:8px;margin-top:14px}
+.nav2 .btn{flex:1}
+.empty{padding:30px 0;color:var(--mute)}
+.load{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.load i{display:block;height:100%;background:var(--wine2);width:0}
+
+</style>
+
+<div id="app">
+<header class="pad"><div class="wrap">
+  <h1 id="home">A hit hangjai</h1>
+  <p>Mind a 774 ének kottával. Keress számra, címre vagy szövegrészletre.</p>
+  <form class="sb" id="f" autocomplete="off">
+    <input id="q" type="search" inputmode="search" placeholder="Pl. 387 vagy „Jézus, világ”" aria-label="Keresés">
+    <button type="button" id="clr" aria-label="Törlés" hidden>×</button>
+  </form>
+  <div class="tabs" role="toolbar">
+    <button id="t-all" aria-pressed="true">Összes ének</button>
+    <button id="t-top" aria-pressed="false">Tárgymutató</button>
+    <button id="t-fav" aria-pressed="false">Kedvencek</button>
+    <button id="t-rec" aria-pressed="false">Legutóbbiak</button>
+  </div>
+</div></header>
+<main class="pad"><div class="wrap" id="view"><p class="empty">Betöltés…</p></div></main>
+</div>
+
+<div id="song" hidden>
+  <div class="bar pad"><div class="wrap">
+    <button class="btn" id="back" aria-label="Vissza a kereséshez">←<span class="lbl"> Keresés</span></button>
+    <button class="btn" id="prev" aria-label="Előző ének">‹</button>
+    <button class="btn" id="next" aria-label="Következő ének">›</button>
+    <span class="sp"></span>
+    <button class="btn" id="zo" aria-label="Kicsinyítés">A−</button>
+    <button class="btn" id="zi" aria-label="Nagyítás">A+</button>
+    <button class="btn" id="fav" aria-label="Kedvencekhez">☆</button>
+  </div></div>
+  <main class="pad"><div class="wrap">
+    <div class="songhead"><span class="n" id="sn"></span><h2 id="st"></h2></div>
+    <div class="sv"><div class="sheet" id="sheet"></div></div>
+    <div class="nav2"><button class="btn" id="prev2">‹ Előző</button><button class="btn" id="next2">Következő ›</button></div>
+  </div></main>
+</div>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const squash=s=>norm(s).replace(/[^a-z0-9]/g,'');
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let songs=[],byNum=new Map(),topics=[],lyr=null,lyrSq=null,lyrLoading=null;
+let tab='all',curTopic=null,cur=null,zoom=ls.get('hh-zoom',100);
+let favs=new Set(ls.get('hh-fav',[])),recent=ls.get('hh-rec',[]);
+
+async function boot(){
+  const r=await fetch('enekek.json');const d=await r.json();
+  songs=d.songs;topics=d.topics;
+  for(const s of songs){s.k=norm(s.t);byNum.set(s.n,s)}
+  route();
+}
+
+function loadLyrics(){
+  if(!lyrLoading)lyrLoading=fetch('szoveg.json').then(r=>r.json()).then(d=>{
+    lyr=d;lyrSq={};for(const k in d)lyrSq[k]=squash(d[k]);
+    if(!$('app').hidden)renderList();
+  }).catch(()=>{});
+  return lyrLoading;
+}
+
+/* ---------- list views ---------- */
+function row(s,extra=''){
+  return `<li><a href="#${s.n}"><span class="num">${s.n}.</span><span class="tt">${extra||esc(s.t)}${s.s?' <span class="st" title="Közös a BGyÉ-vel">✶</span>':''}</span></a></li>`;
+}
+function hl(t,q){
+  const nt=norm(t),i=nt.indexOf(q);
+  if(i<0||!q)return esc(t);
+  return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));
+}
+function snippet(n,qs){
+  const raw=lyr[n];if(!raw)return'';
+  const lines=raw.split('\n');
+  for(const l of lines){if(squash(l).includes(qs))return l.replace(/\s+/g,' ').trim()}
+  return '';
+}
+function search(qRaw){
+  const q=norm(qRaw.trim()),qs=squash(qRaw);
+  const out=[];
+  if(/^\d+$/.test(q)){
+    const n=+q;
+    if(byNum.has(n))out.push([0,byNum.get(n),'']);
+    for(const s of songs)if(s.n!==n&&String(s.n).startsWith(q))out.push([1,s,'']);
+    return out;
+  }
+  const seen=new Set();
+  for(const s of songs){
+    if(s.k.startsWith(q)){out.push([0,s,hl(s.t,q)]);seen.add(s.n)}
+  }
+  for(const s of songs){
+    if(!seen.has(s.n)&&(s.k.includes(q)||squash(s.t).includes(qs))){out.push([1,s,hl(s.t,q)]);seen.add(s.n)}
+  }
+  if(qs.length>=4){
+    if(!lyr){loadLyrics();out.push([9,null,'']);}
+    else for(const s of songs){
+      if(!seen.has(s.n)&&lyrSq[s.n]&&lyrSq[s.n].includes(qs)){
+        out.push([2,s,esc(s.t)+'<small>…'+esc(snippet(s.n,qs))+'…</small>']);
+      }
+    }
+  }
+  return out;
+}
+function renderList(){
+  const v=$('view'),q=$('q').value;
+  $('clr').hidden=!q;
+  if(q.trim()){
+    const res=search(q),loading=res.some(r=>r[0]===9),list=res.filter(r=>r[1]);
+    v.innerHTML=`<p class="meta">${list.length} találat${loading?' · szövegben is keresek…':''}</p>`+
+      (list.length?`<ul class="list">${list.slice(0,300).map(r=>row(r[1],r[2])).join('')}</ul>`:(loading?'':'<p class="empty">Nincs találat. Próbáld a cím elejét vagy egy szövegrészt.</p>'));
+    return;
+  }
+  for(const t of ['all','top','fav','rec'])$('t-'+t).setAttribute('aria-pressed',tab===t);
+  if(tab==='all'){
+    v.innerHTML=`<p class="meta">774 ének, ábécérendben. ✶ = közös a Baptista Gyülekezeti Énekeskönyvvel.</p><ul class="list">${songs.map(s=>row(s)).join('')}</ul>`;
+  }else if(tab==='top'){
+    if(curTopic){
+      const t=topics[curTopic-1];
+      v.innerHTML=`<button class="btn" id="tback">← Tárgymutató</button><h3 class="big">${esc(t.code)}. ${esc(t.name)}</h3><ul class="list">${t.songs.filter(n=>byNum.has(n)).sort((a,b)=>a-b).map(n=>row(byNum.get(n))).join('')}</ul>`;
+      $('tback').onclick=()=>{curTopic=null;renderList()};
+    }else{
+      v.innerHTML=topics.map((t,i)=>t.songs.length?`<button data-i="${i+1}"><b>${esc(t.code)}.</b><span>${esc(t.name)}</span><span class="c">${t.songs.length}</span></button>`:`</div><h3 class="th">${esc(t.code)}. ${esc(t.name)}</h3><div class="topics">`).join('').replace(/^/,'<div class="topics">')+'</div>';
+      v.innerHTML=v.innerHTML.replace(/<div class="topics"><\/div>/g,'');
+      v.querySelectorAll('.topics button').forEach(b=>b.onclick=()=>{curTopic=+b.dataset.i;renderList();scrollTo(0,0)});
+    }
+  }else if(tab==='fav'){
+    const l=[...favs].sort((a,b)=>a-b).map(n=>byNum.get(n)).filter(Boolean);
+    v.innerHTML=l.length?`<ul class="list">${l.map(s=>row(s)).join('')}</ul>`:'<p class="empty">Még nincs kedvenc. Egy ének megnyitásakor a ☆ gombbal jelölheted meg.</p>';
+  }else{
+    const l=recent.map(n=>byNum.get(n)).filter(Boolean);
+    v.innerHTML=l.length?`<ul class="list">${l.map(s=>row(s)).join('')}</ul>`:'<p class="empty">Itt jelennek meg a legutóbb megnyitott énekek.</p>';
+  }
+}
+
+/* ---------- sheet loading (chunked binary, Range when supported) ---------- */
+const chunkCache=new Map(),urlCache=new Map();
+async function getPart(p){
+  const [c,o,l]=p,key=c+':'+o;
+  if(urlCache.has(key))return urlCache.get(key);
+  const url=`kotta/k${String(c).padStart(2,'0')}.webp`;
+  let buf;
+  if(chunkCache.has(c)){buf=(await chunkCache.get(c)).slice(o,o+l)}
+  else{
+    let r=null;
+    try{r=await fetch(url,{headers:{Range:`bytes=${o}-${o+l-1}`}})}catch(e){}
+    if(r&&r.status===206){buf=await r.arrayBuffer()}
+    else{
+      const pr=(r&&r.ok?r.arrayBuffer():fetch(url).then(x=>x.arrayBuffer()));
+      chunkCache.set(c,pr);buf=(await pr).slice(o,o+l);
+    }
+  }
+  const u=URL.createObjectURL(new Blob([buf],{type:'image/webp'}));
+  urlCache.set(key,u);return u;
+}
+
+let wl=null;
+async function wake(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
+
+async function openSong(n){
+  const s=byNum.get(n);if(!s){location.hash='';return}
+  cur=s;
+  $('app').hidden=true;$('song').hidden=false;
+  $('sn').textContent=s.n+'.';$('st').textContent=s.t;
+  document.title=`${s.n}. ${s.t} – A hit hangjai`;
+  $('fav').textContent=favs.has(n)?'★':'☆';$('fav').classList.toggle('on',favs.has(n));
+  const idx=songs.indexOf(s);
+  for(const id of ['prev','prev2'])$(id).disabled=idx===0;
+  for(const id of ['next','next2'])$(id).disabled=idx===songs.length-1;
+  applyZoom();
+  const sh=$('sheet');
+  sh.innerHTML=s.i.map((p,k)=>`<div class="ph" id="ph${k}" style="aspect-ratio:${p[3]}/${p[4]}">Kotta betöltése…</div>`).join('');
+  scrollTo(0,0);
+  recent=[n,...recent.filter(x=>x!==n)].slice(0,30);ls.set('hh-rec',recent);
+  wake();
+  s.i.forEach(async(p,k)=>{
+    try{
+      const u=await getPart(p);
+      if(cur!==s)return;
+      const img=new Image();img.src=u;img.alt=`${s.n}. ${s.t} – kotta ${k+1}. rész`;img.width=p[3];img.height=p[4];
+      $('ph'+k)?.replaceWith(img);
+    }catch(e){const el=$('ph'+k);if(el)el.textContent='Nem sikerült betölteni. Frissítsd az oldalt.'}
+  });
+  // előtöltés: szomszédok
+  for(const d of [1,-1]){const o=songs[idx+d];if(o)o.i.forEach(p=>getPart(p).catch(()=>{}))}
+}
+function applyZoom(){const sh=$('sheet');sh.style.width=zoom+'%';sh.style.maxWidth=zoom>100?'none':'820px';ls.set('hh-zoom',zoom)}
+
+function route(){
+  const h=location.hash.slice(1);
+  if(/^\d+$/.test(h)&&byNum.has(+h)){openSong(+h)}
+  else{$('song').hidden=true;$('app').hidden=false;document.title='A hit hangjai';renderList()}
+}
+
+/* ---------- events ---------- */
+addEventListener('hashchange',route);
+$('q').addEventListener('input',()=>{renderList();const q=$('q').value;if(squash(q).length>=4&&!/^\d+$/.test(q.trim()))loadLyrics()});
+$('f').addEventListener('submit',e=>{e.preventDefault();const res=search($('q').value).filter(r=>r[1]);if(res.length){$('q').blur();location.hash=res[0][1].n}});
+$('clr').onclick=()=>{$('q').value='';renderList();$('q').focus()};
+$('home').onclick=()=>{$('q').value='';tab='all';curTopic=null;location.hash='';renderList()};
+for(const t of ['all','top','fav','rec'])$('t-'+t).onclick=()=>{tab=t;curTopic=null;$('q').value='';renderList()};
+$('back').onclick=()=>{location.hash=''};
+const step=d=>{const i=songs.indexOf(cur)+d;if(songs[i])location.hash=songs[i].n};
+$('prev').onclick=$('prev2').onclick=()=>step(-1);
+$('next').onclick=$('next2').onclick=()=>step(1);
+$('zi').onclick=()=>{zoom=Math.min(250,zoom+25);applyZoom()};
+$('zo').onclick=()=>{zoom=Math.max(50,zoom-25);applyZoom()};
+$('fav').onclick=()=>{const n=cur.n;favs.has(n)?favs.delete(n):favs.add(n);ls.set('hh-fav',[...favs]);$('fav').textContent=favs.has(n)?'★':'☆';$('fav').classList.toggle('on',favs.has(n))};
+addEventListener('keydown',e=>{
+  if($('song').hidden||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key==='Escape')location.hash='';
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('song').hidden)wake()});
+
+boot().catch(()=>{$('view').innerHTML='<p class="empty">Az énekjegyzék nem töltődött be. Frissítsd az oldalt.</p>'});
+}
+</script>
