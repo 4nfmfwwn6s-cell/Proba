@@ -1,0 +1,2423 @@
+{
+ "szekciok": [
+  {
+   "cim": "Szövetségi vezetőség",
+   "csoportok": [
+    {
+     "cim": "A Szövetség vezetősége és irodája",
+     "kartyak": [
+      {
+       "cim": "Szövetségi iroda:",
+       "sorok": [
+        "Oradea 410050, str. Gen. H. M. Berthelot nr. 5, jud. Bihor Tel./Fax: 0259 415424, Mob: 0735 500007 E-mail: iroda@rmbgysz.ro"
+       ]
+      },
+      {
+       "cim": "Elnök: dr. Borzási Pál",
+       "sorok": [
+        "Pericei 457265, str. Bisericii nr. 414, jud. Sălaj E-mail: palborzasi@gmail.com"
+       ]
+      },
+      {
+       "cim": "Főtitkár: Rajna Ottó",
+       "sorok": [
+        "Turda 401167, str. Gelu nr. 5, jud. Cluj E-mail: rainaotto@gmail.com"
+       ]
+      },
+      {
+       "cim": "Titkárhelyettes: Szabó László",
+       "sorok": [
+        "Oradea 410174, str. Moldovei nr. 14, bl. Pb 4, Ap. 5, jud. Bihor E-mail: lacitaylor@gmail.com"
+       ]
+      },
+      {
+       "cim": "Pasztorális alelnök: Szűcs Sándor",
+       "sorok": [
+        "Beius 415200, str. Arinilor nr. 1/A, jud. Bihor E-mail: sanyitundi@gmail.com"
+       ]
+      },
+      {
+       "cim": "Kommunikációs alelnök: Kiss Lehel",
+       "sorok": [
+        "Tarcea 417570, nr. 83, jud. Bihor E-mail: 1h5i3d6@gmail.com"
+       ]
+      },
+      {
+       "cim": "Oktatási alelnök: dr. Veress Ernő",
+       "sorok": [
+        "Borla 457046, str. Trandafirilor nr. 4, jud. Sălaj E-mail: ernover@gmail.com"
+       ]
+      },
+      {
+       "cim": "Missziói alelnök: Fazakas György",
+       "sorok": [
+        "Arad 310262, str. Steagului nr. 3, jud. Arad E-mail: fazakasgy@yahoo.com"
+       ]
+      },
+      {
+       "cim": "Nőszövetség elnöke: Kiss Judit",
+       "sorok": [
+        "Diosig 417235, str. Borsecului nr. 42, jud. Bihor E-mail: jkiss69@gmail.com",
+        "A Nőszövetség bankszámlaszáma:",
+        "RO51BTRLRONCRT0T0B5C801"
+       ]
+      },
+      {
+       "cim": "Ifjúsági Szövetség elnöke: Budai Dániel",
+       "sorok": [
+        "Braşov 500223, str. Toamnei nr. 14, jud. Braşov E-mail: budaibaltazar@gmail.com",
+        "Az Ifjúsági Szövetség bankszámlaszáma:",
+        "RO71 RNCB 0032 0153 5589 0041"
+       ]
+      },
+      {
+       "cim": "Vasárnapi Iskolai Szövetség elnöke: dr. Balla Annamaria",
+       "sorok": [
+        "E-mail: ballaanna.ro@gmail.com",
+        "A Vasárnapi Iskolai Szövetség bankszámlaszáma:",
+        "RO66 RNCB 0032 0153 5589 0034"
+       ]
+      },
+      {
+       "cim": "Ének-zenei Bizottság elnöke: Kiss Lehel",
+       "sorok": [
+        "Tarcea 417570, nr. 83, jud. Bihor E-mail: 1h5i3d6@gmail.com"
+       ]
+      },
+      {
+       "cim": "Történelmi Bizottság elnöke: Kiss Lehel",
+       "sorok": [
+        "Tarcea 417570, nr. 83, jud. Bihor E-mail: 1h5i3d6@gmail.com"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cim": "Nagyváradi missziókerület",
+   "csoportok": [
+    {
+     "cim": "Vezetőség",
+     "kartyak": [
+      {
+       "cim": "A missziókerület vezetősége",
+       "sorok": [
+        "Elnök: Szűcs Sándor",
+        "Alelnök: Kiss Lehel",
+        "Titkár: Szabó László",
+        "Pénztáros: Albert István Zsolt",
+        "Tagok: Boros Róbert",
+        "Kiss Zoltán",
+        "Veress Efraim",
+        "A missziókerület székhelye: Oradea 410050, str. Gen. H. M. Berthelot nr. 5, jud. Bihor Tel./Fax: 0259 415424"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Bihar megye (Judeţul Bihor)",
+     "kartyak": [
+      {
+       "cim": "NAGYVÁRAD 1. sz. (Belváros)",
+       "helyek": [
+        {
+         "nev": "Hegyközcsatár Cetariu",
+         "cim": "417165, str. Mare nr. 57, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: dr. Giorgiov Adrián, Oradea 410155, str. Branului nr. 2V4, jud. Bihor E-mail: adriang777@gmail.com",
+        "Lp.: Budai Lajos Dániel, Oradea 410051, str. I.C. Bratianu nr. 4, jud. Bihor E-mail: lajevo@gmail.com"
+       ],
+       "cim_cim": "Oradea 410051, str. Al. Ştrandului nr. 10, jud. Bihor Tel./Fax: 0259 411479, E-mail: hbc1oﬃce@gmail.com"
+      },
+      {
+       "cim": "Nagyvárad-Roma Gyülekezet",
+       "fo": "NAGYVÁRAD 1. sz. (Belváros)",
+       "sorok": [
+        "Lp.: Kajcza János, Oradea 410546, str. Clujului nr. 186, jud. Bihor E-mail: kajczajanos@yahoo.com"
+       ],
+       "cim_cim": "Oradea 410546, str. Clujului nr. 186, jud. Bihor"
+      },
+      {
+       "cim": "NAGYVÁRAD-ROGÉRIUSZ",
+       "sorok": [
+        "Lp.: Szabó László, Oradea 410174, str. Moldovei nr. 14, Bl. Pb 4, Ap. 5, jud. Bihor E-mail: lacitaylor@gmail.com"
+       ],
+       "cim_cim": "Oradea 410365, str. Podului nr. 29, jud. Bihor Tel./Fax: 0359 199855, E-mail: church@rhbc.ro"
+      },
+      {
+       "cim": "NAGYVÁRAD-BETLEHEM",
+       "helyek": [
+        {
+         "nev": "Hegyközújlak",
+         "cim": "Uileacu de Munte 417172, str. Felszeg nr. 4, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Pap Márk, Oradea 410477, str. Beiuşului nr. 2/a, jud. Bihor E-mail: mark.pap@emanuel.ro"
+       ],
+       "cim_cim": "Oradea 410477, str. Beiuşului nr. 2/a, jud. Bihor"
+      },
+      {
+       "cim": "BIHARPÜSPÖKI",
+       "helyek": [
+        {
+         "nev": "Hegyközszáldobágy",
+         "cim": "Săldăbagiu de Munte 417167, str. Mare nr. 29, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Papp Dezső, Oradea 410143, str. Apelor nr. 45, jud. Bihor E-mail: papp.dezso@gmail.com"
+       ],
+       "cim_cim": "Oradea 410140, str. Matei Corvin nr. 111, jud. Bihor"
+      },
+      {
+       "cim": "Biharszentjános",
+       "fo": "BIHARPÜSPÖKI",
+       "sorok": [
+        "Ügyintéző lp.: Veress Efraim, Sălard 417450, str. Principală nr. 565, jud. Bihor E-mail: vefraim@gmail.com"
+       ],
+       "cim_cim": "Sântion 417078, nr. 48, jud. Bihor"
+      },
+      {
+       "cim": "NAGYSZALONTA",
+       "helyek": [
+        {
+         "nev": "Mezőbaj",
+         "cim": "Boiu 417196, nr. 129, jud. Bihor"
+        },
+        {
+         "nev": "Tenke",
+         "cim": "Tinca 417595, str. Crişan nr. 1a, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Kelemen Szabolcs Dénes, Salonta 415500, str. Iancu de Hunedoara nr. 25, jud. Bihor E-mail: kszabi7@gmail.com"
+       ],
+       "cim_cim": "Salonta 415500, str. Oradiei nr. 6, jud. Bihor"
+      },
+      {
+       "cim": "BELÉNYES",
+       "helyek": [
+        {
+         "nev": "Várasfenes",
+         "cim": "Finiş 417265, nr. 480, jud. Bihor"
+        },
+        {
+         "nev": "Körösjánosfalva",
+         "cim": "Ioaniş 417268, com. Finiş, nr. 59/a, jud. Bihor"
+        },
+        {
+         "nev": "Köröstárkány",
+         "cim": "Tărcaia 417575, nr. 84, jud. Bihor"
+        },
+        {
+         "nev": "Kisnyégerfalva",
+         "cim": "Grădinari 417252, com. Drăgăneşti, nr. 96, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Szűcs Sándor, Beius, 415200, str. Arinilor nr. 1/a, jud. Bihor E-mail: sanyitundi@gmail.com"
+       ],
+       "cim_cim": "Beiuş 415200, str. Vasile Lucaciu nr. 27/a, jud. Bihor"
+      },
+      {
+       "cim": "MAGYARREMETE",
+       "sorok": [
+        "Ügyintéző lp.: Péter István, Békés 5630, Asztalos u., 21/1, Békés Vármegye (Magyarország), E-mail: petr_eniko@yahoo.com"
+       ],
+       "cim_cim": "Remetea 417410, str. Principală nr. 76, jud. Bihor"
+      },
+      {
+       "cim": "Gyanta",
+       "fo": "MAGYARREMETE",
+       "sorok": [
+        "Ügyintéző lp.: Elekes József, Oradea 410143, str. Lírai nr. 9, jud. Bihor E-mail: elekesjozseflp@gmail.com"
+       ],
+       "cim_cim": "Ginta 417131, str. Domb nr. 118, jud. Bihor"
+      },
+      {
+       "cim": "FUGYI",
+       "helyek": [
+        {
+         "nev": "Mezőtelki (roma gyül.)",
+         "cim": "Telechiu 417608, nr. 76, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Bányai János, Oradea 410104, str. Iuliu Maniu nr.11, ap.4, jud. Bihor E-mail: janos_banyai@yahoo.com"
+       ],
+       "cim_cim": "Fughiu 417364, nr. 191, jud. Bihor"
+      },
+      {
+       "cim": "Pósalaka",
+       "fo": "FUGYI",
+       "helyek": [
+        {
+         "nev": "Örvénd",
+         "cim": "Urvind 417317, nr. 53, jud. Bihor"
+        },
+        {
+         "nev": "Síter",
+         "cim": "Şişterea 417168, str. Köz nr. 215, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: János Levente, Com. Oşorhei, Sat. Fughiu 417364, str. 4, nr. 46, jud. Bihor E-mail: janoslevi@gmail.com"
+       ],
+       "cim_cim": "Poşoloaca 417588, com. Tileagd nr.135, jud. Bihor"
+      },
+      {
+       "cim": "ÉLESD",
+       "helyek": [
+        {
+         "nev": "Pusztaújlak",
+         "cim": "Uileacu de Criş 417591, str. Mare nr. 23, jud. Bihor"
+        },
+        {
+         "nev": "Köröskisjenő",
+         "cim": "Ineu 417295, nr. 14, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Ügyintéző lp.: Albert István Zsolt, Tămăşeu 417056, nr. 303, jud. Bihor E-mail: albertizs@gmail.com"
+       ],
+       "cim_cim": "Aleşd, 415100, str. Avram Iancu nr. 21, jud. Bihor"
+      },
+      {
+       "cim": "BIHAR",
+       "helyek": [
+        {
+         "nev": "Bihar (roma gyül.)",
+         "cim": "Sălardului nr. 14, jud. Bihor"
+        },
+        {
+         "nev": "Hegyközkovácsi",
+         "cim": "Cauaceu 417051, str. Mare nr. 72, jud. Bihor"
+        },
+        {
+         "nev": "Paptamási",
+         "cim": "Tămăşeu 417056, str. Băii nr. 315, jud. Bihor"
+        },
+        {
+         "nev": "Nyüved",
+         "cim": "Niuved 417052, str. Mare nr. 108, jud. Bihor"
+        },
+        {
+         "nev": "Pelbárthida (roma gyül.)",
+         "cim": "Parhida 417053, nr. 7a, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Albert István Zsolt, Tămăşeu 417056, nr. 303, jud. Bihor E-mail: albertizs@gmail.com",
+        "Lp.: Moroz Tamás, Biharia 417050, str. Trandafirilor nr. 66, jud. Bihor E-mail: moroztamas@yahoo.com"
+       ],
+       "cim_cim": "Biharia 417050, str. Arany János nr. 38, jud. Bihor"
+      },
+      {
+       "cim": "BIHARDIÓSZEG",
+       "helyek": [
+        {
+         "nev": "Asszonyvására",
+         "cim": "Târguşor 417177, nr. 239, jud. Bihor"
+        },
+        {
+         "nev": "Biharfélegyháza",
+         "cim": "Roşiori 417238, nr. 197, jud. Bihor"
+        },
+        {
+         "nev": "Kágya",
+         "cim": "Cadea 417436, nr. 132, jud. Bihor"
+        },
+        {
+         "nev": "Csokaly",
+         "cim": "Ciocaia 417437, nr. 168, jud. Bihor"
+        },
+        {
+         "nev": "Biharfélegyháza (roma gyül.)",
+         "cim": "Roşiori 417238, nr. 507, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Kiss Zoltán, str. Borsecului, nr. 42, Diosig 417235, jud. Bihor E-mail: zkisss@gmail.com"
+       ],
+       "cim_cim": "Diosig 417235, str. Livezilor nr. 110, jud. Bihor"
+      },
+      {
+       "cim": "ÉRTARCSA",
+       "helyek": [
+        {
+         "nev": "Gálospetri",
+         "cim": "Galoşpetreu 417572, str. Körtvélyesi nr. 441, jud. Bihor"
+        },
+        {
+         "nev": "Székelyhíd",
+         "cim": "Săcuieni 417435, str. Crişana nr. 17, jud. Bihor"
+        },
+        {
+         "nev": "Szalacs",
+         "cim": "Sălacea 417445, str. Kossuth nr. 233, jud. Bihor"
+        },
+        {
+         "nev": "Székelyhíd (roma gyül.)",
+         "cim": "Săcuieni 417435,nr. 468, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Kiss Lehel - Tarcea 417570, nr. 83, jud. Bihor E-mail: 1h5i3d6@gmail.com"
+       ],
+       "cim_cim": "Tarcea 417570, str. Temető nr. 280, jud. Bihor"
+      },
+      {
+       "cim": "Ottomány",
+       "fo": "ÉRTARCSA",
+       "helyek": [
+        {
+         "nev": "Kiskereki",
+         "cim": "Cherechiu 417175, nr. 255, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Szabó András, Valea lui Mihai 415700, str. Calea Revolutiei, nr. 77, jud. Bihor E-mail: szaboandras2000@gmail.com"
+       ],
+       "cim_cim": "Otomani 417446, str. Patakszér nr. 108, Jud. Bihor"
+      },
+      {
+       "cim": "ÉRMIHÁLYFALVA",
+       "helyek": [
+        {
+         "nev": "Érendréd",
+         "cim": "Andrid 447010, str. Virág nr. 526, jud. Satu Mare"
+        },
+        {
+         "nev": "Érsemjén",
+         "cim": "Şimian 417545, str. Principală nr. 167, jud. Bihor"
+        },
+        {
+         "nev": "Érkenéz (roma gyül.)",
+         "cim": "Voivozi 417547, str. Principală nr. 318, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Ügyintéző lp. Bálint Pál, Oradea 410515, str. Mărăşeşti nr. 5, jud. Bihor E-mail: balintpalibi@gmail.com"
+       ],
+       "cim_cim": "Valea lui Mihai 415700, str. Kölcsey Ferenc nr. 5, jud. Bihor"
+      },
+      {
+       "cim": "Nagykároly",
+       "fo": "ÉRMIHÁLYFALVA",
+       "sorok": [
+        "Missziómunkás: Oláh Elemér, Carei 445100, str. Vasile Lucaciu, nr. 21, jud. Satu Mare E-mail: elemerrobert@gmail.com"
+       ],
+       "cim_cim": "Carei 445100, str. 1 Decembrie 1918, nr. 12, jud. Satu Mare"
+      },
+      {
+       "cim": "Érkörtvélyes I. (roma gyül.)",
+       "fo": "ÉRMIHÁLYFALVA",
+       "helyek": [
+        {
+         "nev": "Érmihályfalva (roma gyül.)",
+         "cim": "Valea lui Mihai 415700, str. Salcâmului nr. 17, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Filep Szilárd - 417435 Săcueni, str. Libertăţii nr. 4, Z4, Sc A, Ap. 3, jud. Bihor E-mail: filszilard@gmail.com"
+       ],
+       "cim_cim": "Curtuişeni 417225, nr. 286, jud. Bihor"
+      },
+      {
+       "cim": "Érkeserű (Cheşereu)",
+       "fo": "ÉRMIHÁLYFALVA",
+       "helyek": [
+        {
+         "nev": "Érselénd (roma gyül.)",
+         "cim": "Şilindru 417546, jud. Bihor"
+        },
+        {
+         "nev": "Gálospetri (roma gyül.)",
+         "cim": "Galoşpetreu 417572, jud. Bihor"
+        },
+        {
+         "nev": "Asszonyvására (roma gyül.)",
+         "cim": "Târguşor 417177, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Papp László, 415700 Valea lui Mihai, str. Hunyadi János nr. 32, jud. Bihor E-mail: laszlo.papp71@gmail.com"
+       ],
+       "cim_cim": "417176, str. Principală, nr. 340, jud. Bihor"
+      },
+      {
+       "cim": "Érkörtvélyes II. (roma gyül.)",
+       "fo": "ÉRMIHÁLYFALVA",
+       "helyek": [
+        {
+         "nev": "Szaniszló (roma gyül.)",
+         "cim": "Sanislău 447260, nr. 656, jud. Satu Mare"
+        },
+        {
+         "nev": "Ottomány (roma gyül.)",
+         "cim": "Otomani 417446, nr. 81/A, jud. Bihor"
+        },
+        {
+         "nev": "Mezőfény (roma gyül.)",
+         "cim": "Foieni 447135, nr. 580/B, jud. Satu Mare"
+        }
+       ],
+       "sorok": [
+        "Lp.: Izsó István - Tarcea 417570, nr. 273, jud. Bihor E-mail: izsoistvan93@gmail.com"
+       ],
+       "cim_cim": "Curtuişeni 417225, nr. 824, jud. Bihor"
+      },
+      {
+       "cim": "MARGITTA",
+       "helyek": [
+        {
+         "nev": "Tóti",
+         "cim": "Tăuteu 417580, str. Principală nr. 101, jud. Bihor"
+        },
+        {
+         "nev": "Bogyoszló",
+         "cim": "Buduslău 417105, str. Albiş nr. 3, jud. Bihor"
+        },
+        {
+         "nev": "Apátkeresztúr",
+         "cim": "Crestur 417016, str. Mare nr. 90, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Kapcsolattartó személy: Szabó Róbert, diakónus – Marghita 415300, str. Constructorilor, nr. 14, jud. Bihor E-mail: szaborobertlajos@gmail.com"
+       ],
+       "cim_cim": "Marghita 415300, str. Ady Endre, nr. 1/b, jud. Bihor"
+      },
+      {
+       "cim": "ÉRSZŐLLŐS",
+       "helyek": [
+        {
+         "nev": "Magyarkéc",
+         "cim": "Cheţ 415301, str. Principală nr. 16, jud. Bihor"
+        },
+        {
+         "nev": "Magyarkéc (roma gyül.)",
+         "cim": "Cheţ 415301, str. Burga nr. 513, jud. Bihor"
+        },
+        {
+         "nev": "Albis",
+         "cim": "Albiş 417106, nr. 245/A, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Kelemen J. Sándor - Viişoara 417625, nr. 59, jud. Bihor E-mail: sandorkel@gmail.com",
+        "Missziómunkás: Ferenczi Béla, Viişoara 417625, nr. 285, jud. Bihor"
+       ],
+       "cim_cim": "Viişoara 417625, nr. 60, jud. Bihor"
+      },
+      {
+       "cim": "Érkőrös",
+       "fo": "ÉRSZŐLLŐS",
+       "helyek": [
+        {
+         "nev": "Szilágypér (roma gyül.)",
+         "cim": "Pir 447245, jud. Satu Mare"
+        },
+        {
+         "nev": "Tasnád (roma gyül.)",
+         "cim": "Tăşnad 445300, jud. Satu Mare"
+        },
+        {
+         "nev": "Pele",
+         "cim": "Becheni 447281, jud. Satu Mare"
+        },
+        {
+         "nev": "Érkávás (roma misszióállomás)",
+         "cim": "Cauaş 447085, nr. 258, jud. Satu Mare"
+        }
+       ],
+       "sorok": [
+        "Lp.: Gombos Miklós, Viișoara 417625, nr. 245, jud. Bihor E-mail: gombos_m@yahoo.com"
+       ],
+       "cim_cim": "Chereuşa 447271, nr. 140, jud. Satu Mare"
+      },
+      {
+       "cim": "SZALÁRD",
+       "helyek": [
+        {
+         "nev": "Poklostelek",
+         "cim": "Pocluşa de Barcău 417184, nr. 144, jud. Bihor"
+        },
+        {
+         "nev": "Szentjobb",
+         "cim": "Sâniob 417192, nr. 47, jud. Bihor"
+        },
+        {
+         "nev": "Szalárd (roma gyül.)",
+         "cim": "Sălard 417450, nr. 783, jud. Bihor"
+        },
+        {
+         "nev": "Micske",
+         "cim": "Mişca 417183, str. Principală nr. 238, jud. Bihor"
+        },
+        {
+         "nev": "Hegyközszentmiklós (roma gyül.)",
+         "cim": "Sânnicolau de Munte 417441, nr. 165, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Veress Efraim, Sălard 417450, str. Principală nr. 565, jud. Bihor E-mail: vefraim@gmail.com"
+       ],
+       "cim_cim": "Sălard 417450, nr. 546, jud. Bihor"
+      },
+      {
+       "cim": "Filadelfia Idősek Otthona (misszióállomás)",
+       "fo": "SZALÁRD",
+       "sorok": [
+        "Lp.: Kiss Zoltán, str. Borsecului, nr. 42, Diosig 417235, jud. Bihor E-mail: zkisss@gmail.com"
+       ],
+       "cim_cim": "Sălard 417450, nr. 547-548, jud. Bihor"
+      },
+      {
+       "cim": "HEGYKÖZSZENTIMRE",
+       "sorok": [
+        "Lp.: Papp Dezső, Oradea 410143, str. Apelor nr. 45, jud. Bihor E-mail: papp.dezso@gmail.com"
+       ],
+       "cim_cim": "Sântimreu 417452, str. Papsikátor nr. 33, jud. Bihor"
+      }
+     ]
+    },
+    {
+     "cim": "Arad megye (Judeţul Arad)",
+     "kartyak": [
+      {
+       "cim": "ARAD I.",
+       "helyek": [
+        {
+         "nev": "Pécska",
+         "cim": "Pecica 317235, str. 119 nr. 2, jud. Arad"
+        }
+       ],
+       "sorok": [
+        "Lp.: Szabó Sándor, Arad 310190, str. Toporaş nr. 11/a, jud. Arad E-mail: sandor.szabo.ocsi@gmail.com"
+       ],
+       "cim_cim": "Arad 310085, str. Vârful cu dor nr. 35, jud. Arad"
+      },
+      {
+       "cim": "ARAD II.",
+       "helyek": [
+        {
+         "nev": "Angyalkút",
+         "cim": "Fântânele 317120, nr. 185, jud. Arad"
+        },
+        {
+         "nev": "Nagyzerind",
+         "cim": "Zerind 317420, nr. 8, jud. Arad"
+        }
+       ],
+       "sorok": [
+        "Lp.: Fazakas György, Arad 310262, str. Steagului nr. 3, jud. Arad E-mail: fazakasgy@yahoo.com"
+       ],
+       "cim_cim": "Arad 310262, str. Steagului nr. 3, jud. Arad"
+      },
+      {
+       "cim": "FEKETEGYARMAT",
+       "helyek": [
+        {
+         "nev": "Ágya",
+         "cim": "Adea 317301, str. Principală nr. 149, jud. Arad"
+        },
+        {
+         "nev": "Erdőhegy",
+         "cim": "Chişineu Criş 310255, str. Ana Ipătescu nr. 14, jud. Arad"
+        }
+       ],
+       "sorok": [
+        "Gyülekezeti vén: Fodor Barnabás, Adea 317301, str. Principală nr. 393, jud. Arad, E-mail: fodorbarnabas1957@gmail.com"
+       ],
+       "cim_cim": "Iermata Neagră 317421, nr. 161, jud. Arad"
+      }
+     ]
+    },
+    {
+     "cim": "Temes megye (Judeţul Timiş)",
+     "kartyak": [
+      {
+       "cim": "TEMESVÁR",
+       "helyek": [
+        {
+         "nev": "Krassófűzes",
+         "cim": "Fizeş 327031, nr. 483/a, jud. Caraş-Severin"
+        },
+        {
+         "nev": "Ötvösd (misszióállomás)",
+         "cim": "Otvești 307358, nr. 190, jud. Timiș"
+        }
+       ],
+       "sorok": [
+        "Lp.: Boros Róbert, Timişoara 300207, str. Drubeta nr. 6, jud. Timiș E-mail: erboros@gmail.com"
+       ],
+       "cim_cim": "Timişoara 300207, str. Drubeta nr. 6, jud. Timiș"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cim": "Szilágysági missziókerület",
+   "csoportok": [
+    {
+     "cim": "Vezetőség",
+     "kartyak": [
+      {
+       "cim": "A missziókerület vezetősége",
+       "sorok": [
+        "Elnök: János Csaba",
+        "Alelnök: dr. Borzási Pál",
+        "Pénztáros: dr. Veress Ernő",
+        "Tagok: Szabó Szilárd",
+        "Nagy István",
+        "Székely Béla Dániel"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Szilágy megye (Judeţul Sălaj)",
+     "kartyak": [
+      {
+       "cim": "ZILAH",
+       "helyek": [
+        {
+         "nev": "Szilágygörcsön",
+         "cim": "Gârceiu 457107, nr. 45, jud. Sălaj"
+        },
+        {
+         "nev": "Szilágycseh",
+         "cim": "Cehu Silvaniei 455100, str. Gheorghe Pop de Basesti nr. 13, jud. Sălaj"
+        },
+        {
+         "nev": "Egrespatak",
+         "cim": "Aghireş 457246, nr. 185, jud Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Nagy Ferencz, Zalău 450033, str. Nicolae Bălcescu nr. 2, jud. Sălaj E-mail: nagyferencz@gmail.com"
+       ],
+       "cim_cim": "Zalău 450033, str. Nicolae Bălcescu nr. 2, jud. Sălaj"
+      },
+      {
+       "cim": "SZILÁGYSZENTKIRÁLY",
+       "helyek": [
+        {
+         "nev": "Kisdoba",
+         "cim": "Doba 457122, str. Mică 79, jud. Sălaj"
+        },
+        {
+         "nev": "Vérvölgy",
+         "cim": "Verveghiu 457126, nr. 97, jud. Sălaj"
+        },
+        {
+         "nev": "Nagymon",
+         "cim": "Naimon 457123, jud. Sălaj"
+        },
+        {
+         "nev": "Szamosardó",
+         "cim": "Arduzel 437356, nr. 49/a, jud. Maramureş"
+        },
+        {
+         "nev": "Bősháza",
+         "cim": "Biuşa 457037, nr.18, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Sebestyén László, Sâncraiu Silvaniei 457124, nr. 56, com. Dobrin, jud. Sălaj, E-mail: lacisebestyen@yahoo.com"
+       ],
+       "cim_cim": "Sâncraiu Silvaniei 457124, nr. 56, jud. Sălaj"
+      },
+      {
+       "cim": "SZILÁGYBALLA",
+       "helyek": [
+        {
+         "nev": "Magyargoroszló",
+         "cim": "Guruslău 457169, nr. 60, com. Hereclean"
+        },
+        {
+         "nev": "Szilágypanit",
+         "cim": "Panic 457171, nr. 85, jud. Sălaj"
+        },
+        {
+         "nev": "Diósad",
+         "cim": "Dioşod 457168, nr. 516, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: dr. Veress Ernő, Borla 457046, str. Trandafirilor nr. 4, com. Bocşa, jud. Sălaj, E-mail: ernover@gmail.com"
+       ],
+       "cim_cim": "Borla 457046, str. Trandafirilor nr. 4, com. Bocşa, jud. Sălaj"
+      },
+      {
+       "cim": "SZILÁGYSÁMSON",
+       "helyek": [
+        {
+         "nev": "Mocsolya",
+         "cim": "Valea Pomilor 457326, nr. 200, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Zsemlye Alfréd - Şamşud 457325, str. Mare nr. 270, jud. Sălaj E-mail: alfredzsemlye@gmail.com"
+       ],
+       "cim_cim": "Şamşud 457325, str. Mare nr. 269, jud. Sălaj"
+      },
+      {
+       "cim": "Bályok",
+       "fo": "SZILÁGYSÁMSON",
+       "sorok": [
+        "Lp.: Gergely Pál, Camăr 457060, str. Orbán nr. 430, jud. Sălaj E-mail: palgergely@yahoo.com"
+       ],
+       "cim_cim": "Balc 417040, str. Primăverii nr. 31, jud. Bihor"
+      },
+      {
+       "cim": "SZILÁGYERKED",
+       "sorok": [
+        "Lp.: Molnár Ottó-Róbert, Archid 457081, str. Principală, nr. 160, jud. Sălaj E-mail: omolnar@yahoo.com"
+       ],
+       "cim_cim": "Archid 457081, str. Principală, nr. 160, jud. Sălaj"
+      },
+      {
+       "cim": "SARMASÁG",
+       "helyek": [
+        {
+         "nev": "Sarmaság (roma gyül.)",
+         "cim": "Şărmăşag 457330, nr. Pomilor 16. jud. Sălaj"
+        },
+        {
+         "nev": "Érszakácsi (missziállomás)",
+         "cim": "Săcăşeni 447275, str. Principală nr. 128, jud. Satu Mare"
+        },
+        {
+         "nev": "Szilágykövesd",
+         "cim": "Chieşd 457070, nr. 45, jud. Sălaj"
+        },
+        {
+         "nev": "Selymesilosva",
+         "cim": "Ilişua 457331, str. Alszeg 185, jud. Sălaj"
+        },
+        {
+         "nev": "Szilágylompért (roma misszióállomás)",
+         "cim": "Lompirt 457332, str. Széldomb 186/A, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Székely Béla Dániel, Şărmăşag 457330, str. Teilor nr. 29, jud. Sălaj E-mail: beladaniel81@yahoo.com"
+       ],
+       "cim_cim": "Şărmăşag 457330, str. Teilor nr. 2, jud. Sălaj"
+      },
+      {
+       "cim": "KRASZNA",
+       "helyek": [
+        {
+         "nev": "Krasznahorvát",
+         "cim": "Horoatu Crasnei 457185, nr. 433, jud. Sălaj"
+        },
+        {
+         "nev": "Ráton",
+         "cim": "Ratin 457088, nr. 146, jud. Sălaj"
+        },
+        {
+         "nev": "Magyarkecel",
+         "cim": "Meseşenii de Jos 457245, nr. 166, jud. Sălaj"
+        },
+        {
+         "nev": "Kraszna (roma gyül.)",
+         "cim": "Crasna 457085, Erdőszél nr. 1260, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Meghívott lp.: Király Márk, Crasna 457085, str. Meşteşugarilor nr. 594, jud. Sălaj E-mail: markkiraly39@gmail.com",
+        "Lp. dr. Borzási István, Crasna 457085, str. Panoramei nr. 284, jud. Sălaj E-mail: iborzasi@emanuel.ro"
+       ],
+       "cim_cim": "Crasna 457085, str. Veche 613, jud. Sălaj"
+      },
+      {
+       "cim": "SZILÁGYPERECSEN",
+       "helyek": [
+        {
+         "nev": "Varsolc",
+         "cim": "Vârşolţ 457355, str. Florilor nr. 122, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: dr. Borzási Pál, Pericei 457265, str. Bisericii nr. 414, jud. Sălaj E-mail: palborzasi@gmail.com"
+       ],
+       "cim_cim": "Pericei 457265, str. Bisericii nr. 412, jud. Sălaj"
+      },
+      {
+       "cim": "SZILÁGYNAGYFALU",
+       "helyek": [
+        {
+         "nev": "Szilágyborzás",
+         "cim": "Bozieş 457263, str. Mare nr. 32, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Nagy István, Nuşfalău 457260, str. Alszeg nr. 10, jud. Sălaj E-mail: nagyistvan67@yahoo.com"
+       ],
+       "cim_cim": "Nuşfalău 457260, str. Arany János tér nr. 9, jud. Sălaj"
+      },
+      {
+       "cim": "SZILÁGYBAGOS",
+       "helyek": [
+        {
+         "nev": "Szilágysomlyó",
+         "cim": "Şimleul Silvaniei 455300, str. Cuza Vodă nr. 12, jud. Sălaj"
+        },
+        {
+         "nev": "Szilágysomlyó (roma gyül.)",
+         "cim": "Simleu Silvaniei 455300, str. Partizanilor, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Pap Benjámin Roland, Boghiş 457262, nr. 450, jud. Sălaj E-mail: beny.pap96@gmail.com",
+        "Missziómunkás (roma gyül.): Szekrényes Pál ny.lp. Şimleul Silvaniei 455300, str. Sucevei nr. 6, jud. Sălaj E-mail: palibidam@gmail.com"
+       ],
+       "cim_cim": "Boghiş 457262, nr. 450, jud. Sălaj"
+      },
+      {
+       "cim": "KÉMER",
+       "helyek": [
+        {
+         "nev": "Lecsmér",
+         "cim": "Leşmir 457231, nr. 128, jud. Sălaj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Pardi Félix, Camăr 457060, str. Kankor nr. 749, jud. Sălaj E-mail: fpardi@gmail.com"
+       ],
+       "cim_cim": "Camăr 457060, str. Kankor nr. 768, jud. Sălaj"
+      },
+      {
+       "cim": "IPP",
+       "helyek": [
+        {
+         "nev": "Berettyószéplak",
+         "cim": "Suplacu de Barcău 417535, str. Crinului nr. 14, jud. Bihor"
+        }
+       ],
+       "sorok": [
+        "Lp.: Fekete Csaba, Ip 457210, nr. 226, jud. Sălaj E-mail: csabafek@yahoo.com"
+       ],
+       "cim_cim": "Ip 457210, str. Principală nr. 90, jud. Sălaj"
+      }
+     ]
+    },
+    {
+     "cim": "Máramaros megye (Judeţul Maramureş)",
+     "kartyak": [
+      {
+       "cim": "NAGYBÁNYA",
+       "helyek": [
+        {
+         "nev": "Koltó",
+         "cim": "Coltău 437283, nr. 208, jud. Maramureș"
+        }
+       ],
+       "sorok": [
+        "Lp.: János Csaba, Baia Mare 430284, str. G. Coşbuc 12/a, jud. Maramureș E-mail: janoscsa@gmail.com"
+       ],
+       "cim_cim": "Baia Mare 430284, str. G. Coşbuc 12/a, jud. Maramureș"
+      }
+     ]
+    },
+    {
+     "cim": "Szatmár megye (Judeţul Satu Mare)",
+     "kartyak": [
+      {
+       "cim": "SZATMÁRNÉMETI",
+       "helyek": [
+        {
+         "nev": "Pettyén (misszió állomás)",
+         "cim": "Petin 447234, str. Principală nr. 134, jud. Satu Mare"
+        },
+        {
+         "nev": "Sándorhomok (roma gyül.)",
+         "cim": "Nisipeni 447172, str. Principală nr. 203, jud. Satu Mare"
+        },
+        {
+         "nev": "Ákos (roma gyül.)",
+         "cim": "Acâş 447005, str. Mică nr. 462, jud. Satu Mare"
+        },
+        {
+         "nev": "Szakasz (roma gyül.)",
+         "cim": "Răteşti 447044, str. Gyepes nr. 239, jud. Satu Mare"
+        },
+        {
+         "nev": "Avasújváros",
+         "cim": "Oraşu Nou 447220, str. Mare nr. 260, jud. Satu Mare"
+        },
+        {
+         "nev": "Kőszegremete",
+         "cim": "Remetea Oaşului 447227, str. Hajnal nr. 186, jud. Satu Mare"
+        },
+        {
+         "nev": "Mezőterem (roma gyül.)",
+         "cim": "Tiream 447325, str. Genciului nr. 52, jud. Satu Mare"
+        }
+       ],
+       "sorok": [
+        "Lp.: Szabó Szilárd - Satu Mare 440055, str. P-ţa Eroilor Revoluţiei nr. 9, jud. Satu Mare E-mail: szaboszilard7@gmail.com",
+        "Missziómunkás: Fogarasi Dezső, Acâș 447005, str. Nouă nr. 2, jud. Satu Mare"
+       ],
+       "cim_cim": "Satu Mare 440055, str. P-ţa Eroilor Revoluţiei nr. 9, jud. Satu Mare"
+      },
+      {
+       "cim": "HADAD",
+       "helyek": [
+        {
+         "nev": "Lele",
+         "cim": "Lelei 447157, str. Principală nr. 17, jud. Satu Mare"
+        },
+        {
+         "nev": "Szekerestanya",
+         "cim": "Sechereşa 447296, nr. 37, jud. Satu Mare"
+        }
+       ],
+       "sorok": [
+        "Lp.: Balog Ferenc, Hodod 447155, str. Akácos nr. 292, jud. Satu Mare E-mail: fr.balog@yahoo.com"
+       ],
+       "cim_cim": "Hodod 447155, nr. 291, jud. Satu Mare"
+      },
+      {
+       "cim": "HADADNÁDASD",
+       "helyek": [
+        {
+         "nev": "Szér",
+         "cim": "Ser 447063, str. Bisericii nr. 162, jud. Satu Mare"
+        },
+        {
+         "nev": "Bogdánd",
+         "cim": "Bogdand 447060, nr. 324, jud. Satu Mare"
+        }
+       ],
+       "sorok": [
+        "Ügyintéző lp.: János Csaba, Baia Mare 430284, str. G. Coşbuc 12/a, jud. Maramureș E-mail: janoscsa@gmail.com"
+       ],
+       "cim_cim": "Nadişu Hododului 447158, Piaţa Károli Gáspár nr. 7, jud. Satu Mare"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cim": "Kolozsvári missziókerület",
+   "csoportok": [
+    {
+     "cim": "Vezetőség",
+     "kartyak": [
+      {
+       "cim": "A missziókerület vezetősége",
+       "sorok": [
+        "Elnök: Rajna Ottó",
+        "Alelnök: Ferenczi Lajos",
+        "Titkár: Oláh Lajos",
+        "Pénztáros: Tóth Róbert",
+        "A missziókerület székhelye: Cluj-Napoca 400187, str. Gorunului nr. 21, jud. Cluj"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Kolozs megye (Judeţul Cluj)",
+     "kartyak": [
+      {
+       "cim": "KOLOZSVÁR",
+       "helyek": [
+        {
+         "nev": "Nagyenyed",
+         "cim": "Aiud 515200, str. Iuliu Maniu, nr. 52., jud. Alba"
+        },
+        {
+         "nev": "Bágyon",
+         "cim": "Bădeni 407431, str. Principală, nr. 320/b, jud. Cluj"
+        },
+        {
+         "nev": "Kövend",
+         "cim": "Plăieşti 407433, nr. 159, jud. Cluj"
+        }
+       ],
+       "sorok": [
+        "Meghívott lp.: Kiss Máté, Cluj-Napoca 400187, str. Gorunului 21., jud. Cluj E-mail: matthew.kiss98@gmail.com",
+        "Ügyintéző lp.: Rajna Ottó, Turda 401167, str. Gelu nr. 5, jud. Cluj E-mail: rainaotto@gmail.com"
+       ],
+       "cim_cim": "Cluj Napoca 400188, str. Cernavodă nr. 14, jud. Cluj"
+      },
+      {
+       "cim": "KOLOZSVÁR-KŐSZIKLA",
+       "sorok": [
+        "Lp.: Bálint Dávid, Cluj Napoca 400252, str. Cocorilor nr. 38B, jud. Cluj E-mail: balintdavid@yahoo.com"
+       ],
+       "cim_cim": "Cluj Napoca 400289, str. Uliului, nr. 6A, jud. Cluj"
+      },
+      {
+       "cim": "SZAMOSÚJVÁR",
+       "helyek": [
+        {
+         "nev": "Kékes",
+         "cim": "Veresegyháza - Strugureni 427054, nr. 14, com. Chiochiş, jud. Bistriţa-Năsăud"
+        },
+        {
+         "nev": "Magyardécse",
+         "cim": "Cireșoaia 427001, str. Margitai, nr. 36, jud. Bistriţa-Năsăud"
+        }
+       ],
+       "sorok": [
+        "Lp.: dr. Kis-Juhász Vilmos, Cluj-Napoca 400188, str. Lotrului nr. 1, Ap. 1, jud. Cluj, E-mail: kjvilmos@gmail.com"
+       ],
+       "cim_cim": "Gherla 405300, str. Alex. Vlahuţă nr. 2/d, jud. Cluj"
+      },
+      {
+       "cim": "TORDA",
+       "helyek": [
+        {
+         "nev": "Aranyosegerbegy",
+         "cim": "Viişoara 407590, str. Viilor nr. 404, jud. Cluj"
+        },
+        {
+         "nev": "Marosújvár",
+         "cim": "Ocna Mureş 515700, str. Digului nr. 7, jud. Alba"
+        }
+       ],
+       "sorok": [
+        "Lp.: Rajna Ottó, Turda 401167, str. Gelu, nr. 5, jud. Cluj Email: rainaotto@gmail.com"
+       ],
+       "cim_cim": "Turda 401167, str. Gelu. 5, jud. Cluj"
+      },
+      {
+       "cim": "KISKAPUS",
+       "helyek": [
+        {
+         "nev": "Mákófalva",
+         "cim": "Macău 407013, nr. 167, jud. Cluj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Oláh Lajos, Căpuşu Mic 407148, str. Principală, nr. 296, jud. Cluj E-mail: lajosolah@gmail.com"
+       ],
+       "cim_cim": "Căpuşu Mic 407148, str. Principală, nr. 296, jud. Cluj"
+      },
+      {
+       "cim": "MAGYARLÓNA",
+       "helyek": [
+        {
+         "nev": "Méra",
+         "cim": "Mera 407057, nr. 39, jud. Cluj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Pap Lénárd, Luna de Sus 407281, nr. 93-94, jud. Cluj E-mail: paplenardotto@gmail.com"
+       ],
+       "cim_cim": "Luna de Sus 407281, nr. 93-94, jud. Cluj"
+      },
+      {
+       "cim": "BÁNFFYHUNYAD",
+       "helyek": [
+        {
+         "nev": "Kalotaszentkirály",
+         "cim": "Sâncraiu 407515, nr. 91, jud. Cluj"
+        }
+       ],
+       "sorok": [
+        "Lp.: Ferenczi Lajos, Sâncraiu 407515, nr. 126, jud. Cluj E-mail: ferenczilajos@yahoo.com"
+       ],
+       "cim_cim": "Huedin 405400, str. Budai Nagy Antal nr. 7, jud. Cluj"
+      }
+     ]
+    },
+    {
+     "cim": "Beszterce-Naszód megye (Judeţul Bistriţa-Năsăud)",
+     "kartyak": [
+      {
+       "cim": "BESZTERCE",
+       "helyek": [
+        {
+         "nev": "Újős",
+         "cim": "Fântânele 427139, com. Matei, nr. 48/a, jud. Bistriţa-Năsăud"
+        },
+        {
+         "nev": "Cegőtelke",
+         "cim": "Ţigău 427111, nr. 116, jud. Bistriţa-Năsăud"
+        },
+        {
+         "nev": "Magyarberéte",
+         "cim": "Bretea 427308, nr. 117, jud. Bistriţa-Năsăud"
+        },
+        {
+         "nev": "Tacs",
+         "cim": "Tonciu 427089, nr. 36, jud. Bistriţa-Năsăud"
+        }
+       ],
+       "sorok": [
+        "Lp.: Kelemen S. Sándor, Bistriţa 420178, str. Simion Bărnuţiu nr. 2a, jud. Bistriţa-Năsăud E-mail: sa.kelemen@gmail.com"
+       ],
+       "cim_cim": "Bistriţa 420178, str. Simion Bărnuţiu nr. 2a, jud. Bistriţa-Năsăud"
+      }
+     ]
+    },
+    {
+     "cim": "Hunyad megye (Judeţul Hunedoara)",
+     "kartyak": [
+      {
+       "cim": "VAJDAHUNYAD",
+       "helyek": [
+        {
+         "nev": "Lupény",
+         "cim": "Lupeni 335600, str. Ardealului nr. 1, jud. Hunedoara"
+        },
+        {
+         "nev": "Déva",
+         "cim": "Deva 330059, Aleea Poiana Narciselor nr. 4, jud. Hunedoara"
+        }
+       ],
+       "sorok": [
+        "Lp.: Tóth Róbert, Hunedoara 331122, str. Costache Negruzzi nr. 7, jud. Hunedoara, E-mail: tothrobert1@yahoo.com"
+       ],
+       "cim_cim": "Hunedoara 331122, str. Timotei Cipariu nr.14, jud. Hunedoara"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cim": "Székelyföldi missziókerület",
+   "csoportok": [
+    {
+     "cim": "Vezetőség",
+     "kartyak": [
+      {
+       "cim": "A missziókerület vezetősége",
+       "sorok": [
+        "Elnök: Máté Zoltán",
+        "Alelnök: Györfi Elek Tóbiás",
+        "Titkár: Dóczi Tibor",
+        "Pénztáros: Kis Ottó-Károly",
+        "Tag: Mezei Ödön",
+        "A missziókerület székhelye: Hargita Keresztyén Központ, 535800 Vlăhiţa, șos. Ciucului km. 106, jud. Harghita"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Brassó megye (Judeţul Braşov)",
+     "kartyak": [
+      {
+       "cim": "BRASSÓ",
+       "sorok": [
+        "Lp.: Budai Dániel, Braşov 500223, str. Toamnei nr. 14, jud. Brașov E-mail: budaibaltazar@gmail.com"
+       ],
+       "cim_cim": "Braşov 500223, str. Toamnei nr. 14, jud. Brașov"
+      },
+      {
+       "cim": "Pürkerec",
+       "fo": "BRASSÓ",
+       "helyek": [
+        {
+         "nev": "Négyfalu",
+         "cim": "Săcele 505600, str. Al.I. Lapedatu, nr.121, jud. Brașov"
+        }
+       ],
+       "sorok": [
+        "Lp.: Kis Ottó-Károly, Săcele 505600, str. Al.I. Lapedatu, nr.121, jud. Brașov E-mail: ottokis76@gmail.com"
+       ],
+       "cim_cim": "Purcăreni 507222, str. Horea nr. 488, jud. Brașov"
+      }
+     ]
+    },
+    {
+     "cim": "Maros megye (Judeţul Mureş)",
+     "kartyak": [
+      {
+       "cim": "MAROSVÁSÁRHELY",
+       "helyek": [
+        {
+         "nev": "Fintaháza",
+         "cim": "Cinta 547177, com. Crăciuneşti, str. Fő utca nr. 29, jud. Mureș"
+        },
+        {
+         "nev": "Héderfája",
+         "cim": "Idrifaia 547581, str. Principală nr. 172, jud. Mureș"
+        },
+        {
+         "nev": "Radnót",
+         "cim": "Iernut 545100, str. Libertăţii nr. 35, jud. Mureș"
+        }
+       ],
+       "sorok": [
+        "Lp. Bogya Áron: Târgu Mureş 540014, str. Tudor Vladimirescu nr. 50, jud. Mureș E-mail: bogyaron@gmail.com"
+       ],
+       "cim_cim": "Târgu Mureş 540014, str. Tudor Vladimirescu nr. 50, jud. Mureș"
+      },
+      {
+       "cim": "ERDŐSZENTGYÖRGY",
+       "helyek": [
+        {
+         "nev": "Havadtő",
+         "cim": "Viforoasa 547241, nr. 153, jud. Mureș"
+        },
+        {
+         "nev": "Kelementelke",
+         "cim": "Călimăneşti 547237, nr. 186, jud. Mureș"
+        },
+        {
+         "nev": "Gyulakuta",
+         "cim": "Fântânele 547235, str. Izvoarelor (Csorgó) nr. 299, jud. Mureș"
+        }
+       ],
+       "sorok": [
+        "Lp.: Fűrészes-Szálasi Rudolf, Sangeorgiu de Pădure 547535, str. Tărnavei nr. 16, jud. Mureș E-mail: rudolf_fureszes@yahoo.com"
+       ],
+       "cim_cim": "Sângeorgiu de Pădure 547535, str. Şcolii nr. 1, jud. Mureș"
+      },
+      {
+       "cim": "KIBÉD",
+       "helyek": [
+        {
+         "nev": "Szováta",
+         "cim": "Sovata 545500, str. 1 Mai nr. 69, jud. Mureș"
+        },
+        {
+         "nev": "Makfalva (roma gyül.)",
+         "cim": "Ghindari 547265, str. Abodi nr. 435, jud. Mureș"
+        },
+        {
+         "nev": "Székelyvaja (roma gyül.)",
+         "cim": "Văleni 547014, str. Principală nr. 275, jud. Mureș"
+        },
+        {
+         "nev": "Havad (roma gyül.)",
+         "cim": "Neaua 547435, str. Gegesi nr. 28, jud. Mureș"
+        }
+       ],
+       "sorok": [
+        "Lp.: Vajda Miklós, Gorneşti 547280, str. Principală, nr. 177, jud. Mureș E-mail: vajdamiklos57@yahoo.com"
+       ],
+       "cim_cim": "Chibed 547268, str. Principală nr. 181, jud. Mureș"
+      },
+      {
+       "cim": "SZÁSZRÉGEN",
+       "helyek": [
+        {
+         "nev": "Kisfülpös",
+         "cim": "Filpişu Mic 547137, nr. 100, jud. Mureș"
+        },
+        {
+         "nev": "Gernyeszeg",
+         "cim": "Gorneşti 547280, str. Principală, nr. 175, jud. Mureș"
+        },
+        {
+         "nev": "Körtvélyfája",
+         "cim": "Periş 547287, nr. 220, jud. Mureș"
+        },
+        {
+         "nev": "Abafája (roma gyül.)",
+         "cim": "Reghin 545300, str. Semănătorilor nr. 18, jud. Mureș"
+        },
+        {
+         "nev": "Marossárpatak (roma gyül.)",
+         "cim": "Glodeni 547275, str. Temető nr. 554, jud. Mureș"
+        }
+       ],
+       "sorok": [
+        "Lp.: Tóth Attila, Reghin 545300, str. Iernuteni nr. 93/B, jud. Mureş E-mail: gipsey777@yahoo.com"
+       ],
+       "cim_cim": "Reghin 545300, str. Aurel Vlaicu nr. 39, jud. Mureș"
+      },
+      {
+       "cim": "NYÁRÁDMAGYARÓS",
+       "helyek": [
+        {
+         "nev": "Nyárádszereda",
+         "cim": "Miercurea Nirajului 547410, str. Állomás nr. 36, jud. Mureș"
+        }
+       ],
+       "sorok": [
+        "Lp.: Vajda Miklós, Gorneşti 547280, str. Principală, nr. 177, jud. Mureș E-mail: vajdamiklos57@yahoo.com"
+       ],
+       "cim_cim": "Măgherani 547385, str. Főutca nr. 241, jud. Mureș"
+      }
+     ]
+    },
+    {
+     "cim": "Hargita megye (Judeţul Harghita)",
+     "kartyak": [
+      {
+       "cim": "SZÉKELYUDVARHELY",
+       "helyek": [
+        {
+         "nev": "Homoródszentmárton",
+         "cim": "Mărtiniş 537175, str. Principală nr. 92, jud. Harghita"
+        },
+        {
+         "nev": "Homoróddaróc",
+         "cim": "Drăuşeni 507042, str. Principală nr. 141, jud. Braşov"
+        },
+        {
+         "nev": "Homoródalmás",
+         "cim": "Mereşti 537195, str. Zsigmond nr. 203, jud. Harghita"
+        }
+       ],
+       "sorok": [
+        "Lp.: Mezei Ödön, Odorheiu Secuiesc 535600, str. Kuvar nr. 83, jud. Harghita E-mail: odie.mezei@gmail.com"
+       ],
+       "cim_cim": "Odorheiu Secuiesc 535600, str. Kuvar nr. 83, jud. Harghita"
+      },
+      {
+       "cim": "KOROND Roma",
+       "helyek": [
+        {
+         "nev": "Betfalva (roma misszióállomás)",
+         "cim": "Beteşti 537208, jud. Harghita"
+        },
+        {
+         "nev": "Agyagfalva (roma misszióállomás)",
+         "cim": "Lutiţa 537212, jud. Harghita"
+        },
+        {
+         "nev": "Rugonfalva (roma misszióállomás)",
+         "cim": "Rugăneşti 537323, jud. Harghita"
+        },
+        {
+         "nev": "Gagy (roma misszióállomás)",
+         "cim": "Goagiu 537014, jud. Harghita"
+        }
+       ],
+       "sorok": [
+        "Lp.: Gábor Rupi, Corund 537060, str. Principală nr. 1501, jud. Harghita E-mail: rupi.ciganymisszio@gmail.com"
+       ],
+       "cim_cim": "Corund 537060, str: Tanorok nr. 1411, jud. Harghita"
+      },
+      {
+       "cim": "SZÉKELYKERESZTÚR",
+       "helyek": [
+        {
+         "nev": "Szentábrahám és Gagy",
+         "cim": "Avrameşti 537010, nr. 103, jud. Harghita"
+        },
+        {
+         "nev": "Újszékely",
+         "cim": "Secuieni 537290, str. Mică nr. 170, jud. Harghita"
+        },
+        {
+         "nev": "Kisgalambfalva",
+         "cim": "Porumbenii Mici 537216, str. Kovács nr. 62, jud. Harghita"
+        },
+        {
+         "nev": "Szenterzsébet",
+         "cim": "Eliseni 537292, str. Principală nr. 385, jud. Harghita"
+        },
+        {
+         "nev": "Székelymuzsna",
+         "cim": "Mujna 537076, nr. 23, jud. Harghita"
+        },
+        {
+         "nev": "Székelyderzs",
+         "cim": "Dârjiu 537075, nr. 47, jud. Harghita"
+        },
+        {
+         "nev": "Fiatfalva (misszióállomás)",
+         "cim": "Filiaș 535401, jud. Harghita"
+        }
+       ],
+       "sorok": [],
+       "cim_cim": "Cristuru Secuiesc 535400, str. Timafalvi nr. 2, jud. Harghita"
+      },
+      {
+       "cim": "CSÍKSZEREDA",
+       "helyek": [
+        {
+         "nev": "Szentegyháza",
+         "cim": "Vlăhiţa 535800, str. Gyertyánfi Jónás nr. 29, jud. Harghita"
+        }
+       ],
+       "sorok": [
+        "Ügyintéző lp.: Györfi Elek Tóbiás, Baraolt 525100, str. Kossuth Lajos nr. 23, jud. Covasna E-mail: tobiasegy@gmail.com"
+       ],
+       "cim_cim": "Miercurea Ciuc 530170, str. T. Vladimirescu nr. 9, jud. Harghita"
+      },
+      {
+       "cim": "GYERGYÓSZENTMIKLÓS",
+       "helyek": [
+        {
+         "nev": "Gyergyószentmiklós (roma gyül.)",
+         "cim": "Gheorgheni, str. Fabrica de Cărămidă, nr. 99, jud. Harghita"
+        },
+        {
+         "nev": "Maroshévíz",
+         "cim": "Topliţa 535700, str. Nicolae Bălcescu nr. 7/A, jud. Harghita"
+        },
+        {
+         "nev": "Balánbánya",
+         "cim": "Bălani 535200, str. 1 Decembrie nr. 30, jud. Harghita"
+        },
+        {
+         "nev": "Gyergyóalfalu",
+         "cim": "Joseni 537130, jud. Harghita"
+        }
+       ],
+       "sorok": [
+        "Lp.: Baricz Benedek, Gheorgheni 535500, str. Kossuth Lajos, nr. 127, jud. Harghita E-mail: baricz.benedek@gmail.com"
+       ],
+       "cim_cim": "Gheorgheni 535500, str. Testvériség sgt. nr. 7, jud. Harghita"
+      }
+     ]
+    },
+    {
+     "cim": "Kovászna megye (Judeţul Covasna)",
+     "kartyak": [
+      {
+       "cim": "SEPSISZENTGYÖRGY",
+       "helyek": [
+        {
+         "nev": "Sepsibükszád",
+         "cim": "Bixad 527116, nr. 395/a, jud. Covasna"
+        },
+        {
+         "nev": "Csernáton",
+         "cim": "Cernat 527070, nr. 810, jud. Covasna"
+        },
+        {
+         "nev": "Márkosfalva",
+         "cim": "Mărcuşa 527068, str. Dalnic 145, jud. Covasna"
+        },
+        {
+         "nev": "Kézdivásárhely",
+         "cim": "Târgu Secuiesc 525400, str. Curtea 11, nr. 7, jud. Covasna"
+        }
+       ],
+       "sorok": [
+        "Lp.: Dézsi István Sfântu Gheorghe 520080, str. Nagy György nr. 2, jud. Covasna, E-mail: idezsidi@gmail.com"
+       ],
+       "cim_cim": "Sfântu Gheorghe 520080, str. Nagy György nr. 2/A, jud. Covasna"
+      },
+      {
+       "cim": "BARÓT",
+       "helyek": [
+        {
+         "nev": "Ürmös",
+         "cim": "Ormeniş 507150, str. Horea nr. 231, jud. Braşov"
+        },
+        {
+         "nev": "Bibarcfalva",
+         "cim": "Biborţeni 525101, str. Bertalan nr. 157, jud. Covasna"
+        },
+        {
+         "nev": "Bölön",
+         "cim": "Belin 527030, str. Felszeg nr. 708, jud. Covasna"
+        },
+        {
+         "nev": "Nagybacon",
+         "cim": "Băţanii Mari 527020, str. Sepsi nr. 56, jud. Covasna"
+        },
+        {
+         "nev": "Szárazajta",
+         "cim": "Aita Seacă 527016, str. Principală nr. 51, jud. Covasna"
+        },
+        {
+         "nev": "Vargyas",
+         "cim": "Vârghiş 527180, str. Balázs nr. 572, jud. Covasna"
+        },
+        {
+         "nev": "Nagybacon (roma misszió)",
+         "cim": "str. Kertfolyás, nr. 48, jud. Covasna"
+        },
+        {
+         "nev": "Felsőrákos (roma misszió)",
+         "cim": "str. Lok, jud. Covasna"
+        },
+        {
+         "nev": "Vargyas (roma misszió)",
+         "cim": "str. Rét, jud. Covasna"
+        }
+       ],
+       "sorok": [
+        "Lp.: Györfi Elek Tóbiás, Baraolt 525100, str. Kossuth Lajos nr. 23, jud. Covasna E-mail: tobiasegy@gmail.com"
+       ],
+       "cim_cim": "Baraolt 525100, str. Kossuth Lajos nr. 23, jud. Covasna"
+      },
+      {
+       "cim": "KOVÁSZNA",
+       "helyek": [
+        {
+         "nev": "Tamásfalva",
+         "cim": "Tamaşfalău 527193, str. Bisericii nr. 152, jud. Covasna"
+        },
+        {
+         "nev": "Szörcse",
+         "cim": "Surcea 527192, nr. 199, jud. Covasna"
+        },
+        {
+         "nev": "Zabola (roma misszió)",
+         "cim": "Zăbala 527190, jud. Covasna"
+        }
+       ],
+       "sorok": [
+        "Meghívott lp. Bihari Gergely, Covasna 525200, str. Ștefan cel Mare nr. 12, jud. Covasna E-mail: gergely.bihari@emanuel.ro",
+        "Ügyintéző lp.: Kis Ottó-Károly, Săcele 505600, str. Al. I. Lapedatu nr. 121, jud. Braşov E-mail: ottokis76@gmail.com"
+       ],
+       "cim_cim": "Covasna 525200, str. 1 Dec. 1918 nr. 21, jud. Covasna"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cim": "Lelkipásztorok (diákok, nyugalmazottak)",
+   "csoportok": [
+    {
+     "cim": "Lelkipásztori szakos diákok – Másodéves",
+     "kartyak": [
+      {
+       "cim": "Mierluţ Gedeon",
+       "sorok": [
+        "Sălard 417450, nr. 271, jud Bihor E-mail: 12gedi93@gmail.com"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Lelkipásztori szakos diákok – Harmadévesek",
+     "kartyak": [
+      {
+       "cim": "Borzási András-József",
+       "sorok": [
+        "Măgherani 547385, nr. 469, jud. Mureș E-mail: andras.borzasi@emanuel.ro"
+       ]
+      },
+      {
+       "cim": "Gergely Mihai Márk",
+       "sorok": [
+        "Sălard 417450, nr. 694., jud. Bihor E-mail: g_mark46@yahoo.com"
+       ]
+      },
+      {
+       "cim": "Somogyi Dávid",
+       "sorok": [
+        "Crasna 457085, nr. 284, jud. Sălaj E-mail: somogyidavid54@gmail.com"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Lelkipásztori szakos diákok – Negyedéves",
+     "kartyak": [
+      {
+       "cim": "Gyulai Ádám",
+       "sorok": [
+        "Şamşud 457326, nr. 141, jud. Sălaj E-mail: a.gyulaiadam@gmal.com"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Lelkipásztori szolgálatra meghívható",
+     "kartyak": [
+      {
+       "cim": "Dóczi Tibor",
+       "sorok": [
+        "E-mail: tibordoczi@gmail.com"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Nyugalmazott lelkipásztorok",
+     "kartyak": [
+      {
+       "cim": "Bálint Pál",
+       "sorok": [
+        "Oradea 410515, str. Mărăşeşti nr. 5, jud. Bihor E-mail: balintpalibi@gmail.com"
+       ]
+      },
+      {
+       "cim": "Bándi Sándor",
+       "sorok": [
+        "Aghireş 457246, nr. 142, jud. Sălaj"
+       ]
+      },
+      {
+       "cim": "Borzási Gyula",
+       "sorok": [
+        "Braşov 500046, str. Şoimului nr. 18, jud. Braşov E-mail: borzasi.gyula@gmail.com"
+       ]
+      },
+      {
+       "cim": "Borzási István",
+       "sorok": [
+        "Crasna 457085, str. Panoramei nr. 284, jud. Sălaj E-mail: iborzasi@emanuel.ro"
+       ]
+      },
+      {
+       "cim": "Bodor Sándor",
+       "sorok": [
+        "Oradea 410389, str.Milcovului nr.6, Bl.Pb.7. Ap.10, jud. Bihor E-mail: maria_bodor@yahoo.com"
+       ]
+      },
+      {
+       "cim": "Bertalan Péter",
+       "sorok": [
+        "Sfântu Gheorghe 520031, str. Livezii nr. 10, jud. Covasna"
+       ]
+      },
+      {
+       "cim": "Dóczi György",
+       "sorok": [
+        "Chibed, 547268, str. Apródombok nr. 537, jud. Mureș"
+       ]
+      },
+      {
+       "cim": "Elekes József",
+       "sorok": [
+        "Oradea 410143, str. Lírai nr. 9, jud. Bihor E-mail: elekesjozseflp@gmail.com"
+       ]
+      },
+      {
+       "cim": "Gergely Pál",
+       "sorok": [
+        "Camăr 457060, str. Orbán nr. 430, jud. Sălaj E-mail: palgergely@yahoo.com"
+       ]
+      },
+      {
+       "cim": "Király Tibor",
+       "sorok": [
+        "Borla 457046, str. Trandafirilor nr. 31, jud. Sălaj E-mail: kingtli@yahoo.com"
+       ]
+      },
+      {
+       "cim": "Kiss Zoltán",
+       "sorok": [
+        "Diosig 417235, str. Borsecului, nr. 42, jud. Bihor E-mail: zkisss@gmail.com"
+       ]
+      },
+      {
+       "cim": "Kovács Gyula",
+       "sorok": [
+        "Salonta 415500, str. Petőfi Sándor nr. 3, jud. Bihor E-mail: kovacsgyu@gmail.com"
+       ]
+      },
+      {
+       "cim": "Kovács József",
+       "sorok": [
+        "Satu Mare 440057, str. George Enescu nr. 27b, ap. 2, jud. Satu Mare E-mail: kojogi@gmail.com"
+       ]
+      },
+      {
+       "cim": "Máté Miklós",
+       "sorok": [
+        "Cluj Napoca 400685, str. Mehedinţi nr. 82., Bl. S13, ap. 3, jud. Cluj E-mail: matemiklos45@gmail.com"
+       ]
+      },
+      {
+       "cim": "Módi Miklós",
+       "sorok": [
+        "Sâncraiu Silvaniei 457124, nr. 20, jud. Sălaj E-mail: miki_joli@yahoo.com"
+       ]
+      },
+      {
+       "cim": "Papp Dezső",
+       "sorok": [
+        "Oradea 410143, str. Apelor nr. 45, jud. Bihor E-mail: papp.dezso@gmail.com"
+       ]
+      },
+      {
+       "cim": "Szabó Mihály",
+       "sorok": [
+        "Diosig 417235, str. Sucevei nr. 16. E-mail: szabomihaly560213@gmail.com"
+       ]
+      },
+      {
+       "cim": "Szekrényes Pál",
+       "sorok": [
+        "Şimleul Silvaniei 455300, str. Sucevei nr. 6, jud. Sălaj E-mail: palibidam@gmail.com"
+       ]
+      },
+      {
+       "cim": "Szűcs Sándor",
+       "sorok": [
+        "Beius, 415200, str. Arinilor nr. 1/a, jud. Bihor E-mail: sanyitundi@gmail.com"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cim": "Presbiterek, diakónusok, missziómunkások",
+   "csoportok": [
+    {
+     "cim": "Nagyváradi Missziókerület – Presbiterek (gyülekezeti vének)",
+     "kartyak": [
+      {
+       "cim": "Deák Ferenc",
+       "sorok": [
+        "Arad II."
+       ]
+      },
+      {
+       "cim": "Kisded Ernő",
+       "sorok": [
+        "Nagyvárad"
+       ]
+      },
+      {
+       "cim": "Kiss László",
+       "sorok": [
+        "Arad I."
+       ]
+      },
+      {
+       "cim": "Kulcsár József",
+       "sorok": [
+        "Arad II."
+       ]
+      },
+      {
+       "cim": "Nagy Géza",
+       "sorok": [
+        "Temesvár"
+       ]
+      },
+      {
+       "cim": "Nagy Miklós",
+       "sorok": [
+        "Hegyközszentimre"
+       ]
+      },
+      {
+       "cim": "Tóth Miklós",
+       "sorok": [
+        "Élesd"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Nagyváradi Missziókerület – Diakónusok",
+     "kartyak": [
+      {
+       "cim": "Balogh Gábor",
+       "sorok": [
+        "Nagyszalonta"
+       ]
+      },
+      {
+       "cim": "Bunta Ferenc",
+       "sorok": [
+        "Köröstárkány"
+       ]
+      },
+      {
+       "cim": "dr. Buzle Dániel",
+       "sorok": [
+        "Nagyvárad 1.sz."
+       ]
+      },
+      {
+       "cim": "Demjén Attila",
+       "sorok": [
+        "Temesvár"
+       ]
+      },
+      {
+       "cim": "Egyed Ernő",
+       "sorok": [
+        "Várasfenes"
+       ]
+      },
+      {
+       "cim": "Falati Artúr",
+       "sorok": [
+        "Érkőrös"
+       ]
+      },
+      {
+       "cim": "Gyulai József",
+       "sorok": [
+        "Szilágypír"
+       ]
+      },
+      {
+       "cim": "Halász Ferenc",
+       "sorok": [
+        "Nagyvárad 1.sz."
+       ]
+      },
+      {
+       "cim": "Híri János",
+       "sorok": [
+        "Érszőllős"
+       ]
+      },
+      {
+       "cim": "Horváth Ferencz",
+       "sorok": [
+        "Nagyvárad (roma)"
+       ]
+      },
+      {
+       "cim": "Kerekes Endre",
+       "sorok": [
+        "Ottomány"
+       ]
+      },
+      {
+       "cim": "Kovács Elek",
+       "sorok": [
+        "Nagyvárad Betlehem"
+       ]
+      },
+      {
+       "cim": "Lőcse Sándor",
+       "sorok": [
+        "Magyarremete"
+       ]
+      },
+      {
+       "cim": "Nagy Miklós",
+       "sorok": [
+        "Hegyközszentimre"
+       ]
+      },
+      {
+       "cim": "Pop Sándor",
+       "sorok": [
+        "Síter"
+       ]
+      },
+      {
+       "cim": "Rádi Gyula",
+       "sorok": [
+        "Hegyközszentimre"
+       ]
+      },
+      {
+       "cim": "Sorbán Barna",
+       "sorok": [
+        "Örvénd"
+       ]
+      },
+      {
+       "cim": "Szabó Róbert",
+       "sorok": [
+        "Margitta"
+       ]
+      },
+      {
+       "cim": "Szatmári János",
+       "sorok": [
+        "Fugyi"
+       ]
+      },
+      {
+       "cim": "Szűcs Attila",
+       "sorok": [
+        "Nagyvárad 1.sz."
+       ]
+      },
+      {
+       "cim": "Tóth József",
+       "sorok": [
+        "Paptamási"
+       ]
+      },
+      {
+       "cim": "Tóth Zoltán",
+       "sorok": [
+        "Belényes"
+       ]
+      },
+      {
+       "cim": "Tripó István",
+       "sorok": [
+        "Micske"
+       ]
+      },
+      {
+       "cim": "Varga Géza",
+       "sorok": [
+        "Arad II."
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Nagyváradi Missziókerület – Missziómunkások",
+     "kartyak": [
+      {
+       "cim": "Ferenczi Béla",
+       "sorok": [
+        "Érszőllős"
+       ]
+      },
+      {
+       "cim": "Oláh Elemér",
+       "sorok": [
+        "Nagykároly"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Szilágysági Missziókerület – Presbiterek (gyülekezeti vének)",
+     "kartyak": [
+      {
+       "cim": "Balla Béla",
+       "sorok": [
+        "Szilágyperecsen"
+       ]
+      },
+      {
+       "cim": "Borzási Árpád",
+       "sorok": [
+        "Lecsmér"
+       ]
+      },
+      {
+       "cim": "Dimény Ernő",
+       "sorok": [
+        "Kraszna"
+       ]
+      },
+      {
+       "cim": "ifj. Dimény Miklós",
+       "sorok": [
+        "Kraszna"
+       ]
+      },
+      {
+       "cim": "Ivánitzki István",
+       "sorok": [
+        "Szatmárnémeti"
+       ]
+      },
+      {
+       "cim": "Kovács Barna",
+       "sorok": [
+        "Szatmárnémeti"
+       ]
+      },
+      {
+       "cim": "Kulcsár József",
+       "sorok": [
+        "Szilágyperecsen"
+       ]
+      },
+      {
+       "cim": "Nagy György",
+       "sorok": [
+        "Szilágynagyfalu"
+       ]
+      },
+      {
+       "cim": "Nagy-Kasza Lőrinc",
+       "sorok": [
+        "Szatmárnémeti"
+       ]
+      },
+      {
+       "cim": "Nagy-Kasza Zoltán",
+       "sorok": [
+        "Szatmárnémeti"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Szilágysági Missziókerület – Diakónusok",
+     "kartyak": [
+      {
+       "cim": "Csáki Balázs",
+       "sorok": [
+        "Szilágyerked"
+       ]
+      },
+      {
+       "cim": "id. Elekes Sámuel",
+       "sorok": [
+        "Zilah"
+       ]
+      },
+      {
+       "cim": "Gál Bálint",
+       "sorok": [
+        "Szilágyerked"
+       ]
+      },
+      {
+       "cim": "Kabai János",
+       "sorok": [
+        "Szilágynagyfalu"
+       ]
+      },
+      {
+       "cim": "Püsök József",
+       "sorok": [
+        "Zilah"
+       ]
+      },
+      {
+       "cim": "Szilágyi-Benedek Tibor",
+       "sorok": [
+        "Szilágynagyfalu"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Szilágysági Missziókerület – Missziómunkás",
+     "kartyak": [
+      {
+       "cim": "Fogarasi Dezső",
+       "sorok": [
+        "Ákos"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Kolozsvári Missziókerület – Presbiterek (gyülekezeti vének)",
+     "kartyak": [
+      {
+       "cim": "ifj. Boncidai János",
+       "sorok": [
+        "Kalotaszentkirály"
+       ]
+      },
+      {
+       "cim": "Gönczi István",
+       "sorok": [
+        "Szamosújvár"
+       ]
+      },
+      {
+       "cim": "Szilágyi Szabolcs",
+       "sorok": [
+        "Kolozsvár Kőszikla"
+       ]
+      },
+      {
+       "cim": "ifj. Szűcs Attila",
+       "sorok": [
+        "Kolozsvár Kőszikla"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Kolozsvári Missziókerület – Diakónusok",
+     "kartyak": [
+      {
+       "cim": "Lőrinczi Ferenc",
+       "sorok": [
+        "Szamosújvár"
+       ]
+      },
+      {
+       "cim": "Márton András",
+       "sorok": [
+        "Magyarlóna"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Székelyföldi Missziókerület – Presbiterek (gyülekezeti vének)",
+     "kartyak": [
+      {
+       "cim": "Erdő Endre",
+       "sorok": [
+        "Székelyudvarhely"
+       ]
+      },
+      {
+       "cim": "Fejér Sándor",
+       "sorok": [
+        "Kovászna"
+       ]
+      },
+      {
+       "cim": "Gábor Róbert",
+       "sorok": [
+        "Korond"
+       ]
+      },
+      {
+       "cim": "id. Máté Zoltán",
+       "sorok": [
+        "Székelymuzsna"
+       ]
+      },
+      {
+       "cim": "Mezei Sándor",
+       "sorok": [
+        "Nyárádmagyarós"
+       ]
+      },
+      {
+       "cim": "Rusu Sándor",
+       "sorok": [
+        "Gernyeszeg"
+       ]
+      },
+      {
+       "cim": "Sánta József",
+       "sorok": [
+        "Körtvélyfája"
+       ]
+      }
+     ]
+    },
+    {
+     "cim": "Székelyföldi Missziókerület – Diakónusok",
+     "kartyak": [
+      {
+       "cim": "Cséki Barna",
+       "sorok": [
+        "Bibarcfalva"
+       ]
+      },
+      {
+       "cim": "Deák Benjámin",
+       "sorok": [
+        "Gyergyószentmiklós"
+       ]
+      },
+      {
+       "cim": "Erdő Zoltán",
+       "sorok": [
+        "Ürmös"
+       ]
+      },
+      {
+       "cim": "Gábor József",
+       "sorok": [
+        "Korond"
+       ]
+      },
+      {
+       "cim": "Márton Attila",
+       "sorok": [
+        "Gyergyószentmiklós"
+       ]
+      },
+      {
+       "cim": "Pál Ervin",
+       "sorok": [
+        "Homoródszentmárton"
+       ]
+      },
+      {
+       "cim": "Vékás Zsolt",
+       "sorok": [
+        "Kisgalambfalva"
+       ]
+      },
+      {
+       "cim": "Veress Bálint",
+       "sorok": [
+        "Kézdivásárhely"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cim": "Intézmények címei",
+   "csoportok": [
+    {
+     "cim": "Intézmények, táborok, szerkesztőségek",
+     "kartyak": [
+      {
+       "cim": "Romániai Magyar Baptista Gyülekezetek Szövetsége",
+       "sorok": [
+        "Convenţia Bisericilor Creştine Baptiste Maghiare din România",
+        "Oradea 410050, str. Gen.H.M. Berthelot nr. 5, jud. Bihor Tel./Fax: 0259 415424, iroda@rmbgysz.ro, www.rmbgysz.ro",
+        "Cont. BCR. Suc. Oradea, str. Dimitrie Cantemir 2",
+        "RO84 RNCB 0032 0153 5589 0001 LEI",
+        "RO03 RNCB 0032 0153 5589 0004 EUR",
+        "RO57 RNCB 0032 0153 5589 0002 USD",
+        "RO94 RNCB 0032 0153 5589 0015 HUF",
+        "SWIFT: RNCB RO BU",
+        "Cod fiscal: 47 05 934",
+        "Irodavezető: Bernáth Bálint, E-mail: iroda@rmbgysz.ro"
+       ]
+      },
+      {
+       "cim": "Uniunea Bisericilor Creştine Baptiste din România",
+       "sorok": [
+        "Bucureşti 060842, sect. 6, str. Dâmboviţei 9-11. Tel: 021 4300039, 021 4301060, Fax: 0214 302942 E-mail: uniuneabaptista@gmail.com, Cod Fiscal: 49 65 683",
+        "Cont BCR Buc. sect.1: RO85 RNCB 5010 0000 0963 0001",
+        "Casa de pensii a Uniunii – Tel: 021 4300825"
+       ]
+      },
+      {
+       "cim": "Magyarországi Baptista Egyház - Központi Iroda",
+       "sorok": [
+        "1068 Budapest, Benczúr u. 31. www.baptist.hu Tel: +36-1-352 9993, Btf: +36-20-886 0000. Fax: +36-1-352 9707, E-mail: baptist@baptist.hu"
+       ]
+      },
+      {
+       "cim": "BTA Fakultatív Konzultációs Központ",
+       "sorok": [
+        "Oradea 410050, str. Gen. H. M. Berthelot nr. 5 E-mail: teologia.rmbgysz@gmail.com"
+       ]
+      },
+      {
+       "cim": "Institutul Teologic Baptist Bucureşti",
+       "sorok": [
+        "Bucureşti 010251, sect.1, str. Berzei nr. 29 E-mail: secretariat@itb.ro"
+       ]
+      },
+      {
+       "cim": "Baptista Teológiai Akadémia",
+       "sorok": [
+        "1068 Budapest, Benczúr u. 31. Tel: +36-1 342 7534 Mob: +36-20 886 0847, E-mail: bta@bta.hu"
+       ]
+      },
+      {
+       "cim": "Universitatea Emanuel din Oradea",
+       "sorok": [
+        "Oradea 410597, str. Nufărului nr. 87 Tel./Fax: 0259 426692, E-mail: contact@emanuel.ro",
+        "Titkár: Marcela Ţundrea, E-mail: secretariat@emanuel.ro",
+        "Facultatea de Teologie, secretariat: Popovici Mariana E-mail: teologie@emanuel.ro"
+       ]
+      },
+      {
+       "cim": "Nagyváradi „Timóteus” Bibliaiskola",
+       "sorok": [
+        "Oradea 410051, str. Aleea Ştrandului nr. 10, jud. Bihor Mob: 0735 500985, E-mail: bimofbc@gmail.com",
+        "Igazgató: dr. Giorgiov Adrián E-mail: adriang777@gmail.com"
+       ]
+      },
+      {
+       "cim": "Szilágysági Baptista Bibliaiskola",
+       "sorok": [
+        "Borla 457046, str. Crinului nr. 28/A, jud. Sălaj",
+        "Igazgató: dr. Veress Ernő E-mail: ernover@gmail.com"
+       ]
+      },
+      {
+       "cim": "Hargita Keresztyén Tábor – Fundaţia Tabor",
+       "sorok": [
+        "Igazgató: Joó Zoltán",
+        "Kapcsolattartó személy: Joó Erika",
+        "Kuratórium elnöke: Máté Zoltán",
+        "Honlap: www.hargitacamp.ro E-mail: harghitacamp@gmail.com",
+        "Alapítvány adatok: Fundatia Tabor",
+        "Sat Lueta 537140, nr. 1596/BBC, jud. Harghita",
+        "Cod Fiscal: RO30428034",
+        "IBAN: BCR - Agenţia Odorheiu Secuiesc, Jud. Harghita.",
+        "RO89 RNCB 0156 1282 9333 0001 (RON)",
+        "RO62 RNCB 0156 1282 9333 0002 (EUR)",
+        "RO35 RNCB 0156 1282 9333 0003 (USD)",
+        "SWIFT: RNCB RO BU",
+        "GPS koordináták: É-D 46.3210036 / K-Ny 25.5638647",
+        "Szélesség N46 19 15, hosszúság E25 33 49"
+       ]
+      },
+      {
+       "cim": "Sólyomkővári Tábor - Fundaţia Tabăra Creștină Șinteu",
+       "sorok": [
+        "Valea Târnei 417553, nr. 132, com. Sinteu, jud. Bihor",
+        "Igazgató: Módi Tamás, E-mail: solyomkovari.tabor@gmail.com",
+        "Honlap: www.campsinteu.ro",
+        "Kuratórium elnöke: Módi Miklós",
+        "Alapítvány adatok: Fundaţia Tabăra Creștină Șinteu",
+        "Cod Fiscal:RO24191544",
+        "Banca Comerciala Romana",
+        "P-ta Iuliu Maniu nr. 2, Zalău, jud. Sălaj",
+        "RO 31 RNCB 0214 1430 4195 0001 (RON)",
+        "RO 63 RNCB 0214 1430 4195 0007 (EUR)",
+        "RO 74 RNCB 0214 1430 4195 0003 (USD)",
+        "SWIFT: RNCB RO BU",
+        "GPS koordináták: É-D 47.12333 / K-Ny 22.52549",
+        "Szélesség N46 07 23, hosszúság E22 31 31'"
+       ]
+      },
+      {
+       "cim": "Filadelfia Noom Alapítvány - Idősek Otthona",
+       "sorok": [
+        "Sălard 417450, nr. 548, jud. Bihor, Cod Fiscal: 14258752 E-mail: filadelfianoom@gmail.com, Web: www.filadelfianoom.ro",
+        "IBAN (Banca Transilvania): RO19 BTRL RONC RT0P 9698 5901",
+        "Gondnok: Telegdi Imre",
+        "Lelkipásztor: Kiss Zoltán",
+        "Kuratórium elnöke: Dr. Pardi Benjámin Attila"
+       ]
+      },
+      {
+       "cim": "Szeretet szerkesztőség",
+       "sorok": [
+        "Szerkesztő: Gönczi Géza",
+        "Oradea 410050, str. Gen. H. M. Berthelot nr. 5, jud. Bihor Mob: 0735 500009, E-mail: szeretetlap@gmail.com"
+       ]
+      },
+      {
+       "cim": "Harmatcseppek szerkesztőség",
+       "sorok": [
+        "Szerkesztő: Kelemen Krisztina",
+        "Salonta 415500, str. Iancu de Hunedoara nr. 25, jud. Bihor, Mob: 0735 291056, E-mail: harmat.csepp.visz@gmail.com"
+       ]
+      },
+      {
+       "cim": "Eszter szerkesztőség",
+       "sorok": [
+        "Szerkesztő: Borzási Márta",
+        "Crasna 457085, str. Panoramei nr. 284, jud. Sălaj Mob: 0735 500 170, E-mail: martaborzasi@yahoo.com"
+       ]
+      },
+      {
+       "cim": "Békehírnök szerkesztőség",
+       "sorok": [
+        "1068 Budapest, Benczúr u. 31. Mob: +36-20-886 0010 Fax: +36-1-352 9993/103, E-mail: bekehirnok@baptist.hu"
+       ]
+      },
+      {
+       "cim": "Evangéliumi Hírnök szerkesztőség",
+       "sorok": [
+        "1370 Michigan Blvd., Lincoln Park, MI 48146. USA. – Dr. Herjeczki Géza E-mail: herjeczki@yahoo.com www.evangeliumihirnok.net"
+       ]
+      },
+      {
+       "cim": "Szolgatárs szerkesztőség",
+       "sorok": [
+        "1068 Budapest, Benczúr u. 31. Tel: +36 -20-886 0410",
+        "Felelős főszerkesztő: Sinka Csaba, E-mail: szolgatars@gmail.com",
+        "Web: http://szolgatars.hu"
+       ]
+      },
+      {
+       "cim": "ITM iroda",
+       "sorok": [
+        "Oradea 410080, str. Albacului nr. 12, jud. Bihor Tel: 0259 419950, Mob: 0735 500100 E-mail: fundatia.itm@gmail.com"
+       ]
+      },
+      {
+       "cim": "Baptifon iroda (Vodafone, Orange)",
+       "sorok": [
+        "Oradea 410050, str. Gen.H.M. Berthelot nr. 5, jud. Bihor",
+        "Bernáth Bálint, E-mail: ebaptifon@gmail.com"
+       ]
+      },
+      {
+       "cim": "Erdélyi Magyar Baptista Levéltár",
+       "sorok": [
+        "Oradea, 410050, str: Gen.H.M. Berthelot, nr: 5.",
+        "A kutatáshoz előzetes egyeztetés szükséges.",
+        "Nyitvatartás: csütörtökön 14-16 óráig",
+        "Levéltáros: Kelemen Sándor Tomi, ; E-mail: mikesro2002@gmail.com; Web: kelemensandortomi.tk"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

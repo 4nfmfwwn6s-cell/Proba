@@ -1,0 +1,148 @@
+:root {
+  --bg: #f7f3ea;
+  --panel: #fffdf8;
+  --accent: #7a4b2a;
+  --accent-light: #e9dcc8;
+  --text: #2b2118;
+  --muted: #8a7d70;
+  --faint: #cfc6bb;
+  --sunday: #b3261e;
+  --today: #f3c98b;
+  --gold: #9a6a00;
+  --link: #7a4b2a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1814;
+    --panel: #26211c;
+    --accent: #c08a5c;
+    --accent-light: #3a3129;
+    --text: #efe6da;
+    --muted: #a39584;
+    --faint: #5a5047;
+    --sunday: #ff8a80;
+    --today: #6b4a22;
+    --gold: #e0b04a;
+    --link: #e0a877;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  background: #7a4b2a; color: #fff;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+.topbar h1 { margin: 0; font-size: 1.25rem; letter-spacing: .2px; }
+.badge { background: rgba(255,255,255,.2); border-radius: 10px; padding: 2px 8px; font-size: .75rem; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 12px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--accent-light);
+  border-radius: 14px;
+}
+.layout { display: grid; gap: 12px; }
+@media (min-width: 820px) {
+  .layout { grid-template-columns: 360px 1fr; align-items: start; }
+  .calendar { position: sticky; top: 64px; }
+}
+
+/* Naptár */
+.calendar { padding: 10px; }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cal-nav button {
+  width: 40px; height: 40px; border-radius: 10px; border: 0;
+  background: var(--accent-light); font-size: 1.4rem; line-height: 1;
+}
+.cal-nav button:disabled { opacity: .35; cursor: default; }
+.month-label { font-weight: 700; font-size: 1.1rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-grid .dow { text-align: center; font-size: .75rem; color: var(--muted); padding: 4px 0; }
+.cal-grid .dow.sun { color: var(--sunday); }
+.cal-grid button {
+  aspect-ratio: 1 / 1; min-height: 38px; border: 0; border-radius: 10px; background: transparent;
+  font-size: 1rem; position: relative; padding: 0;
+}
+.cal-grid button.sun { color: var(--sunday); }
+.cal-grid button.out { color: var(--faint); }
+.cal-grid button:disabled { color: var(--faint); cursor: default; }
+.cal-grid button.today { background: var(--today); font-weight: 700; }
+.cal-grid button.sel { background: var(--accent); color: #fff; font-weight: 700; }
+.cal-grid button.special::after {
+  content: ""; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px;
+  margin-left: -2.5px; border-radius: 50%; background: var(--sunday);
+}
+.cal-grid button.sel.special::after { background: #fff; }
+.cal-actions { display: flex; gap: 6px; margin-top: 8px; }
+.cal-actions button {
+  flex: 1; border: 0; border-radius: 10px; padding: 9px 4px; background: var(--accent-light); font-size: .9rem;
+}
+.cal-actions button.primary { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* Napi igék */
+.day { padding: 16px 18px 20px; }
+.day h2 { margin: 0; color: var(--accent); font-size: 1.35rem; }
+.day .week { color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.day .holiday { color: var(--sunday); font-weight: 700; font-size: 1.05rem; margin-top: 6px; }
+.day .info { color: var(--muted); font-style: italic; font-size: .9rem; margin-top: 8px; }
+.block { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--accent-light); }
+.block .label { font-size: .75rem; font-weight: 700; letter-spacing: .6px; color: var(--muted); text-transform: uppercase; }
+.block .ref { font-weight: 700; font-size: 1.25rem; margin-top: 4px; }
+.block .title { font-size: 1.1rem; margin-top: 2px; line-height: 1.35; }
+.block .golden { margin-top: 8px; }
+.block .golden b { color: var(--gold); font-size: 1.1rem; }
+.block.sunday { border-top-color: var(--accent); }
+
+/* Címlista */
+.search-bar { padding: 10px; display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 56px; z-index: 4; }
+.search-bar input, .search-bar select {
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--accent-light); border-radius: 10px; padding: 10px 12px;
+}
+.search-bar input { flex: 1 1 240px; min-width: 0; font-size: 16px; }
+.search-bar select { flex: 0 1 260px; font-size: 16px; max-width: 100%; }
+.tiles { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tile { text-align: left; padding: 16px; border-radius: 14px; border: 1px solid var(--accent-light); background: var(--panel); }
+.tile b { display: block; font-size: 1.05rem; color: var(--accent); }
+.tile span { color: var(--muted); font-size: .85rem; }
+.group-title { margin: 18px 4px 8px; font-size: 1rem; color: var(--accent); }
+.sec-title { margin: 16px 4px 0; font-size: 1.2rem; }
+.dcards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.dcard { padding: 12px 14px; }
+.dcard h4 { margin: 0; font-size: 1.05rem; }
+.dcard .parent { color: var(--muted); font-size: .8rem; margin-top: 1px; }
+.dcard .addr { color: var(--muted); font-size: .9rem; margin-top: 3px; }
+.dcard ul { margin: 8px 0 0; padding-left: 18px; font-size: .9rem; }
+.dcard ul li { margin: 2px 0; }
+.dcard ul li .a { color: var(--muted); }
+.dcard p { margin: 6px 0 0; font-size: .93rem; line-height: 1.4; }
+.dcard a { color: var(--link); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.dcard a.maps { font-weight: 500; font-size: .85rem; white-space: normal; }
+mark { background: var(--today); color: inherit; border-radius: 3px; padding: 0 1px; }
+.empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+.back { border: 0; background: var(--accent-light); border-radius: 10px; padding: 8px 12px; margin-top: 12px; }
+.count { color: var(--muted); font-size: .85rem; margin: 10px 4px 0; }
+
+/* Alsó menü */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; background: var(--panel); border-top: 1px solid var(--accent-light);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar button {
+  flex: 1; border: 0; background: transparent; padding: 8px 0 10px; font-size: .8rem; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.tabbar button .ico { font-size: 1.35rem; }
+.tabbar button.active { color: var(--accent); font-weight: 700; }
