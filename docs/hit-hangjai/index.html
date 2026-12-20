@@ -1,6 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>A hit hangjai</title>
+<meta name="description" content="Énekeskönyv: mind a 774 ének kottával, számra, címre és szövegre kereshetően">
+<meta name="theme-color" content="#6e1a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hit hangjai">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="claude:search" content="Kereshető énekeskönyv: A hit hangjai mind a 774 éneke kottával. Énekszámra, címre vagy a szöveg egy részletére keresve megnyílik az ének teljes kottája, versszakokkal, nagyítható. Tárgymutató szerinti böngészés, kedvencek, előző–következő ének. Hymnal, songbook, sheet music finder.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,13 +75,16 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .nav2{display:flex;gap:8px;margin-top:14px}
 .nav2 .btn{flex:1}
 .empty{padding:30px 0;color:var(--mute)}
+.off{margin-top:34px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.off p{margin:0 0 10px}.off .btn{background:var(--wine);color:#fff;border-color:var(--wine)}
+.badge{display:inline-block;margin-left:8px;font:600 12px Inter,sans-serif;background:var(--gold);color:#2a1a08;border-radius:999px;padding:3px 9px;vertical-align:middle}
 .load{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.load i{display:block;height:100%;background:var(--wine2);width:0}
 
 </style>
 
 <div id="app">
 <header class="pad"><div class="wrap">
-  <h1 id="home">A hit hangjai</h1>
+  <h1 id="home">A hit hangjai<span id="offline" class="badge" hidden>offline</span></h1>
   <p>Mind a 774 ének kottával. Keress számra, címre vagy szövegrészletre.</p>
   <form class="sb" id="f" autocomplete="off">
     <input id="q" type="search" inputmode="search" placeholder="Pl. 387 vagy „Jézus, világ”" aria-label="Keresés">
@@ -84,7 +97,13 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <button id="t-rec" aria-pressed="false">Legutóbbiak</button>
   </div>
 </div></header>
-<main class="pad"><div class="wrap" id="view"><p class="empty">Betöltés…</p></div></main>
+<main class="pad"><div class="wrap"><div id="view"><p class="empty">Betöltés…</p></div>
+  <section class="off" id="offbox" hidden>
+    <p id="offtxt">Internet nélküli használathoz letöltheted az összes kottát egyszerre (kb. 56 MB, Wi-Fi-n ajánlott). Enélkül csak a már megnyitott énekek érhetők el net nélkül.</p>
+    <button class="btn" id="offbtn">Összes kotta letöltése</button>
+    <div class="load" id="offbar" hidden><i id="offfill"></i></div>
+  </section>
+</div></main>
 </div>
 
 <div id="song" hidden>
@@ -281,6 +300,32 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key==='Escape')location.hash='';
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('song').hidden)wake()});
+
+/* ---------- telepíthető alkalmazás, offline ---------- */
+const NCH=Math.ceil(774/20),chunkUrl=i=>`kotta/k${String(i).padStart(2,'0')}.webp`;
+async function countCached(){let n=0;for(let i=0;i<NCH;i++){try{if(await caches.match(new URL(chunkUrl(i),location.href).href))n++}catch(e){}}return n}
+async function offInit(){
+  if(!('serviceWorker' in navigator)||!window.caches)return;
+  try{await navigator.serviceWorker.register('sw.js')}catch(e){return}
+  $('offbox').hidden=false;
+  const n=await countCached();
+  if(n===NCH){$('offtxt').textContent='Minden kotta le van töltve, az alkalmazás internet nélkül is teljesen működik.';$('offbtn').hidden=true}
+}
+$('offbtn').onclick=async()=>{
+  $('offbtn').disabled=true;$('offbar').hidden=false;
+  try{await navigator.serviceWorker.ready}catch(e){}
+  let ok=0;
+  for(let i=0;i<NCH;i++){
+    try{const r=await fetch(chunkUrl(i));if(r.ok){await r.arrayBuffer();ok++}}catch(e){}
+    $('offfill').style.width=Math.round((i+1)/NCH*100)+'%';
+    $('offtxt').textContent=`Letöltés: ${i+1} / ${NCH} csomag…`;
+  }
+  $('offtxt').textContent=ok===NCH?'Kész! Minden kotta a telefonon van, internet nélkül is működik.':`${NCH-ok} csomag nem töltődött le. Próbáld újra jobb internettel.`;
+  $('offbtn').disabled=false;$('offbtn').hidden=ok===NCH;$('offbtn').textContent='Újrapróbálás';
+};
+const net=()=>{$('offline').hidden=navigator.onLine};
+addEventListener('online',net);addEventListener('offline',net);net();
+offInit();
 
 boot().catch(()=>{$('view').innerHTML='<p class="empty">Az énekjegyzék nem töltődött be. Frissítsd az oldalt.</p>'});
 }
