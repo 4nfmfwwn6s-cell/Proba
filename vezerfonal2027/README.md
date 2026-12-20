@@ -8,7 +8,16 @@ Bibliaolvasó naptár a *Vezérfonal 2027* alapján (2026. december 27. – 2028
 - Ünnepnapok (Húsvét, Pünkösd, Karácsony stb.) és a külön imaórák is megjelennek (• jel a naptárban).
 - Billentyűk: ← → nap, ↑ ↓ hét, PgUp/PgDn hónap, Home: ma.
 
-## Telepítés
+## Telepítés .deb csomagból (Ubuntu, Linux Mint, Debian)
+
+```bash
+sudo apt install ./dist/vezerfonal2027_1.0.0_all.deb
+```
+
+Az `apt` a szükséges `python3-tk` csomagot is feltelepíti. Eltávolítás: `sudo apt remove vezerfonal2027`.
+A csomag újraépítése: `./build_deb.sh`.
+
+## Telepítés szkripttel (bármely disztribúció)
 
 Szükséges: Python 3 és Tkinter (`sudo apt install python3-tk` Debian/Ubuntu/Mint alatt).
 
