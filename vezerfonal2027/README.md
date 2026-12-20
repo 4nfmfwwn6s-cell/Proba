@@ -1,0 +1,28 @@
+# Vezérfonal 2027 – asztali alkalmazás Linuxra
+
+Bibliaolvasó naptár a *Vezérfonal 2027* alapján (2026. december 27. – 2028. január 1.).
+
+- Indításkor a **mai napot** nyitja meg (ha a mai nap nincs benne, a legközelebbit).
+- A naptárban bármelyik napra kattintva megjelenik a **reggeli** és az **esti ige**.
+- **Vasárnap** ezen felül a hét **imaórája** és a **bibliaóra** igéje az **aranymondással**.
+- Ünnepnapok (Húsvét, Pünkösd, Karácsony stb.) és a külön imaórák is megjelennek (• jel a naptárban).
+- Billentyűk: ← → nap, ↑ ↓ hét, PgUp/PgDn hónap, Home: ma.
+
+## Telepítés
+
+Szükséges: Python 3 és Tkinter (`sudo apt install python3-tk` Debian/Ubuntu/Mint alatt).
+
+```bash
+cd vezerfonal2027
+./install.sh
+```
+
+Ezután az alkalmazások menüjében (és az asztalon) megjelenik a **Vezérfonal 2027** ikon.
+Telepítés nélkül is futtatható: `python3 vezerfonal2027.py`. Eltávolítás: `./uninstall.sh`.
+
+## Adatok újragenerálása a PDF-ből
+
+```bash
+pdftotext -layout vezerfonal2027.pdf v.txt
+python3 tools/parse_pdf.py v.txt vezerfonal_data.json
+```
