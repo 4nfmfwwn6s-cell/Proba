@@ -79,6 +79,13 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sheet img{filter:invert(.9) hue-rotate(180deg)}}
 .ph{background:var(--card);border-radius:6px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:var(--mute)}
 .nav2{display:flex;gap:8px;margin-top:14px}
+.player{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.player .play{background:var(--wine);color:#fff;border-color:var(--wine);min-width:120px}
+.player .tm{font:500 14px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;min-width:86px}
+.player .prog{flex:1 1 120px;height:6px;background:var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
+.player .prog i{display:block;height:100%;width:0;background:var(--gold)}
+.player .tempo{display:flex;align-items:center;gap:4px}
+.player .tempo span{font:600 14px Inter,sans-serif;min-width:48px;text-align:center}
 .nav2 .btn{flex:1}
 .empty{padding:30px 0;color:var(--mute)}
 .off{margin-top:34px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
@@ -126,6 +133,12 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   </div></div>
   <main class="pad"><div class="wrap">
     <div class="songhead"><span class="n" id="sn"></span><h2 id="st"></h2></div>
+    <div class="player" id="player" hidden>
+      <button class="btn play" id="mplay" aria-label="Kíséret lejátszása">▶ Kíséret</button>
+      <div class="prog" id="mprog" aria-label="Lejátszás helye"><i id="mfill"></i></div>
+      <span class="tm" id="mtime">0:00 / 0:00</span>
+      <div class="tempo"><button class="btn" id="mslow" aria-label="Lassabban">−</button><span id="mtempo" title="Tempó">100%</span><button class="btn" id="mfast" aria-label="Gyorsabban">+</button></div>
+    </div>
     <div class="sv"><div class="sheet" id="sheet"></div></div>
     <div class="nav2"><button class="btn" id="prev2">‹ Előző</button><button class="btn" id="next2">Következő ›</button></div>
   </div></main>
@@ -269,6 +282,7 @@ async function openSong(n){
   sh.innerHTML=s.i.map((p,k)=>`<div class="ph" id="ph${k}" style="aspect-ratio:${p[3]}/${p[4]}">Kotta betöltése…</div>`).join('');
   scrollTo(0,0);
   recent=[n,...recent.filter(x=>x!==n)].slice(0,30);ls.set('hh-rec',recent);
+  midiSong(n);
   wake();
   s.i.forEach(async(p,k)=>{
     try{
@@ -286,7 +300,7 @@ function applyZoom(){const sh=$('sheet');sh.style.width=zoom+'%';sh.style.maxWid
 function route(){
   const h=location.hash.slice(1);
   if(/^\d+$/.test(h)&&byNum.has(+h)){openSong(+h)}
-  else{$('song').hidden=true;$('app').hidden=false;document.title='A hit hangjai';renderList()}
+  else{if(P.playing)mStop(true);$('song').hidden=true;$('app').hidden=false;document.title='A hit hangjai';renderList()}
 }
 
 /* ---------- events ---------- */
@@ -296,7 +310,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const res=search($('q').
 $('clr').onclick=()=>{$('q').value='';renderList();$('q').focus()};
 $('home').onclick=()=>{$('q').value='';tab='all';curTopic=null;location.hash='';renderList()};
 for(const t of ['all','top','fav','rec'])$('t-'+t).onclick=()=>{tab=t;curTopic=null;$('q').value='';renderList()};
-$('back').onclick=()=>{location.hash=''};
+$('back').onclick=()=>{mStop(true);location.hash=''};
 const step=d=>{const i=songs.indexOf(cur)+d;if(songs[i])location.hash=songs[i].n};
 $('prev').onclick=$('prev2').onclick=()=>step(-1);
 $('next').onclick=$('next2').onclick=()=>step(1);
@@ -331,9 +345,94 @@ $('offbtn').onclick=async()=>{
     $('offfill').style.width=Math.round((i+1)/NCH*100)+'%';
     $('offtxt').textContent=`Letöltés: ${i+1} / ${NCH} csomag…`;
   }
+  try{const ml=[...await loadMidiList()];let k=0;for(const n of ml){try{await fetch(midiUrl(n))}catch(e){}if(++k%25===0||k===ml.length)$('offtxt').textContent=`Kíséretek letöltése: ${k} / ${ml.length}…`}}catch(e){}
   $('offtxt').textContent=ok===NCH?'Kész! Minden kotta a telefonon van, internet nélkül is működik.':`${NCH-ok} csomag nem töltődött le. Próbáld újra jobb internettel.`;
   $('offbtn').disabled=false;$('offbtn').hidden=ok===NCH;$('offbtn').textContent='Újrapróbálás';
 };
+
+/* ---------- MIDI-kíséret: saját értelmező és orgonaszerű szintetizátor, internet nélkül is ---------- */
+let midiList=null,M=null,actx=null,mrate=ls.get('hh-tempo',100)/100;
+const midiUrl=n=>`midi/${String(n).padStart(3,'0')}.mid`;
+function loadMidiList(){if(!midiList)midiList=fetch('midi/lista.json').then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set());return midiList}
+function parseMidi(buf){
+  const d=new DataView(buf);let p=0;
+  const str=n=>{let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(d.getUint8(p++));return s};
+  const u32=()=>{const v=d.getUint32(p);p+=4;return v},u16=()=>{const v=d.getUint16(p);p+=2;return v};
+  const vlq=()=>{let v=0,b;do{b=d.getUint8(p++);v=(v<<7)|(b&127)}while(b&128);return v};
+  if(str(4)!=='MThd')throw Error('nem MIDI');const hl=u32();u16();const nt=u16();const div=u16();p+=hl-6;
+  const tempos=[[0,500000]],raw=[];
+  for(let t=0;t<nt&&p<d.byteLength;t++){
+    const id=str(4),len=u32(),end=p+len;if(id!=='MTrk'){p=end;continue}
+    let tick=0,rs=0;const on={};
+    while(p<end){
+      tick+=vlq();let st=d.getUint8(p);
+      if(st<128)st=rs;else{p++;if(st<240)rs=st}
+      if(st===255){const ty=d.getUint8(p++),l=vlq();if(ty===81)tempos.push([tick,(d.getUint8(p)<<16)|(d.getUint8(p+1)<<8)|d.getUint8(p+2)]);p+=l}
+      else if(st===240||st===247){p+=vlq()}
+      else{const ty=st>>4,ch=st&15,a=d.getUint8(p++),b=(ty===12||ty===13)?0:d.getUint8(p++);
+        const k=ch*128+a;
+        if(ty===9&&b>0){(on[k]=on[k]||[]).push([tick,b])}
+        else if(ty===8||(ty===9&&b===0)){const o=on[k]&&on[k].shift();if(o&&ch!==9)raw.push([o[0],tick,a,o[1]])}}
+    }
+    p=end;
+  }
+  tempos.sort((x,y)=>x[0]-y[0]);
+  const sec=tk=>{let s=0,lt=0,us=500000;for(const [t,u] of tempos){if(t>=tk)break;s+=(t-lt)*us;lt=t;us=u}return (s+(tk-lt)*us)/div/1e6};
+  const notes=raw.map(([a,b,n,v])=>({t:sec(a),e:sec(b),n,v:v/127})).sort((x,y)=>x.t-y.t);
+  return {notes,dur:notes.reduce((m,x)=>Math.max(m,x.e),0)};
+}
+function voice(n,t0,t1,vel,out){
+  const f=440*2**((n-69)/12),g=actx.createGain(),o1=actx.createOscillator(),o2=actx.createOscillator(),g2=actx.createGain();
+  o1.type='triangle';o1.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.25;
+  o1.connect(g);o2.connect(g2).connect(g);g.connect(out);
+  const a=.25*(.4+.6*vel);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.02);g.gain.setTargetAtTime(a*.8,t0+.02,.3);
+  const end=Math.max(t1,t0+.05);g.gain.setTargetAtTime(0,end,.06);
+  o1.start(t0);o2.start(t0);o1.stop(end+.4);o2.stop(end+.4);
+  return [o1,o2];
+}
+const P={n:null,data:null,playing:false,pos:0,i:0,t0:0,timer:null,nodes:[],out:null};
+const fmt=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+function mNow(){return P.playing?P.pos+(actx.currentTime-P.t0)*mrate:P.pos}
+function mUi(){
+  const d=P.data?P.data.dur:0,x=Math.min(mNow(),d);
+  $('mfill').style.width=d?(x/d*100)+'%':'0';
+  $('mtime').textContent=`${fmt(x/mrate)} / ${fmt(d/mrate)}`;
+  $('mplay').textContent=P.playing?'❚❚ Szünet':'▶ Kíséret';
+  $('mtempo').textContent=Math.round(mrate*100)+'%';
+}
+function mTick(){
+  const now=mNow(),ahead=now+.4*mrate,ns=P.data.notes;
+  while(P.i<ns.length&&ns[P.i].t<ahead){
+    const x=ns[P.i++];if(x.t<P.pos-.01)continue;
+    const st=P.t0+(x.t-P.pos)/mrate,en=P.t0+(x.e-P.pos)/mrate;
+    P.nodes.push(...voice(x.n,Math.max(st,actx.currentTime),en,x.v,P.out));
+  }
+  if(P.nodes.length>400)P.nodes=P.nodes.slice(-200);
+  if(now>=P.data.dur+.3){mStop(true);return}
+  mUi();
+}
+function mHalt(){clearInterval(P.timer);P.timer=null;const t=actx?actx.currentTime:0;for(const o of P.nodes){try{o.stop(t+.02)}catch(e){}}P.nodes=[];if(P.out){P.out.gain.setTargetAtTime(0,t,.02);P.out=null}}
+function mStart(){
+  if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+  actx.resume();
+  P.out=actx.createGain();P.out.gain.value=.9;const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3500;P.out.connect(lp).connect(actx.destination);
+  P.t0=actx.currentTime+.05;P.i=P.data.notes.findIndex(x=>x.t>=P.pos-.01);if(P.i<0)P.i=P.data.notes.length;
+  P.playing=true;P.timer=setInterval(mTick,50);mTick();
+}
+function mStop(reset){if(P.playing){P.pos=mNow();mHalt();P.playing=false}if(reset)P.pos=0;mUi()}
+async function mToggle(){
+  if(P.playing){mStop(false);return}
+  if(!P.data){$('mplay').textContent='Betöltés…';try{const r=await fetch(midiUrl(P.n));P.data=parseMidi(await r.arrayBuffer())}catch(e){$('mplay').textContent='Hiba a MIDI-ben';return}}
+  if(P.pos>=P.data.dur)P.pos=0;
+  mStart();
+}
+function mSeek(e){if(!P.data)return;const r=$('mprog').getBoundingClientRect();const was=P.playing;mStop(false);P.pos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*P.data.dur;if(was)mStart();mUi()}
+function mTempo(d){const was=P.playing;if(was){P.pos=mNow();mHalt();P.playing=false}mrate=Math.max(.5,Math.min(1.5,Math.round((mrate+d)*100)/100));ls.set('hh-tempo',Math.round(mrate*100));if(was)mStart();mUi()}
+async function midiSong(n){
+  mStop(true);P.n=n;P.data=null;$('player').hidden=true;
+  const l=await loadMidiList();if(cur&&cur.n===n&&l.has(n)){$('player').hidden=false;mUi()}
+}
+$('mplay').onclick=mToggle;$('mprog').onclick=mSeek;$('mslow').onclick=()=>mTempo(-.05);$('mfast').onclick=()=>mTempo(.05);
 const net=()=>{$('offline').hidden=navigator.onLine};
 addEventListener('online',net);addEventListener('offline',net);net();
 offInit();

@@ -36,3 +36,15 @@ python3 hit-hangjai/tools/build.py hithangjai.pdf work/heads.json work docs/hit-
 - `szoveg.json`: az énekek szövege a szövegrészletes kereséshez.
 - `kotta/kNN.webp`: 20 énekenként összefűzött WebP kottaképek (bájt-eltolással címezve).
 - Új adatok után a `sw.js`-ben emeld a `SHELL` és `KOTTA` verziószámát, hogy a telefonok frissüljenek.
+
+## MIDI-kíséret
+
+Az ének oldalán a **▶ Kíséret** gomb lejátssza az ének MIDI-fájlját: van szünet, tekerés
+(a sávra koppintva) és tempóállítás (50–150%). A hangot az alkalmazás maga állítja elő
+(orgonaszerű hang), internet nélkül is működik. iPhone-on a némítókapcsoló elnémíthatja.
+
+Fájlok betöltése (a fájlnévben lévő énekszám alapján, pl. `002.mid` → 2. ének):
+
+```bash
+python3 hit-hangjai/tools/import_midi.py <MIDI-mappa> docs/hit-hangjai
+```
