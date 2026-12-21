@@ -290,6 +290,7 @@ async function openSong(n){
   scrollTo(0,0);
   recent=[n,...recent.filter(x=>x!==n)].slice(0,30);ls.set('hh-rec',recent);
   midiSong(n);
+  gc('enek/'+n,`${n}. ${s.t}`);
   wake();
   s.i.forEach(async(p,k)=>{
     try{
@@ -450,6 +451,14 @@ $('mplay').onclick=mToggle;$('mprog').onclick=mSeek;$('mslow').onclick=()=>mTemp
 const net=()=>{$('offline').hidden=navigator.onLine};
 addEventListener('online',net);addEventListener('offline',net);net();
 offInit();
+/* ---------- látogatásszámláló (GoatCounter): sütit és személyes adatot nem tárol ---------- */
+const GC_CODE='';  // a goatcounter.com fiók neve, pl. 'hithangjai'
+function gc(path,title){
+  if(!GC_CODE||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||location.protocol!=='https:')return;
+  try{const u=`https://${GC_CODE}.goatcounter.com/count?p=${encodeURIComponent('/hit-hangjai/'+path)}&t=${encodeURIComponent(title)}&rnd=${Math.random().toString(36).slice(2)}`;
+    if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}
+}
+gc(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'app-telepitve':'',matchMedia('(display-mode: standalone)').matches||navigator.standalone?'Megnyitás (telepített alkalmazás)':'Megnyitás (böngésző)');
 
 boot().catch(()=>{$('view').innerHTML='<p class="empty">Az énekjegyzék nem töltődött be. Frissítsd az oldalt.</p>'});
 }
