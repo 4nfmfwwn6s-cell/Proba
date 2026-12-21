@@ -33,7 +33,8 @@
 
   main { padding: 20px 0 60px; }
   h2.region { font-size: 1.25rem; margin: 28px 0 12px; display: flex; gap: 8px; align-items: baseline; }
-  h2.region small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  h2.region small, h3.sub small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  h3.sub { font-size: 1rem; margin: 18px 0 10px; color: var(--accent); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   .card h3 { margin: 0; font-size: 1.05rem; }
@@ -88,7 +89,7 @@
         <button data-view="lelkesz" aria-pressed="false">Lelkipásztorok</button>
         <button data-view="menetrend" aria-pressed="false">Alkalmak / menetrend</button>
       </div>
-      <label class="toggle"><input type="checkbox" id="onlyYt"> csak YouTube-bal</label>
+      <label class="toggle"><input type="checkbox" id="onlyYt" checked> csak a közvetítők (YouTube)</label>
     </div>
   </div>
 </div>
@@ -96,7 +97,7 @@
 <main class="wrap" id="out"></main>
 
 <footer class="wrap">
-  <p><b>Az adatokról.</b> Minden bejegyzés nyilvános forrásból származik (a kártyák alján a „Forrás” alatt látható). Ahol „nincs adat” áll, ott nem találtunk ellenőrizhető információt; ezeket nem töltöttük ki találgatással. A kezdési időpontok változhatnak, ezért indulás előtt érdemes a gyülekezet saját oldalán is megnézni.</p>
+  <p><b>Az adatokról.</b> A magyarországi gyülekezetek listája a baptist.hu missziókerületi oldaláról, az erdélyieké (címekkel és lelkipásztorokkal) a Romániai Magyar Baptista Gyülekezetek Szövetsége címjegyzékéből, a YouTube-csatornák az istentiszteletekonline.hu-ról („ellenőrzött”) vagy név szerinti YouTube-keresésből („automatikus párosítás”) származnak. Minden kártya alján ott a forrás. Ahol „nincs adat” áll, ott nem találtunk ellenőrizhető információt; ezeket nem töltöttük ki találgatással. A kezdési időpontok változhatnak, ezért indulás előtt érdemes a gyülekezet saját oldalán is megnézni.</p>
   <p><b>Bővítés:</b> új gyülekezet, lelkipásztor vagy csatorna a <code>baptista/data.js</code> fájlban vehető fel. Ha megadja a YouTube csatornaazonosítót (<code>UC…</code>), az oldal automatikusan beágyazza az élő adást és a legutóbbi videókat.</p>
 </footer>
 
@@ -105,7 +106,7 @@
 (() => {
   const NAPOK = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
   const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const state = { regio: "mind", q: "", view: "gyulekezet", onlyYt: false };
+  const state = { regio: "mind", q: "", view: "gyulekezet", onlyYt: true };
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -152,14 +153,14 @@
       if (state.regio !== "mind" && g.regio !== state.regio) return false;
       if (state.onlyYt && !hasYt(g)) return false;
       if (!q) return true;
-      const hay = norm([g.nev, g.varos, g.orszag, g.cim, ...(g.lelkipasztorok || []).map(l => l.nev)].join(" "));
+      const hay = norm([g.nev, g.varos, g.orszag, g.cim, g.alregio, g.korzet, g.csatornaNev, ...(g.lelkipasztorok || []).map(l => l.nev)].join(" "));
       return q.split(/\s+/).every(w => hay.includes(w));
     });
   }
 
   /* ---------- régió-chipek ---------- */
   function renderChips() {
-    const count = id => GYULEKEZETEK.filter(g => id === "mind" || g.regio === id).length;
+    const count = id => GYULEKEZETEK.filter(g => (id === "mind" || g.regio === id) && (!state.onlyYt || hasYt(g))).length;
     const items = [{ id: "mind", nev: "Összes", zaszlo: "🌍" }, ...REGIOK];
     $("#regionChips").innerHTML = items.map(r =>
       `<button class="chip" data-regio="${r.id}" aria-pressed="${state.regio === r.id}">${r.zaszlo} ${esc(r.nev)}<span class="n">${count(r.id)}</span></button>`).join("");
@@ -167,7 +168,7 @@
 
   /* ---------- gyülekezet-kártya ---------- */
   function card(g) {
-    const mapQ = encodeURIComponent([g.cim || g.nev, g.varos, g.orszag].filter(Boolean).join(", "));
+    const mapQ = encodeURIComponent(g.cim ? [g.cim, g.orszag].filter(Boolean).join(", ") : [g.nev, g.varos, g.orszag].filter(Boolean).join(", "));
     const sched = (g.alkalmak || []).length
       ? `<ul class="sched">${g.alkalmak.map(a => {
           const dt = nextOccurrence(g, a);
@@ -185,10 +186,11 @@
     const ytUrl = g.youtube || (g.youtubeCsatornaId && `https://www.youtube.com/channel/${g.youtubeCsatornaId}`);
     const links = [
       ytUrl && `<a class="yt" href="${esc(ytUrl)}" target="_blank" rel="noopener">▶ YouTube-csatorna</a>`,
+      ...(g.egyebCsatornak || []).map(c => `<a href="https://www.youtube.com/channel/${esc(c.id)}" target="_blank" rel="noopener">▶ ${esc(c.nev)}</a>`),
       g.eloOldal && `<a href="${esc(g.eloOldal)}" target="_blank" rel="noopener">Élő közvetítés oldala</a>`,
       g.honlap && `<a href="${esc(g.honlap)}" target="_blank" rel="noopener">Honlap</a>`,
       g.facebook && `<a href="${esc(g.facebook)}" target="_blank" rel="noopener">Facebook</a>`,
-      (g.cim || g.varos) && `<a href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">Térkép</a>`,
+      `<a href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">${g.cim ? "Térkép" : "Keresés térképen"}</a>`,
       g.youtubeCsatornaId && `<button data-embed="${esc(g.id)}" data-mode="live">Élő adás itt</button><button data-embed="${esc(g.id)}" data-mode="uploads">Legutóbbi videók</button>`
     ].filter(Boolean).join("");
     return `<article class="card" id="g-${esc(g.id)}">
@@ -196,6 +198,8 @@
         <h3>${esc(g.nev)}</h3>
         <div class="meta">${g.varos ? esc(g.varos) + (g.orszag ? ", " + esc(g.orszag) : "") : '<span class="missing">Helyszín: nincs adat</span>'}</div>
         <div class="meta">${g.cim ? "📍 " + esc(g.cim) : '<span class="missing">Pontos cím: nincs adat</span>'}</div>
+        ${g.korzet && g.korzet !== g.nev.replace(/ Baptista Gyülekezet$/, "") ? `<div class="meta">Körzet: ${esc(g.korzet)}</div>` : ""}
+        ${g.csatornaNev ? `<div class="meta">YouTube: <b>${esc(g.csatornaNev)}</b> ${/ellenőrizve/.test(g.ytForras || "") ? '<span class="badge">ellenőrzött</span>' : '<span class="badge warn">automatikus párosítás</span>'}</div>` : ""}
       </div>
       ${sched}
       <div class="pastors">${pastors}</div>
@@ -210,10 +214,14 @@
     return REGIOK.map(r => {
       const items = list.filter(g => g.regio === r.id);
       if (state.regio !== "mind" && state.regio !== r.id) return "";
-      if (!items.length && (state.q || state.onlyYt || state.regio === "mind" && r.id === "egyeb")) return "";
+      if (!items.length && (state.q || (state.regio === "mind" && (state.onlyYt || r.id === "egyeb")))) return "";
+      const subs = [...new Set(items.map(g => g.alregio || ""))];
+      const body = subs.length > 1
+        ? subs.map(sr => `<h3 class="sub">${esc(sr || "Egyéb")} <small>${items.filter(g => (g.alregio || "") === sr).length}</small></h3>` + renderGroup(items.filter(g => (g.alregio || "") === sr))).join("")
+        : renderGroup(items);
       return `<h2 class="region">${r.zaszlo} ${esc(r.nev)} <small>${items.length} gyülekezet</small></h2>` +
-        (items.length ? renderGroup(items)
-          : `<div class="empty">Ebből a régióból még nincs ellenőrzött magyar baptista közvetítés a jegyzékben. Ha ismer egyet, vegye fel a <code>data.js</code> fájlba.</div>`);
+        (items.length ? body
+          : `<div class="empty">${state.onlyYt ? "Ebből a régióból nincs közvetítő gyülekezet a jegyzékben (a „csak a közvetítők” szűrő be van kapcsolva)." : "Ebből a régióból még nincs gyülekezet a jegyzékben."} Ha ismer egyet, vegye fel a <code>data.js</code> fájlba.</div>`);
     }).join("");
   }
 
