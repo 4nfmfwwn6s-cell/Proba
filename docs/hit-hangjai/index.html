@@ -455,7 +455,7 @@ offInit();
 const GC_CODE='vefraim';  // a goatcounter.com fiók neve, pl. 'hithangjai'
 function gc(path,title){
   if(!GC_CODE||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||location.protocol!=='https:')return;
-  try{const u=`https://${GC_CODE}.goatcounter.com/count?p=${encodeURIComponent('/hit-hangjai/'+path)}&t=${encodeURIComponent(title)}&rnd=${Math.random().toString(36).slice(2)}`;
+  try{const u=`https://${GC_CODE}.goatcounter.com/count?p=${encodeURIComponent('/hit-hangjai/'+path)}&t=${encodeURIComponent(title)}&s=${encodeURIComponent([screen.width,screen.height,devicePixelRatio||1].join(','))}&rnd=${Math.random().toString(36).slice(2)}`;
     if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}
 }
 gc(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'app-telepitve':'',matchMedia('(display-mode: standalone)').matches||navigator.standalone?'Megnyitás (telepített alkalmazás)':'Megnyitás (böngésző)');
