@@ -405,7 +405,7 @@ function mUi(){
   const d=P.data?P.data.dur:0,x=Math.min(mNow(),d);
   $('mfill').style.width=d?(x/d*100)+'%':'0';
   $('mtime').textContent=`${fmt(x/mrate)} / ${fmt(d/mrate)}`;
-  $('mplay').textContent=P.playing?'❚❚ Szünet':'▶ Kíséret';
+  $('mplay').textContent=P.playing?'❚❚ Szünet':(P.v?'▶ Kánon':'▶ Ének');
   $('mtempo').textContent=Math.round(mrate*100)+'%';
 }
 function mTick(){
@@ -430,15 +430,23 @@ function mStart(){
 function mStop(reset){if(P.playing){P.pos=mNow();mHalt();P.playing=false}if(reset)P.pos=0;mUi()}
 async function mToggle(){
   if(P.playing){mStop(false);return}
-  if(!P.data){$('mplay').textContent='Betöltés…';try{const r=await fetch(midiUrl(P.n,P.v));P.data=parseMidi(await r.arrayBuffer())}catch(e){$('mplay').textContent='Hiba a MIDI-ben';return}}
+  const key=P.n+'|'+P.v;
+  if(!P.data||P.dkey!==key){
+    if(P.busy)return;P.busy=true;$('mplay').textContent='Betöltés…';
+    try{const r=await fetch(midiUrl(P.n,P.v),{cache:'no-cache'});if(!r.ok)throw Error(r.status);const d=parseMidi(await r.arrayBuffer());
+      if(P.n+'|'+P.v!==key){P.busy=false;mUi();return}   // közben másik éneket/kánont választottak
+      P.data=d;P.dkey=key}
+    catch(e){P.busy=false;$('mplay').textContent='Hiba a MIDI-ben';return}
+    P.busy=false;
+  }
   if(P.pos>=P.data.dur)P.pos=0;
   mStart();
 }
 function mSeek(e){if(!P.data)return;const r=$('mprog').getBoundingClientRect();const was=P.playing;mStop(false);P.pos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*P.data.dur;if(was)mStart();mUi()}
 function mTempo(d){const was=P.playing;if(was){P.pos=mNow();mHalt();P.playing=false}mrate=Math.max(.5,Math.min(1.5,Math.round((mrate+d)*100)/100));ls.set('hh-tempo',Math.round(mrate*100));if(was)mStart();mUi()}
-function mPick(v){mStop(true);P.v=v;P.data=null;$('mtrk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));mUi()}
+function mPick(v){mStop(true);P.v=v;P.data=null;P.dkey=null;$('mtrk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));mUi()}
 async function midiSong(n){
-  mStop(true);P.n=n;P.data=null;$('player').hidden=true;
+  mStop(true);P.n=n;P.data=null;P.dkey=null;$('player').hidden=true;
   const l=await loadMidiList(),e=l[n];if(!(cur&&cur.n===n&&e))return;
   const tr=(e.m?[['','Ének']]:[]).concat(e.k.map(([v,t])=>[v,'Kánon: '+t]));
   P.v=tr[0][0];
