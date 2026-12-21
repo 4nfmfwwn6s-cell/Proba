@@ -1,5 +1,14 @@
 # A hit hangjai – kottás énekeskönyv telefonra és tabletre
 
+> **Lezárva új felhasználók elől (2026. december).** A nyitóoldal (`index.html`) és a telepítési
+> leíró (`manifest.webmanifest`) a `hit-hangjai/forras/` mappába került, így a
+> `…/hit-hangjai/` cím új látogatónak „nem található” oldalt ad, és nem telepíthető.
+> Akik korábban megnyitották vagy telepítették, azoknál a telefonon tárolt példány tovább működik;
+> a kották, szövegek és kíséretek ezért maradtak a `docs/hit-hangjai/` mappában.
+> **Fontos:** a `docs/hit-hangjai/` mappába ne kerüljön új `index.html`, mert a régi telefonok
+> azzal felülírnák a tárolt alkalmazást.
+> **Újranyitás:** a két fájlt vissza kell másolni a `docs/hit-hangjai/` mappába.
+
 Mind a 774 ének kottával: keresés énekszámra, címre vagy szövegrészletre, tárgymutató,
 kedvencek, legutóbbiak, nagyítás, előző–következő ének. Telepíthető webalkalmazás (PWA),
 Androidon és iPhone-on / iPaden is működik, internet nélkül is.
