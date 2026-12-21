@@ -43,6 +43,12 @@ Az ének oldalán a **▶ Kíséret** gomb lejátssza az ének MIDI-fájlját: v
 (a sávra koppintva) és tempóállítás (50–150%). A hangot az alkalmazás maga állítja elő
 (orgonaszerű hang), internet nélkül is működik. iPhone-on a némítókapcsoló elnémíthatja.
 
+Jelenleg 752 ének kísérete és 53 kánon van benne. Ahol az ének oldalán kánon is van,
+a lejátszó fölött választani lehet: „Ének” vagy „Kánon: …”. A kánonok címére is lehet keresni.
+
+Fájlnevek: `NNN.mid` az ének kísérete (ha nincs, `NNN_2.mid`), `NNNA.mid` / `NNNB.mid` az ének
+oldalán lévő kánon; a kánon címét a szkript a kottaszövegből veszi.
+
 Fájlok betöltése (a fájlnévben lévő énekszám alapján, pl. `002.mid` → 2. ének):
 
 ```bash

@@ -85,6 +85,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .player .prog{flex:1 1 120px;height:6px;background:var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
 .player .prog i{display:block;height:100%;width:0;background:var(--gold)}
 .player .tempo{display:flex;align-items:center;gap:4px}
+.player .trk{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.player .trk .btn{font-size:14px;min-height:38px;padding:0 12px}
 .player .tempo span{font:600 14px Inter,sans-serif;min-width:48px;text-align:center}
 .nav2 .btn{flex:1}
 .empty{padding:30px 0;color:var(--mute)}
@@ -134,6 +136,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <main class="pad"><div class="wrap">
     <div class="songhead"><span class="n" id="sn"></span><h2 id="st"></h2></div>
     <div class="player" id="player" hidden>
+      <div class="trk" id="mtrk" hidden></div>
       <button class="btn play" id="mplay" aria-label="Kíséret lejátszása">▶ Kíséret</button>
       <div class="prog" id="mprog" aria-label="Lejátszás helye"><i id="mfill"></i></div>
       <span class="tm" id="mtime">0:00 / 0:00</span>
@@ -159,7 +162,7 @@ let favs=new Set(ls.get('hh-fav',[])),recent=ls.get('hh-rec',[]);
 async function boot(){
   const r=await fetch('enekek.json');const d=await r.json();
   songs=d.songs;topics=d.topics;
-  for(const s of songs){s.k=norm(s.t);byNum.set(s.n,s)}
+  for(const s of songs){s.kc=s.k;s.k=norm(s.t);byNum.set(s.n,s)}
   route();
 }
 
@@ -201,6 +204,10 @@ function search(qRaw){
   }
   for(const s of songs){
     if(!seen.has(s.n)&&(s.k.includes(q)||squash(s.t).includes(qs))){out.push([1,s,hl(s.t,q)]);seen.add(s.n)}
+  }
+  for(const s of songs){
+    const c=!seen.has(s.n)&&s.kc&&s.kc.find(x=>norm(x[1]).includes(q)||squash(x[1]).includes(qs));
+    if(c){out.push([1,s,esc(s.t)+'<small>Kánon: '+hl(c[1],q)+'</small>']);seen.add(s.n)}
   }
   if(qs.length>=4){
     if(!lyr){loadLyrics();out.push([9,null,'']);}
@@ -345,15 +352,15 @@ $('offbtn').onclick=async()=>{
     $('offfill').style.width=Math.round((i+1)/NCH*100)+'%';
     $('offtxt').textContent=`Letöltés: ${i+1} / ${NCH} csomag…`;
   }
-  try{const ml=[...await loadMidiList()];let k=0;for(const n of ml){try{await fetch(midiUrl(n))}catch(e){}if(++k%25===0||k===ml.length)$('offtxt').textContent=`Kíséretek letöltése: ${k} / ${ml.length}…`}}catch(e){}
+  try{const L=await loadMidiList(),ml=Object.entries(L).flatMap(([n,e])=>(e.m?['']:[]).concat(e.k.map(x=>x[0])).map(v=>midiUrl(+n,v)));let k=0;for(const u of ml){try{await fetch(u)}catch(e){}if(++k%25===0||k===ml.length)$('offtxt').textContent=`Kíséretek letöltése: ${k} / ${ml.length}…`}}catch(e){}
   $('offtxt').textContent=ok===NCH?'Kész! Minden kotta a telefonon van, internet nélkül is működik.':`${NCH-ok} csomag nem töltődött le. Próbáld újra jobb internettel.`;
   $('offbtn').disabled=false;$('offbtn').hidden=ok===NCH;$('offbtn').textContent='Újrapróbálás';
 };
 
 /* ---------- MIDI-kíséret: saját értelmező és orgonaszerű szintetizátor, internet nélkül is ---------- */
 let midiList=null,M=null,actx=null,mrate=ls.get('hh-tempo',100)/100;
-const midiUrl=n=>`midi/${String(n).padStart(3,'0')}.mid`;
-function loadMidiList(){if(!midiList)midiList=fetch('midi/lista.json').then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set());return midiList}
+const midiUrl=(n,v='')=>`midi/${String(n).padStart(3,'0')}${v}.mid`;
+function loadMidiList(){if(!midiList)midiList=fetch('midi/lista.json').then(r=>r.ok?r.json():{}).catch(()=>({}));return midiList}
 function parseMidi(buf){
   const d=new DataView(buf);let p=0;
   const str=n=>{let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(d.getUint8(p++));return s};
@@ -390,7 +397,7 @@ function voice(n,t0,t1,vel,out){
   o1.start(t0);o2.start(t0);o1.stop(end+.4);o2.stop(end+.4);
   return [o1,o2];
 }
-const P={n:null,data:null,playing:false,pos:0,i:0,t0:0,timer:null,nodes:[],out:null};
+const P={n:null,v:'',data:null,playing:false,pos:0,i:0,t0:0,timer:null,nodes:[],out:null};
 const fmt=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
 function mNow(){return P.playing?P.pos+(actx.currentTime-P.t0)*mrate:P.pos}
 function mUi(){
@@ -422,15 +429,22 @@ function mStart(){
 function mStop(reset){if(P.playing){P.pos=mNow();mHalt();P.playing=false}if(reset)P.pos=0;mUi()}
 async function mToggle(){
   if(P.playing){mStop(false);return}
-  if(!P.data){$('mplay').textContent='Betöltés…';try{const r=await fetch(midiUrl(P.n));P.data=parseMidi(await r.arrayBuffer())}catch(e){$('mplay').textContent='Hiba a MIDI-ben';return}}
+  if(!P.data){$('mplay').textContent='Betöltés…';try{const r=await fetch(midiUrl(P.n,P.v));P.data=parseMidi(await r.arrayBuffer())}catch(e){$('mplay').textContent='Hiba a MIDI-ben';return}}
   if(P.pos>=P.data.dur)P.pos=0;
   mStart();
 }
 function mSeek(e){if(!P.data)return;const r=$('mprog').getBoundingClientRect();const was=P.playing;mStop(false);P.pos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*P.data.dur;if(was)mStart();mUi()}
 function mTempo(d){const was=P.playing;if(was){P.pos=mNow();mHalt();P.playing=false}mrate=Math.max(.5,Math.min(1.5,Math.round((mrate+d)*100)/100));ls.set('hh-tempo',Math.round(mrate*100));if(was)mStart();mUi()}
+function mPick(v){mStop(true);P.v=v;P.data=null;$('mtrk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));mUi()}
 async function midiSong(n){
   mStop(true);P.n=n;P.data=null;$('player').hidden=true;
-  const l=await loadMidiList();if(cur&&cur.n===n&&l.has(n)){$('player').hidden=false;mUi()}
+  const l=await loadMidiList(),e=l[n];if(!(cur&&cur.n===n&&e))return;
+  const tr=(e.m?[['','Ének']]:[]).concat(e.k.map(([v,t])=>[v,'Kánon: '+t]));
+  P.v=tr[0][0];
+  $('mtrk').hidden=tr.length<2&&e.m;
+  $('mtrk').innerHTML=tr.map(([v,t])=>`<button class="btn${v===P.v?' on':''}" data-v="${esc(v)}">${esc(t)}</button>`).join('');
+  $('mtrk').querySelectorAll('button').forEach(b=>b.onclick=()=>mPick(b.dataset.v));
+  $('player').hidden=false;mUi();
 }
 $('mplay').onclick=mToggle;$('mprog').onclick=mSeek;$('mslow').onclick=()=>mTempo(-.05);$('mfast').onclick=()=>mTempo(.05);
 const net=()=>{$('offline').hidden=navigator.onLine};
