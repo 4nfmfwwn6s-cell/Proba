@@ -127,7 +127,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px; }
 .dcard ul li { margin: 2px 0; }
 .dcard ul li .a { color: var(--muted); }
 .dcard p { margin: 6px 0 0; font-size: .93rem; line-height: 1.4; }
-.dcard a { color: var(--link); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.dcard a { color: var(--link); font-weight: 600; text-decoration: none;  }
 .dcard a.maps { font-weight: 500; font-size: .85rem; white-space: normal; }
 mark { background: var(--today); color: inherit; border-radius: 3px; padding: 0 1px; }
 .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
@@ -147,4 +147,4 @@ mark { background: var(--today); color: inherit; border-radius: 3px; padding: 0 
 .tabbar button .ico { font-size: 1.35rem; }
 .tabbar button.active { color: var(--accent); font-weight: 700; }
 .topbar .lang { margin-left: auto; background: rgba(255,255,255,.18); color: inherit; border: 1px solid rgba(255,255,255,.45);
-  border-radius: 8px; padding: 4px 10px; font-weight: 700; font-size: .85rem; cursor: pointer; }
+  border-radius: 8px; padding: 5px 10px; font-weight: 700; font-size: .85rem; cursor: pointer; white-space: nowrap; }

@@ -16,14 +16,14 @@
       noToday: function (d) { return "A mai naphoz (" + d + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható."; },
       search: "Keresés: gyülekezet, település, lelkipásztor…", district: "Körzet", allSec: "Minden körzet és lista",
       items: " tétel", none: "Nincs találat.", hits: " találat", back: "‹ Vissza a listákhoz", map: "📍 Térkép",
-      parent: function (x) { return x + " körzetéhez tartozik"; }, other: "EN", otherLabel: "Switch to English" },
+      parent: function (x) { return x + " körzetéhez tartozik"; }, other: "🌐 English", otherLabel: "Switch to English" },
     en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabIgek: "Readings", tabCim: "Directory",
       prevMonth: "Previous month", nextMonth: "Next month", week: "", morning: "Morning reading", evening: "Evening reading",
       prayer: "Prayer meeting", prayerWeek: "Prayer meeting – topic of the week", study: "Bible study", golden: "Memory verse: ",
       noToday: function (d) { return "There is no reading for today (" + d + ") in Vezérfonal 2027; the nearest day is shown."; },
       search: "Search: church, town, pastor…", district: "District", allSec: "All districts and lists",
       items: " entries", none: "No results.", hits: " results", back: "‹ Back to lists", map: "📍 Map",
-      parent: function (x) { return "Belongs to the district of " + x; }, other: "HU", otherLabel: "Váltás magyarra" }
+      parent: function (x) { return "Belongs to the district of " + x; }, other: "🌐 Magyar", otherLabel: "Váltás magyarra" }
   };
   function L(k) { return UI[LANG][k]; }
   function T(x) { return LANG === "en" && x ? (EN.t[x] || x) : x; }
@@ -304,6 +304,11 @@
   onlineState();
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     navigator.serviceWorker.register("sw.js").catch(function () { /* offline mód nem érhető el */ });
+    // Ha új változat érkezett, egyszer automatikusan újratöltjük az oldalt
+    var hadCtl = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadCtl && !reloaded) { reloaded = true; location.reload(); }
+    });
   }
 
   /* ---------------- Nyelv / Language ---------------- */
