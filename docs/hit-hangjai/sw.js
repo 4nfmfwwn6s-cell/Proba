@@ -1,7 +1,7 @@
 // A hit hangjai – service worker.
 // Az alkalmazás és az énekjegyzék rögtön a telefonra mentődik; a kották az első megnyitáskor
 // (vagy az „Összes kotta letöltése” gombbal egyszerre), utána internet nélkül is működnek.
-const SHELL = "hithangjai-shell-v6";
+const SHELL = "hithangjai-shell-v7";
 const KOTTA = "hithangjai-kotta-v1";
 const FILES = ["./", "index.html", "enekek.json", "szoveg.json", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];

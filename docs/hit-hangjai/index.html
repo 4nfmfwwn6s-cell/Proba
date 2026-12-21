@@ -452,7 +452,7 @@ const net=()=>{$('offline').hidden=navigator.onLine};
 addEventListener('online',net);addEventListener('offline',net);net();
 offInit();
 /* ---------- látogatásszámláló (GoatCounter): sütit és személyes adatot nem tárol ---------- */
-const GC_CODE='';  // a goatcounter.com fiók neve, pl. 'hithangjai'
+const GC_CODE='vefraim';  // a goatcounter.com fiók neve, pl. 'hithangjai'
 function gc(path,title){
   if(!GC_CODE||!navigator.onLine||/^(localhost|127\.)/.test(location.hostname)||location.protocol!=='https:')return;
   try{const u=`https://${GC_CODE}.goatcounter.com/count?p=${encodeURIComponent('/hit-hangjai/'+path)}&t=${encodeURIComponent(title)}&rnd=${Math.random().toString(36).slice(2)}`;

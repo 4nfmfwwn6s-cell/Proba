@@ -54,3 +54,9 @@ Fájlok betöltése (a fájlnévben lévő énekszám alapján, pl. `002.mid` �
 ```bash
 python3 hit-hangjai/tools/import_midi.py <MIDI-mappa> docs/hit-hangjai
 ```
+
+## Látogatásszámláló
+
+GoatCounter (`vefraim.goatcounter.com`): az alkalmazás megnyitásait (böngésző / telepített
+alkalmazás) és az énekenkénti megnyitásokat számolja. Sütit és személyes adatot nem tárol.
+A fiók nevét az `index.html`-ben a `GC_CODE` állandó tartalmazza.
