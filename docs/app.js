@@ -7,6 +7,32 @@
   var NAPOK = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
   var DOW = ["H", "K", "Sze", "Cs", "P", "Szo", "V"];
 
+  var EN = window.VEZERFONAL_EN || { t: {}, r: {}, s: {} };
+  var LANG = localStorage.getItem("vf-lang") || ((navigator.language || "hu").slice(0, 2) === "hu" ? "hu" : "en");
+  var UI = {
+    hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabIgek: "Igék", tabCim: "Címlista",
+      prevMonth: "Előző hónap", nextMonth: "Következő hónap", week: ". hét", morning: "Reggeli ige", evening: "Esti ige",
+      prayer: "Imaóra", prayerWeek: "Imaóra – a hét imaórája", study: "Bibliaóra", golden: "Aranymondás: ",
+      noToday: function (d) { return "A mai naphoz (" + d + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható."; },
+      search: "Keresés: gyülekezet, település, lelkipásztor…", district: "Körzet", allSec: "Minden körzet és lista",
+      items: " tétel", none: "Nincs találat.", hits: " találat", back: "‹ Vissza a listákhoz", map: "📍 Térkép",
+      parent: function (x) { return x + " körzetéhez tartozik"; }, other: "EN", otherLabel: "Switch to English" },
+    en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabIgek: "Readings", tabCim: "Directory",
+      prevMonth: "Previous month", nextMonth: "Next month", week: "", morning: "Morning reading", evening: "Evening reading",
+      prayer: "Prayer meeting", prayerWeek: "Prayer meeting – topic of the week", study: "Bible study", golden: "Memory verse: ",
+      noToday: function (d) { return "There is no reading for today (" + d + ") in Vezérfonal 2027; the nearest day is shown."; },
+      search: "Search: church, town, pastor…", district: "District", allSec: "All districts and lists",
+      items: " entries", none: "No results.", hits: " results", back: "‹ Back to lists", map: "📍 Map",
+      parent: function (x) { return "Belongs to the district of " + x; }, other: "HU", otherLabel: "Váltás magyarra" }
+  };
+  function L(k) { return UI[LANG][k]; }
+  function T(x) { return LANG === "en" && x ? (EN.t[x] || x) : x; }
+  function RF(x) { return LANG === "en" && x ? (EN.r[x] || x) : x; }
+  function S(x) { return LANG === "en" && x ? (EN.s[x] || x) : x; }
+  var MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var DOW_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
   var IGEK = window.VEZERFONAL_IGEK;
   var CIM = window.VEZERFONAL_CIMLISTA;
   var keys = Object.keys(IGEK).sort();
@@ -18,7 +44,11 @@
   }
   function fromIso(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(s, n) { var d = fromIso(s); d.setDate(d.getDate() + n); return iso(d); }
-  function huDate(s) { var d = fromIso(s); return d.getFullYear() + ". " + HONAPOK[d.getMonth()] + " " + d.getDate() + "., " + NAPOK[d.getDay()]; }
+  function huDate(s) {
+    var d = fromIso(s);
+    if (LANG === "en") return DAYS_EN[d.getDay()] + ", " + MONTHS_EN[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+    return d.getFullYear() + ". " + HONAPOK[d.getMonth()] + " " + d.getDate() + "., " + NAPOK[d.getDay()];
+  }
   function esc(t) {
     return String(t).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -32,9 +62,9 @@
 
   function renderCalendar() {
     var y = view.getFullYear(), m = view.getMonth();
-    $("monthLabel").textContent = y + ". " + HONAPOK[m];
+    $("monthLabel").textContent = LANG === "en" ? MONTHS_EN[m] + " " + y : y + ". " + HONAPOK[m];
     var g = $("calGrid");
-    var html = DOW.map(function (n, i) { return '<div class="dow' + (i === 6 ? " sun" : "") + '">' + n + "</div>"; }).join("");
+    var html = (LANG === "en" ? DOW_EN : DOW).map(function (n, i) { return '<div class="dow' + (i === 6 ? " sun" : "") + '">' + n + "</div>"; }).join("");
     var start = new Date(y, m, 1);
     var offset = (start.getDay() + 6) % 7; // hétfővel kezdődik
     start.setDate(1 - offset);
@@ -66,20 +96,20 @@
   function renderDay() {
     var e = IGEK[selected];
     var h = "<h2>" + huDate(selected) + "</h2>";
-    h += '<div class="week">' + e.het + ". hét</div>";
+    h += '<div class="week">' + (LANG === "en" ? "Week " + e.het : e.het + L("week")) + "</div>";
     if (selected !== todayIso && !IGEK[todayIso] && (selected === FIRST || selected === LAST)) {
-      h += '<div class="info">A mai naphoz (' + huDate(todayIso) + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható.</div>";
+      h += '<div class="info">' + esc(L("noToday")(huDate(todayIso))) + "</div>";
     }
-    if (e.unnep) h += '<div class="holiday">' + esc(e.unnep) + "</div>";
-    if (e.reggel) h += block("Reggeli ige", e.reggel.ige, e.reggel.cim);
-    if (e.este) h += block("Esti ige", e.este.ige, e.este.cim);
-    (e.kulon_imaora || []).forEach(function (im) { h += block("Imaóra", im.ige, im.szoveg); });
-    if (e.imaora) h += block("Imaóra – a hét imaórája", e.imaora.ige, e.imaora.szoveg, " sunday");
+    if (e.unnep) h += '<div class="holiday">' + esc(T(e.unnep)) + "</div>";
+    if (e.reggel) h += block(L("morning"), RF(e.reggel.ige), T(e.reggel.cim));
+    if (e.este) h += block(L("evening"), RF(e.este.ige), T(e.este.cim));
+    (e.kulon_imaora || []).forEach(function (im) { h += block(L("prayer"), RF(im.ige), T(im.szoveg)); });
+    if (e.imaora) h += block(L("prayerWeek"), RF(e.imaora.ige), T(e.imaora.szoveg), " sunday");
     if (e.bibliaora) {
       var b = e.bibliaora;
-      h += '<div class="block sunday"><div class="label">Bibliaóra</div><div class="title">' + esc(b.cim) +
-        '</div><div class="ref">' + esc(b.ige) + "</div>" +
-        (b.aranymondas ? '<div class="golden"><span class="label">Aranymondás: </span><b>' + esc(b.aranymondas) + "</b></div>" : "") +
+      h += '<div class="block sunday"><div class="label">' + L("study") + '</div><div class="title">' + esc(T(b.cim)) +
+        '</div><div class="ref">' + esc(RF(b.ige)) + "</div>" +
+        (b.aranymondas ? '<div class="golden"><span class="label">' + L("golden") + "</span><b>" + esc(RF(b.aranymondas)) + "</b></div>" : "") +
         "</div>";
     }
     $("day").innerHTML = h;
@@ -174,7 +204,7 @@
   CIM.szekciok.forEach(function (s, si) {
     s.csoportok.forEach(function (g) {
       g.kartyak.forEach(function (c) {
-        var txt = [s.cim, g.cim, c.cim, c.fo || "", c.cim_cim || ""]
+        var txt = [s.cim, g.cim, EN.s[s.cim] || "", EN.s[g.cim] || "", c.cim, c.fo || "", c.cim_cim || ""]
           .concat((c.helyek || []).map(function (h) { return h.nev + " " + h.cim; }))
           .concat(c.sorok).join(" ");
         ALL.push({ si: si, sec: s.cim, grp: g.cim, c: c, key: norm(txt), digits: txt.replace(/\D/g, "") });
@@ -183,17 +213,22 @@
   });
 
   var sel = $("sectionSel");
-  sel.innerHTML = '<option value="">Minden körzet és lista</option>' +
-    CIM.szekciok.map(function (s, i) { return '<option value="' + i + '">' + esc(s.cim) + "</option>"; }).join("");
+  function fillSel() {
+    var v = sel.value;
+    sel.innerHTML = '<option value="">' + L("allSec") + "</option>" +
+      CIM.szekciok.map(function (s, i) { return '<option value="' + i + '">' + esc(S(s.cim)) + "</option>"; }).join("");
+    sel.value = v;
+  }
+  fillSel();
 
   function cardHtml(c, terms) {
     var h = '<div class="dcard card"><h4>' + hl(c.cim, terms) + "</h4>";
-    if (c.fo) h += '<div class="parent">' + hl(c.fo, terms) + " körzetéhez tartozik</div>";
+    if (c.fo) h += '<div class="parent">' + hl(L("parent")(c.fo), terms) + "</div>";
     if (c.cim_cim) {
       h += '<div class="addr">' + rich(c.cim_cim, terms) + "</div>";
       var addrOnly = c.cim_cim.split(/\s(?:Tel|Mob|E-mail)/)[0];
       h += '<div><a class="maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent(addrOnly) + '">📍 Térkép</a></div>';
+        encodeURIComponent(addrOnly) + '">' + L("map") + "</a></div>";
     }
     if (c.helyek && c.helyek.length) {
       h += "<ul>" + c.helyek.map(function (p) {
@@ -211,9 +246,9 @@
     if (!q && si === "") {
       out.innerHTML = '<div class="tiles">' + CIM.szekciok.map(function (s, i) {
         var n = s.csoportok.reduce(function (a, g) { return a + g.kartyak.length; }, 0);
-        return '<button class="tile" data-si="' + i + '"><b>' + esc(s.cim) + "</b><span>" +
-          s.csoportok.map(function (g) { return esc(g.cim.replace(/ \(Jude.*\)/, "")); }).slice(0, 6).join(" · ") +
-          " · " + n + " tétel</span></button>";
+        return '<button class="tile" data-si="' + i + '"><b>' + esc(S(s.cim)) + "</b><span>" +
+          s.csoportok.map(function (g) { return esc(S(g.cim).replace(/ \((Jude|[^)]* megye).*\)/, "")); }).slice(0, 6).join(" · ") +
+          " · " + n + L("items") + "</span></button>";
       }).join("") + "</div>";
       return;
     }
@@ -225,22 +260,22 @@
       if (qDigits.length >= 4 && /^[\d\s+\-]+$/.test(q)) return x.digits.indexOf(qDigits) !== -1;
       return terms.every(function (t) { return x.key.indexOf(t) !== -1; });
     });
-    if (!list.length) { out.innerHTML = '<div class="empty">Nincs találat.</div>'; return; }
-    var h = terms.length ? '<div class="count">' + list.length + " találat</div>" : "";
+    if (!list.length) { out.innerHTML = '<div class="empty">' + L("none") + "</div>"; return; }
+    var h = terms.length ? '<div class="count">' + list.length + L("hits") + "</div>" : "";
     var lastSec = null, lastGrp = null;
     list.forEach(function (x) {
       if (x.sec !== lastSec) {
         if (lastGrp !== null) h += "</div>";
-        h += '<h2 class="sec-title">' + esc(x.sec) + "</h2>"; lastSec = x.sec; lastGrp = null;
+        h += '<h2 class="sec-title">' + esc(S(x.sec)) + "</h2>"; lastSec = x.sec; lastGrp = null;
       }
       if (x.grp !== lastGrp) {
         if (lastGrp !== null) h += "</div>";
-        h += '<h3 class="group-title">' + esc(x.grp) + '</h3><div class="dcards">'; lastGrp = x.grp;
+        h += '<h3 class="group-title">' + esc(S(x.grp)) + '</h3><div class="dcards">'; lastGrp = x.grp;
       }
       h += cardHtml(x.c, terms);
     });
     h += "</div>";
-    if (!terms.length) h += '<button class="back" id="backTiles">‹ Vissza a listákhoz</button>';
+    if (!terms.length) h += '<button class="back" id="backTiles">' + L("back") + "</button>";
     out.innerHTML = h;
     var bt = $("backTiles"); if (bt) bt.onclick = function () { sel.value = ""; renderDir(); window.scrollTo(0, 0); };
   }
@@ -271,6 +306,25 @@
     navigator.serviceWorker.register("sw.js").catch(function () { /* offline mód nem érhető el */ });
   }
 
+  /* ---------------- Nyelv / Language ---------------- */
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = L(el.getAttribute("data-i")); });
+    $("prevMonth").setAttribute("aria-label", L("prevMonth"));
+    $("nextMonth").setAttribute("aria-label", L("nextMonth"));
+    $("q").placeholder = L("search");
+    sel.setAttribute("aria-label", L("district"));
+    $("lang").textContent = L("other");
+    $("lang").title = L("otherLabel");
+    fillSel();
+  }
+  $("lang").onclick = function () {
+    LANG = LANG === "en" ? "hu" : "en";
+    localStorage.setItem("vf-lang", LANG);
+    applyLang(); renderCalendar(); renderDay(); renderDir();
+  };
+
+  applyLang();
   renderCalendar();
   renderDay();
   renderDir();

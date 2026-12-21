@@ -20,6 +20,7 @@
 <header class="topbar">
   <h1>Vezérfonal 2027</h1>
   <span id="offline" class="badge" hidden>offline</span>
+  <button id="lang" class="lang" type="button" aria-label="Language / Nyelv">EN</button>
 </header>
 
 <main>
@@ -34,9 +35,9 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-actions">
-          <button id="prevDay">‹ Előző nap</button>
-          <button id="today" class="primary">Ma</button>
-          <button id="nextDay">Következő ›</button>
+          <button id="prevDay" data-i="prevDay">‹ Előző nap</button>
+          <button id="today" class="primary" data-i="today">Ma</button>
+          <button id="nextDay" data-i="nextDay">Következő ›</button>
         </div>
       </div>
       <article id="day" class="day card" aria-live="polite"></article>
@@ -54,11 +55,12 @@
 </main>
 
 <nav class="tabbar">
-  <button data-tab="igek" class="active"><span class="ico">📖</span>Igék</button>
-  <button data-tab="cimlista"><span class="ico">📇</span>Címlista</button>
+  <button data-tab="igek" class="active"><span class="ico">📖</span><span data-i="tabIgek">Igék</span></button>
+  <button data-tab="cimlista"><span class="ico">📇</span><span data-i="tabCim">Címlista</span></button>
 </nav>
 
 <script src="data.js"></script>
+<script src="en.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

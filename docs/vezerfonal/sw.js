@@ -1,6 +1,6 @@
 // Vezérfonal 2027 – service worker: minden fájl a telefonon tárolódik, így internet nélkül is működik.
-const CACHE = "vezerfonal-app-v1";
-const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
+const CACHE = "vezerfonal-app-v2";
+const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "en.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
