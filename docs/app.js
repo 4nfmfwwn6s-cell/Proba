@@ -277,7 +277,7 @@
       encodeURIComponent('"' + name + '" baptista igehirdetés') + '">' + L("sermons") + "</a>";
   }
   function pastorName(line) {
-    var m = line.match(/^(?:Ügyintéző |Meghívott |Megbízott )?[Ll]p\.?:?\s*(?:dr\.\s*)?([A-ZÁÉÍÓÖŐÚÜŰ][^,:]*?)(?:\s*[,:–-]|\s+[A-ZĂÂÎŞŢȘȚ][\p{Ll}ăâîşţșț]+\s+\d{6})/u);
+    var m = line.match(/^(?:Ügyintéző |Meghívott |Megbízott |Korábbi )?[Ll]p\.?:?\s*(?:néhai\s+)?(?:dr\.\s*)?([A-ZÁÉÍÓÖŐÚÜŰ][^,:†]*?)(?:\s*[,:–†-]|\s+[A-ZĂÂÎŞŢȘȚ][\p{Ll}ăâîşţșț]+\s+\d{6}|\s*$)/u);
     return m ? m[1].trim() : null;
   }
   function romaBadge(name) { return /roma/i.test(name) ? ' <span class="rbadge">' + L("roma") + "</span>" : ""; }

@@ -180,7 +180,7 @@
       : `<div class="meta missing">Alkalmak időpontja: nincs adat</div>`;
     const pastors = (g.lelkipasztorok || []).length
       ? g.lelkipasztorok.map(l => `<div><b>${esc(l.nev)}</b> – ${esc(l.szerep || "lelkipásztor")}
-          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent('"' + l.nev + '" baptista igehirdetés')}" target="_blank" rel="noopener">igehirdetései a YouTube-on ↗</a>
+          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent('"' + l.nev.replace(/^dr\.\s*/, '') + '" baptista igehirdetés')}" target="_blank" rel="noopener">igehirdetései a YouTube-on ↗</a>
           ${l.megjegyzes ? `<div class="meta">${esc(l.megjegyzes)}</div>` : ""}</div>`).join("")
       : `<span class="missing">Lelkipásztor: nincs adat</span>`;
     const ytUrl = g.youtube || (g.youtubeCsatornaId && `https://www.youtube.com/channel/${g.youtubeCsatornaId}`);
@@ -238,7 +238,7 @@
           withP.map(g => `<div class="card"><h3>${esc(g.nev)}</h3><div class="meta">${esc(g.varos || "")}</div>` +
             g.lelkipasztorok.map(l => `<div class="pastor-row"><div><b>${esc(l.nev)}</b> <span class="meta">– ${esc(l.szerep || "lelkipásztor")}</span>
               ${l.megjegyzes ? `<div class="meta">${esc(l.megjegyzes)}</div>` : ""}</div>
-              <div class="links"><a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent('"' + l.nev + '" baptista igehirdetés')}" target="_blank" rel="noopener">▶ Igehirdetései</a>
+              <div class="links"><a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent('"' + l.nev.replace(/^dr\.\s*/, '') + '" baptista igehirdetés')}" target="_blank" rel="noopener">▶ Igehirdetései</a>
               ${g.youtube ? `<a href="${esc(g.youtube)}" target="_blank" rel="noopener">Gyülekezet csatornája</a>` : ""}</div></div>`).join("") + `</div>`).join("") +
           (without.length ? `<div class="empty">Lelkipásztori adat még hiányzik: ${without.map(g => esc(g.nev)).join(", ")}.</div>` : "") +
           `</div>`;
