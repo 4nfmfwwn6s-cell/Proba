@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Vezérfonal 2027</title>
-<meta name="description" content="Bibliaolvasó naptár – reggeli és esti igék, imaóra, bibliaóra, címlista">
+<title>Baptista Iránytű – Erdély</title>
+<meta name="description" content="Erdélyi magyar baptista iránytű: Vezérfonal 2027 bibliaolvasó naptár, gyülekezeti címlista térképpel, YouTube-közvetítések">
 <meta name="theme-color" content="#7a4b2a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Vezérfonal">
+<meta name="apple-mobile-web-app-title" content="Iránytű">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,7 +18,7 @@
 </head>
 <body>
 <header class="topbar">
-  <h1>Vezérfonal 2027</h1>
+  <h1><span class="brand">🧭 Baptista Iránytű</span> <small class="sub">Erdély</small></h1>
   <span id="offline" class="badge" hidden>offline</span>
   <button id="lang" class="lang" type="button" aria-label="Language / Nyelv">🌐 English</button>
 </header>
@@ -52,15 +52,22 @@
     </div>
     <div id="dirResults"></div>
   </section>
+
+  <!-- KÖZVETÍTÉSEK -->
+  <section id="view-kozvetites" class="view" hidden>
+    <iframe id="ktFrame" title="Közvetítések" loading="lazy"></iframe>
+  </section>
 </main>
 
 <nav class="tabbar">
   <button data-tab="igek" class="active"><span class="ico">📖</span><span data-i="tabIgek">Igék</span></button>
   <button data-tab="cimlista"><span class="ico">📇</span><span data-i="tabCim">Címlista</span></button>
+  <button data-tab="kozvetites"><span class="ico">▶️</span><span data-i="tabKozv">Közvetítések</span></button>
 </nav>
 
 <script src="data.js"></script>
 <script src="en.js"></script>
+<script src="geo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

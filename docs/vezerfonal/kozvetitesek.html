@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Közvetítések – Baptista Iránytű</title>
+<meta name="claude:search" content="Jegyzék magyar nyelvű baptista gyülekezetek YouTube-közvetítéseiről, régiónként (Magyarország, Erdély, Felvidék, Észak-Amerika, Ausztrália) csoportosítva. Gyülekezeti kártyák címmel, alkalmakkal és lelkipásztorokkal, kereséssel, lelkipásztor-nézettel és a néző időzónájára átszámolt menetrenddel. Istentisztelet-kereső, egyházi címtár.">
+
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #fff; --ink: #1f2a37; --muted: #6b7280; --line: #e5e1d8;
+    --accent: #1d5c63; --accent-soft: #e3efef; --live: #c0392b; --warn: #a16207; --warn-soft: #fdf6e3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: var(--accent); color: #fff; padding: 28px 20px 20px; }
+  header .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 1.7rem; }
+  header p { margin: 0; opacity: .85; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  .controls { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .92rem; color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chip .n { opacity: .7; margin-left: 4px; font-size: .85em; }
+  input[type=search] { flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--card); padding: 8px 14px; font: inherit; cursor: pointer; color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  label.toggle { font-size: .9rem; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+
+  main { padding: 20px 0 60px; }
+  h2.region { font-size: 1.25rem; margin: 28px 0 12px; display: flex; gap: 8px; align-items: baseline; }
+  h2.region small, h3.sub small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  h3.sub { font-size: 1rem; margin: 18px 0 10px; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card h3 { margin: 0; font-size: 1.05rem; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .meta a { color: inherit; }
+  .sched { font-size: .9rem; margin: 0; padding: 0; list-style: none; }
+  .sched li { display: flex; gap: 8px; padding: 2px 0; }
+  .sched .t { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 112px; }
+  .sched .local { color: var(--muted); font-size: .82rem; }
+  .badge { display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: middle; }
+  .badge.live { background: var(--live); color: #fff; }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .pastors { font-size: .9rem; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .pastors b { font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a, .links button { font: inherit; font-size: .85rem; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; color: var(--accent); background: #fff; cursor: pointer; }
+  .links a.yt { color: #fff; background: #cc0000; border-color: #cc0000; }
+  .note { font-size: .84rem; background: var(--warn-soft); color: #6b4e0b; border-radius: 6px; padding: 6px 8px; }
+  .missing { color: var(--muted); font-style: italic; }
+  details.src { font-size: .8rem; color: var(--muted); }
+  details.src a { color: var(--muted); word-break: break-all; }
+  .player { aspect-ratio: 16/9; width: 100%; border: 0; border-radius: 8px; background: #000; }
+  .tabs-mini { display: flex; gap: 6px; }
+  .empty { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 18px; color: var(--muted); }
+
+  table.plan { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  table.plan th, table.plan td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: .92rem; vertical-align: top; }
+  table.plan th { background: var(--accent-soft); color: var(--accent); }
+  table.plan tr.now td { background: #fdecea; }
+
+  .pastor-row { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .stack > * + * { margin-top: 10px; }
+  footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding: 20px 0 40px; }
+  footer code { background: #fff; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+  html.embedded header, html.embedded footer { display: none; }
+  html.embedded .controls { padding: 8px 0; }
+  @media (max-width: 600px) { .wrap { padding: 0 12px; } .grid { grid-template-columns: 1fr; } .seg button { padding: 7px 9px; } }
+</style>
+<script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Magyar baptista közvetítések</h1>
+    <p>Magyar nyelvű baptista istentiszteletek élő adásai és alkalmai a világban, régiónként, gyülekezetenként és lelkipásztoronként</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="row" id="regionChips"></div>
+    <div class="row">
+      <input type="search" id="q" placeholder="Keresés: város, gyülekezet, lelkipásztor…" aria-label="Keresés">
+      <div class="seg" role="group" aria-label="Nézet">
+        <button data-view="gyulekezet" aria-pressed="true">Gyülekezetek</button>
+        <button data-view="lelkesz" aria-pressed="false">Lelkipásztorok</button>
+        <button data-view="menetrend" aria-pressed="false">Alkalmak / menetrend</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="onlyYt" checked> csak a közvetítők (YouTube)</label>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="out"></main>
+
+<footer class="wrap">
+  <p><b>Az adatokról.</b> A magyarországi gyülekezetek listája a baptist.hu missziókerületi oldaláról, az erdélyieké (címekkel és lelkipásztorokkal) a Romániai Magyar Baptista Gyülekezetek Szövetsége címjegyzékéből, a YouTube-csatornák az istentiszteletekonline.hu-ról („ellenőrzött”) vagy név szerinti YouTube-keresésből („automatikus párosítás”) származnak. Minden kártya alján ott a forrás. Ahol „nincs adat” áll, ott nem találtunk ellenőrizhető információt; ezeket nem töltöttük ki találgatással. A kezdési időpontok változhatnak, ezért indulás előtt érdemes a gyülekezet saját oldalán is megnézni.</p>
+  <p><b>Bővítés:</b> új gyülekezet, lelkipásztor vagy csatorna a <code>baptista/data.js</code> fájlban vehető fel. Ha megadja a YouTube csatornaazonosítót (<code>UC…</code>), az oldal automatikusan beágyazza az élő adást és a legutóbbi videókat.</p>
+</footer>
+
+<script src="kozvetites-data.js"></script>
+<script>
+(() => {
+  const NAPOK = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const state = { regio: "mind", q: "", view: "gyulekezet", onlyYt: true };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const regioById = Object.fromEntries(REGIOK.map(r => [r.id, r]));
+  const hasYt = g => !!(g.youtube || g.youtubeCsatornaId);
+
+  /* ---------- időzóna-számítás: egy adott zónabeli fali időből UTC időpont ---------- */
+  function tzOffsetMin(tz, date) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(date).map(x => [x.type, x.value]));
+    const asUtc = Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    return (asUtc - date.getTime()) / 60000;
+  }
+  function wallToDate(tz, y, m, d, hh, mm) {
+    let t = Date.UTC(y, m, d, hh, mm);
+    t -= tzOffsetMin(tz, new Date(t)) * 60000;
+    t = Date.UTC(y, m, d, hh, mm) - tzOffsetMin(tz, new Date(t)) * 60000;
+    return new Date(t);
+  }
+  /* A következő (vagy épp most zajló, max. 2 órája kezdődött) alkalom */
+  function nextOccurrence(g, a) {
+    if (!a.ido) return null;
+    const [hh, mm] = a.ido.split(":").map(Number);
+    const now = new Date();
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: g.idozona, weekday: "short",
+      year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now).map(x => [x.type, x.value]));
+    const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);
+    for (let add = 0; add <= 7; add++) {
+      const base = new Date(Date.UTC(+p.year, p.month - 1, +p.day + add));
+      if ((wd + add) % 7 !== a.nap) continue;
+      const dt = wallToDate(g.idozona, base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), hh, mm);
+      if (dt.getTime() > now.getTime() - 2 * 3600e3) return dt;
+    }
+    return null;
+  }
+  const fmtLocal = dt => new Intl.DateTimeFormat("hu-HU", { weekday: "long", hour: "2-digit", minute: "2-digit", month: "short", day: "numeric" }).format(dt);
+  const isNow = dt => dt && Date.now() >= dt.getTime() && Date.now() < dt.getTime() + 2 * 3600e3;
+
+  /* ---------- szűrés ---------- */
+  function filtered() {
+    const q = norm(state.q);
+    return GYULEKEZETEK.filter(g => {
+      if (state.regio !== "mind" && g.regio !== state.regio) return false;
+      if (state.onlyYt && !hasYt(g)) return false;
+      if (!q) return true;
+      const hay = norm([g.nev, g.varos, g.orszag, g.cim, g.alregio, g.korzet, g.csatornaNev, ...(g.lelkipasztorok || []).map(l => l.nev)].join(" "));
+      return q.split(/\s+/).every(w => hay.includes(w));
+    });
+  }
+
+  /* ---------- régió-chipek ---------- */
+  function renderChips() {
+    const count = id => GYULEKEZETEK.filter(g => (id === "mind" || g.regio === id) && (!state.onlyYt || hasYt(g))).length;
+    const items = [{ id: "mind", nev: "Összes", zaszlo: "🌍" }, ...REGIOK];
+    $("#regionChips").innerHTML = items.map(r =>
+      `<button class="chip" data-regio="${r.id}" aria-pressed="${state.regio === r.id}">${r.zaszlo} ${esc(r.nev)}<span class="n">${count(r.id)}</span></button>`).join("");
+  }
+
+  /* ---------- gyülekezet-kártya ---------- */
+  function card(g) {
+    const mapQ = encodeURIComponent(g.cim ? [g.cim, g.orszag].filter(Boolean).join(", ") : [g.nev, g.varos, g.orszag].filter(Boolean).join(", "));
+    const sched = (g.alkalmak || []).length
+      ? `<ul class="sched">${g.alkalmak.map(a => {
+          const dt = nextOccurrence(g, a);
+          const local = dt && g.idozona !== userTz ? `<div class="local">Az Ön idejében: ${esc(fmtLocal(dt))}</div>` : "";
+          const live = isNow(dt) ? ` <span class="badge live">● most</span>` : "";
+          const k = a.kozvetites ? ` <span class="badge">közvetítve</span>` : "";
+          return `<li><span class="t">${esc(NAPOK[a.nap])} ${esc(a.ido || "")}</span><span>${esc(a.leiras)}${k}${live}${local}</span></li>`;
+        }).join("")}</ul>`
+      : `<div class="meta missing">Alkalmak időpontja: nincs adat</div>`;
+    const pastors = (g.lelkipasztorok || []).length
+      ? g.lelkipasztorok.map(l => `<div><b>${esc(l.nev)}</b> – ${esc(l.szerep || "lelkipásztor")}
+          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent('"' + l.nev + '" baptista igehirdetés')}" target="_blank" rel="noopener">igehirdetései a YouTube-on ↗</a>
+          ${l.megjegyzes ? `<div class="meta">${esc(l.megjegyzes)}</div>` : ""}</div>`).join("")
+      : `<span class="missing">Lelkipásztor: nincs adat</span>`;
+    const ytUrl = g.youtube || (g.youtubeCsatornaId && `https://www.youtube.com/channel/${g.youtubeCsatornaId}`);
+    const links = [
+      ytUrl && `<a class="yt" href="${esc(ytUrl)}" target="_blank" rel="noopener">▶ YouTube-csatorna</a>`,
+      ...(g.egyebCsatornak || []).map(c => `<a href="https://www.youtube.com/channel/${esc(c.id)}" target="_blank" rel="noopener">▶ ${esc(c.nev)}</a>`),
+      g.eloOldal && `<a href="${esc(g.eloOldal)}" target="_blank" rel="noopener">Élő közvetítés oldala</a>`,
+      g.honlap && `<a href="${esc(g.honlap)}" target="_blank" rel="noopener">Honlap</a>`,
+      g.facebook && `<a href="${esc(g.facebook)}" target="_blank" rel="noopener">Facebook</a>`,
+      `<a href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">${g.cim ? "Térkép" : "Keresés térképen"}</a>`,
+      g.youtubeCsatornaId && `<button data-embed="${esc(g.id)}" data-mode="live">Élő adás itt</button><button data-embed="${esc(g.id)}" data-mode="uploads">Legutóbbi videók</button>`
+    ].filter(Boolean).join("");
+    return `<article class="card" id="g-${esc(g.id)}">
+      <div>
+        <h3>${esc(g.nev)}</h3>
+        <div class="meta">${g.varos ? esc(g.varos) + (g.orszag ? ", " + esc(g.orszag) : "") : '<span class="missing">Helyszín: nincs adat</span>'}</div>
+        <div class="meta">${g.cim ? "📍 " + esc(g.cim) : '<span class="missing">Pontos cím: nincs adat</span>'}</div>
+        ${g.korzet && g.korzet !== g.nev.replace(/ Baptista Gyülekezet$/, "") ? `<div class="meta">Körzet: ${esc(g.korzet)}</div>` : ""}
+        ${g.csatornaNev ? `<div class="meta">YouTube: <b>${esc(g.csatornaNev)}</b> ${/ellenőrizve/.test(g.ytForras || "") ? '<span class="badge">ellenőrzött</span>' : '<span class="badge warn">automatikus párosítás</span>'}</div>` : ""}
+      </div>
+      ${sched}
+      <div class="pastors">${pastors}</div>
+      ${g.megjegyzes ? `<div class="note">${esc(g.megjegyzes)}</div>` : ""}
+      <div class="links">${links || '<span class="missing">Közvetítési link: nincs adat</span>'}</div>
+      <div class="embed-slot"></div>
+      <details class="src"><summary>Forrás (ellenőrizve: ${esc(g.ellenorizve || "?")})</summary>${(g.forras || []).map(u => `<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>`).join("")}</details>
+    </article>`;
+  }
+
+  function groupByRegion(list, renderGroup) {
+    return REGIOK.map(r => {
+      const items = list.filter(g => g.regio === r.id);
+      if (state.regio !== "mind" && state.regio !== r.id) return "";
+      if (!items.length && (state.q || (state.regio === "mind" && (state.onlyYt || r.id === "egyeb")))) return "";
+      const subs = [...new Set(items.map(g => g.alregio || ""))];
+      const body = subs.length > 1
+        ? subs.map(sr => `<h3 class="sub">${esc(sr || "Egyéb")} <small>${items.filter(g => (g.alregio || "") === sr).length}</small></h3>` + renderGroup(items.filter(g => (g.alregio || "") === sr))).join("")
+        : renderGroup(items);
+      return `<h2 class="region">${r.zaszlo} ${esc(r.nev)} <small>${items.length} gyülekezet</small></h2>` +
+        (items.length ? body
+          : `<div class="empty">${state.onlyYt ? "Ebből a régióból nincs közvetítő gyülekezet a jegyzékben (a „csak a közvetítők” szűrő be van kapcsolva)." : "Ebből a régióból még nincs gyülekezet a jegyzékben."} Ha ismer egyet, vegye fel a <code>data.js</code> fájlba.</div>`);
+    }).join("");
+  }
+
+  /* ---------- nézetek ---------- */
+  const views = {
+    gyulekezet(list) {
+      return groupByRegion(list, items => `<div class="grid">${items.map(card).join("")}</div>`);
+    },
+    lelkesz(list) {
+      return groupByRegion(list, items => {
+        const withP = items.filter(g => g.lelkipasztorok?.length);
+        const without = items.filter(g => !g.lelkipasztorok?.length);
+        return `<div class="stack">` +
+          withP.map(g => `<div class="card"><h3>${esc(g.nev)}</h3><div class="meta">${esc(g.varos || "")}</div>` +
+            g.lelkipasztorok.map(l => `<div class="pastor-row"><div><b>${esc(l.nev)}</b> <span class="meta">– ${esc(l.szerep || "lelkipásztor")}</span>
+              ${l.megjegyzes ? `<div class="meta">${esc(l.megjegyzes)}</div>` : ""}</div>
+              <div class="links"><a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent('"' + l.nev + '" baptista igehirdetés')}" target="_blank" rel="noopener">▶ Igehirdetései</a>
+              ${g.youtube ? `<a href="${esc(g.youtube)}" target="_blank" rel="noopener">Gyülekezet csatornája</a>` : ""}</div></div>`).join("") + `</div>`).join("") +
+          (without.length ? `<div class="empty">Lelkipásztori adat még hiányzik: ${without.map(g => esc(g.nev)).join(", ")}.</div>` : "") +
+          `</div>`;
+      });
+    },
+    menetrend(list) {
+      const rows = [];
+      list.forEach(g => (g.alkalmak || []).forEach(a => {
+        const dt = nextOccurrence(g, a);
+        if (dt) rows.push({ g, a, dt });
+      }));
+      rows.sort((x, y) => x.dt - y.dt);
+      const noTime = list.filter(g => !(g.alkalmak || []).some(a => a.ido));
+      return `<h2 class="region">🕒 Következő alkalmak <small>az Ön időzónájában (${esc(userTz)})</small></h2>` +
+        (rows.length ? `<table class="plan"><thead><tr><th>Az Ön ideje</th><th>Helyi idő</th><th>Gyülekezet</th><th>Alkalom</th><th></th></tr></thead><tbody>` +
+          rows.map(({ g, a, dt }) => {
+            const yt = g.youtube || g.eloOldal || g.honlap;
+            return `<tr class="${isNow(dt) ? "now" : ""}"><td>${esc(fmtLocal(dt))}${isNow(dt) ? ' <span class="badge live">● most</span>' : ""}</td>
+              <td>${esc(NAPOK[a.nap])} ${esc(a.ido)}<div class="meta">${esc(g.varos || "")}</div></td>
+              <td><a href="#" data-goto="${esc(g.id)}">${esc(g.nev)}</a> <span class="meta">${regioById[g.regio]?.zaszlo || ""}</span></td>
+              <td>${esc(a.leiras)} ${a.kozvetites ? '<span class="badge">közvetítve</span>' : ""}</td>
+              <td>${yt ? `<a href="${esc(yt)}" target="_blank" rel="noopener">Megnyitás ↗</a>` : ""}</td></tr>`;
+          }).join("") + `</tbody></table>`
+          : `<div class="empty">A szűrésnek megfelelő gyülekezeteknél nincs ismert időpont.</div>`) +
+        (noTime.length ? `<p class="meta" style="margin-top:14px">Ismert időpont nélkül: ${noTime.map(g => esc(g.nev)).join(" · ")}</p>` : "");
+    }
+  };
+
+  function render() {
+    renderChips();
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
+    const list = filtered();
+    $("#out").innerHTML = views[state.view](list) || `<div class="empty">Nincs találat.</div>`;
+  }
+
+  /* ---------- események ---------- */
+  document.addEventListener("click", e => {
+    const chip = e.target.closest("[data-regio]");
+    if (chip) { state.regio = chip.dataset.regio; render(); return; }
+    const v = e.target.closest("[data-view]");
+    if (v) { state.view = v.dataset.view; render(); return; }
+    const go = e.target.closest("[data-goto]");
+    if (go) { e.preventDefault(); state.view = "gyulekezet"; state.q = ""; $("#q").value = ""; render();
+      document.getElementById("g-" + go.dataset.goto)?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const em = e.target.closest("[data-embed]");
+    if (em) {
+      const g = GYULEKEZETEK.find(x => x.id === em.dataset.embed);
+      const slot = em.closest(".card").querySelector(".embed-slot");
+      const src = em.dataset.mode === "live"
+        ? `https://www.youtube.com/embed/live_stream?channel=${g.youtubeCsatornaId}`
+        : `https://www.youtube.com/embed/videoseries?list=UU${g.youtubeCsatornaId.slice(2)}`;
+      slot.innerHTML = `<iframe class="player" src="${src}" title="${esc(g.nev)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="meta">${em.dataset.mode === "live" ? "Ha épp nincs adás, a YouTube ezt jelzi; ilyenkor a „Legutóbbi videók” gombbal nézhetők vissza a korábbi alkalmak." : ""}</div>`;
+    }
+  });
+  $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("#onlyYt").addEventListener("change", e => { state.onlyYt = e.target.checked; render(); });
+
+  function fromHash() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (!h.toString()) return;
+    if (h.has("id") && !h.has("q")) { const g = GYULEKEZETEK.find(x => x.id === h.get("id")); if (g) { state.q = g.nev; $("#q").value = g.nev; } }
+    if (h.has("q")) { state.q = h.get("q"); $("#q").value = state.q; }
+    if (h.has("view")) state.view = h.get("view");
+    if (h.has("regio")) state.regio = h.get("regio");
+    if (h.get("all") === "1") { state.onlyYt = false; $("#onlyYt").checked = false; }
+    render();
+    if (h.has("id")) setTimeout(() => document.getElementById("g-" + h.get("id"))?.scrollIntoView({ block: "start" }), 50);
+  }
+  window.addEventListener("hashchange", fromHash);
+  render();
+  fromHash();
+  setInterval(() => { if (state.view === "menetrend") render(); }, 60000);
+})();
+</script>
+</body>
+</html>
