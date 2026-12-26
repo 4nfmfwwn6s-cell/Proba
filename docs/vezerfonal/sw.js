@@ -1,5 +1,5 @@
 // Baptista Iránytű – service worker: minden fájl a telefonon tárolódik, így internet nélkül is működik.
-const CACHE = "iranytu-v16";
+const CACHE = "iranytu-v17";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "en.js", "geo.js", "kozvetitesek.html", "kozvetites-data.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/compass.svg"];
 
 self.addEventListener("install", (e) => {
