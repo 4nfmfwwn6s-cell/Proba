@@ -228,12 +228,30 @@
   var h=l.match(/(\d{4} Budapest,[^,]*?\d+[^,\s]*)/); if(h) return h[1]+", Magyarország";
   var hm=l.match(/([A-ZÁÉÍÓÖŐÚÜŰ][\p{L}]+ \d{4}, [^E]*?\(Magyarország\))/u); if(hm) return hm[1];
   var m=/\b\d{6}\b/.exec(l); if(!m) return null;
+  var ct=l.slice(m.index+6).match(/^\s+([A-ZĂÂÎŞŢȘȚ][\p{L} .\-]+?),\s*(.*)$/u);
+  if(ct){var r3=ct[2], e3=r3.match(/^.*?\bjud\.?\s*[A-ZĂÂÎŞŢȘȚ][\p{L}]+(?:-[A-ZĂÂÎŞŢȘȚ][\p{L}]+| Mare)?/iu);
+    return ct[1]+" "+m[0]+", "+(e3?e3[0]:r3.split(/\s*,?\s*(?:Tel|Mob|E-?mail|Fax)\b/i)[0])+", România";}
+  var sb=l.slice(0,m.index).match(/(str\.\s[^,]+,?\s*nr\.?\s*[\w\/]+),\s*([^,:]+?)\s*$/);
+  if(sb){var r2=l.slice(m.index+6), e2=r2.match(/^.*?\bjud\.?\s*[A-ZĂÂÎŞŢȘȚ][\p{L}]+(?:-[A-ZĂÂÎŞŢȘȚ][\p{L}]+| Mare)?/iu);
+    return sb[2]+" "+m[0]+", "+sb[1]+(e2?e2[0]:"")+", România";}
   var before=l.slice(0,m.index), d=before.lastIndexOf(" - "), i=Math.max(before.lastIndexOf(","),before.lastIndexOf(":"),before.lastIndexOf("–"),d<0?-1:d+2,(before.lastIndexOf("lp.")<0?-1:before.lastIndexOf("lp.")+2));
   var town=before.slice(i+1).trim();
   if(!town){var b2=before.slice(0,i), j=Math.max(b2.lastIndexOf(","),b2.lastIndexOf(":"));town=b2.slice(j+1).trim()}
-  var rest=l.slice(m.index), e=rest.match(/^.*?\bjud\.?\s*[A-ZĂÂÎŞŢȘȚ][\p{L}]+(?:-[A-ZĂÂÎŞŢȘȚ][\p{L}]+| Mare)?/u);
+  var rest=l.slice(m.index), e=rest.match(/^.*?\bjud\.?\s*[A-ZĂÂÎŞŢȘȚ][\p{L}]+(?:-[A-ZĂÂÎŞŢȘȚ][\p{L}]+| Mare)?/iu);
   var tail=e?e[0]:rest.split(/\s*,?\s*(?:Tel|Mob|E-?mail|Fax)\b/i)[0];
   return (town?town+" ":"")+tail.replace(/[,\s]+$/,"")+", România";
+}
+  // A címet a Google Térkép számára egyértelmű sorrendbe teszi: utca házszám, irányítószám település, megye
+  function normAddr(q){
+  var m=q.match(/^(.*?)\s*(\d{6}),?\s*(.*?)(?:[,\s]*\bjud\.?\s*([^,]+?))?(?:,\s*România)?$/i);
+  if(!m) return q.replace(/\bstr[.:]\s*/g,"Strada ").replace(/\bșos\.\s*/g,"Șoseaua ").replace(/\bnr[.:]?\s*/g,"").replace(/\bjud\.?\s*/gi,"").replace(/, România$/, ", Romania");
+  var town=m[1].replace(/[,\s]+$/,"").trim(), code=m[2], mid=m[3], county=(m[4]||"").replace(/\s*(Tel|Mob|E-?mail).*$/i,"").trim();
+  mid=mid.replace(/,?\s*\b(?:Bl|bl|Sc|sc|Et|et|Ap|ap)\.\s*[\w\/]+/g,"")
+    .replace(/\bstr[.:]\s*/g,"Strada ").replace(/\bnr[.:]?\s*/g,"").replace(/,\s*(?=\d)/g," ")
+    .replace(/[.,\s]+$/,"").replace(/^[,\s]+/,"").trim();
+  mid=mid.replace(/^Strada (Calea|Aleea|Piața|Bd)/,"$1");
+  var street=!mid?"":/Strada|sect|Calea|Piața|P-ța|Aleea|Bd/i.test(mid)?mid:(town+" "+mid).trim();
+  return (street?street+", ":"")+code+" "+town+(county?", "+county:"")+", Romania";
 }
   function placeAddr(p) {
     if (!p.cim) return null;
@@ -242,7 +260,7 @@
   }
   function mapLink(q, cls) {
     return '<a class="maps' + (cls || "") + '" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent(q) + '">' + L("map") + "</a>";
+      encodeURIComponent(normAddr(q)) + '">' + L("map") + "</a>";
   }
   function cardHtml(c, terms) {
     var h = '<div class="dcard card"><h4>' + hl(c.cim, terms) + "</h4>";
@@ -250,8 +268,7 @@
     if (c.cim_cim) {
       h += '<div class="addr">' + rich(c.cim_cim, terms) + "</div>";
       var addrOnly = c.cim_cim.split(/\s(?:Tel|Mob|E-mail)/)[0];
-      h += '<div><a class="maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent(addrOnly) + '">' + L("map") + "</a></div>";
+      h += "<div>" + mapLink(addrOnly) + "</div>";
     }
     if (c.helyek && c.helyek.length) {
       h += "<ul>" + c.helyek.map(function (p) {
