@@ -265,6 +265,7 @@
     var g = GEO[key || q], query, label = L("map");
     if (g && g.c) { query = g.c[0] + "," + g.c[1]; if (g.t === "v") label = L("town"); }
     else query = g && g.q ? g.q : normAddr(q);
+    query = query.replace(/ş/g, "ș").replace(/Ş/g, "Ș").replace(/ţ/g, "ț").replace(/Ţ/g, "Ț");
     return '<a class="maps' + (cls || "") + '" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
       encodeURIComponent(query) + '"' + (g && g.t === "v" ? ' title="A település közepe"' : "") + ">" + label + "</a>";
   }
