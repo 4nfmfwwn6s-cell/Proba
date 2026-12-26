@@ -221,6 +221,29 @@
   }
   fillSel();
 
+  // Egy szövegsorból kiszedi a postai címet (vagy GPS-koordinátát) a térképes kereséshez
+  function addrOf(l){
+  var g=l.match(/GPS[^\d]*(\d+\.\d+)[^\d]+(\d+\.\d+)/); if(g) return g[1]+","+g[2];
+  var u=l.match(/\d+ [^–]*?USA/); if(u) return u[0];
+  var h=l.match(/(\d{4} Budapest,[^,]*?\d+[^,\s]*)/); if(h) return h[1]+", Magyarország";
+  var hm=l.match(/([A-ZÁÉÍÓÖŐÚÜŰ][\p{L}]+ \d{4}, [^E]*?\(Magyarország\))/u); if(hm) return hm[1];
+  var m=/\b\d{6}\b/.exec(l); if(!m) return null;
+  var before=l.slice(0,m.index), d=before.lastIndexOf(" - "), i=Math.max(before.lastIndexOf(","),before.lastIndexOf(":"),before.lastIndexOf("–"),d<0?-1:d+2,(before.lastIndexOf("lp.")<0?-1:before.lastIndexOf("lp.")+2));
+  var town=before.slice(i+1).trim();
+  if(!town){var b2=before.slice(0,i), j=Math.max(b2.lastIndexOf(","),b2.lastIndexOf(":"));town=b2.slice(j+1).trim()}
+  var rest=l.slice(m.index), e=rest.match(/^.*?\bjud\.?\s*[A-ZĂÂÎŞŢȘȚ][\p{L}]+(?:-[A-ZĂÂÎŞŢȘȚ][\p{L}]+| Mare)?/u);
+  var tail=e?e[0]:rest.split(/\s*,?\s*(?:Tel|Mob|E-?mail|Fax)\b/i)[0];
+  return (town?town+" ":"")+tail.replace(/[,\s]+$/,"")+", România";
+}
+  function placeAddr(p) {
+    if (!p.cim) return null;
+    var q = /^[\p{Lu}][\p{L}.\- ]*\s\d{6}/u.test(p.cim) ? p.cim : p.nev.replace(/\s*\(.*?\)/g, "") + " " + p.cim;
+    return q + ", România";
+  }
+  function mapLink(q, cls) {
+    return '<a class="maps' + (cls || "") + '" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(q) + '">' + L("map") + "</a>";
+  }
   function cardHtml(c, terms) {
     var h = '<div class="dcard card"><h4>' + hl(c.cim, terms) + "</h4>";
     if (c.fo) h += '<div class="parent">' + hl(L("parent")(c.fo), terms) + "</div>";
@@ -232,10 +255,15 @@
     }
     if (c.helyek && c.helyek.length) {
       h += "<ul>" + c.helyek.map(function (p) {
-        return "<li>" + hl(p.nev, terms) + (p.cim ? ' <span class="a">– ' + rich(p.cim, terms) + "</span>" : "") + "</li>";
+        var pa = placeAddr(p);
+        return "<li>" + hl(p.nev, terms) + (p.cim ? ' <span class="a">– ' + rich(p.cim, terms) + "</span>" : "") +
+          (pa ? " " + mapLink(pa, " sm") : "") + "</li>";
       }).join("") + "</ul>";
     }
-    c.sorok.forEach(function (r) { h += "<p>" + rich(r, terms) + "</p>"; });
+    c.sorok.forEach(function (r) {
+      var ad = addrOf(r);
+      h += "<p>" + rich(r, terms) + (ad ? " " + mapLink(ad, " sm") : "") + "</p>";
+    });
     return h + "</div>";
   }
 
