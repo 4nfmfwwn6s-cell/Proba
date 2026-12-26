@@ -160,3 +160,33 @@ mark { background: var(--today); color: inherit; border-radius: 3px; padding: 0 
 .plinks { margin: 2px 0 6px; }
 #view-kozvetites { padding: 0; }
 #ktFrame { display: block; width: 100%; height: calc(100vh - 130px); height: calc(100dvh - 130px); border: 0; background: #f6f4ef; }
+/* Kezdőlap (Iránytű) */
+#goHome { cursor: pointer; }
+body.home { padding-bottom: 0; }
+body.home .topbar, body.home .tabbar { display: none; }
+body.home main { max-width: none; padding: 0; }
+#view-home { min-height: 100vh; min-height: 100dvh; color: #fff; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 38%, #9a6238 0%, #7a4b2a 45%, #4f2f18 100%); position: relative; overflow: hidden; }
+#view-home::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.035) 0 2px, transparent 2px 60px); }
+.home-wrap { position: relative; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom)); }
+.home-lang { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px; background: rgba(255,255,255,.18); color: #fff;
+  border: 1px solid rgba(255,255,255,.45); border-radius: 8px; padding: 5px 10px; font-weight: 700; font-size: .85rem; }
+.h-pre { font-size: clamp(15px, 4.2vw, 30px); letter-spacing: .32em; font-weight: 600; color: #f1d98a; margin-bottom: 4px; padding-left: .32em; }
+.h-title { font-size: clamp(44px, 13vw, 92px); font-weight: 900; line-height: .98; letter-spacing: .03em; }
+.h-title .gold { color: #f1d98a; }
+.h-compass { position: relative; width: min(74vw, 46vh, 460px); aspect-ratio: 1; margin: clamp(14px, 4vh, 34px) 0; }
+.h-compass img { width: 100%; height: 100%; display: block; }
+.h-compass .hot { position: absolute; width: 24%; height: 20%; border: 0; background: transparent; border-radius: 50%; padding: 0; }
+.h-compass .hot.n { left: 38%; top: 10%; }
+.h-compass .hot.w { left: 8%; top: 40%; }
+.h-compass .hot.e { left: 68%; top: 40%; }
+.h-compass .hot:active, .h-btns button:active { transform: scale(.96); }
+.h-btns { display: flex; gap: 10px; width: 100%; max-width: 620px; }
+.h-btns button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(241,217,138,.55); border-radius: 16px; color: #fff;
+  font-size: clamp(14px, 4.2vw, 22px); font-weight: 800; }
+.h-btns button .i { font-size: 1.6em; }
+@media (hover: hover) { .h-btns button:hover { background: rgba(255,255,255,.2); } }

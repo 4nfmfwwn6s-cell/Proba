@@ -20,16 +20,36 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 <header class="topbar">
-  <h1><span class="brand">🧭 Baptista Iránytű</span> <small class="sub">Erdély</small></h1>
+  <h1 id="goHome" title="Kezdőlap"><span class="brand">🧭 Baptista Iránytű</span> <small class="sub">Erdély</small></h1>
   <span id="offline" class="badge" hidden>offline</span>
   <button id="lang" class="lang" type="button" aria-label="Language / Nyelv">🌐 English</button>
 </header>
 
 <main>
+  <!-- KEZDŐLAP -->
+  <section id="view-home" class="view">
+    <div class="home-wrap">
+      <button id="langHome" class="lang home-lang" type="button">🌐 English</button>
+      <div class="h-pre" data-i="hPre">ERDÉLYI</div>
+      <div class="h-title"><span data-i="hT1">BAPTISTA</span><br><span class="gold" data-i="hT2">IRÁNYTŰ</span></div>
+      <div class="h-compass">
+        <img src="icons/compass.svg" alt="">
+        <button class="hot n" data-go="igek" aria-label="Igék"></button>
+        <button class="hot w" data-go="cimlista" aria-label="Útvonalak"></button>
+        <button class="hot e" data-go="kozvetites" aria-label="Közvetítések"></button>
+      </div>
+      <div class="h-btns">
+        <button data-go="igek"><span class="i">📖</span><span data-i="hIgek">Igék</span></button>
+        <button data-go="cimlista"><span class="i">📍</span><span data-i="hUt">Útvonalak</span></button>
+        <button data-go="kozvetites"><span class="i">▶️</span><span data-i="hKozv">Közvetítések</span></button>
+      </div>
+    </div>
+  </section>
+
   <!-- IGÉK -->
-  <section id="view-igek" class="view">
+  <section id="view-igek" class="view" hidden>
     <div class="layout">
       <div class="calendar card">
         <div class="cal-nav">
@@ -64,7 +84,8 @@
 </main>
 
 <nav class="tabbar">
-  <button data-tab="igek" class="active"><span class="ico">📖</span><span data-i="tabIgek">Igék</span></button>
+  <button data-tab="home"><span class="ico">🧭</span><span data-i="tabHome">Iránytű</span></button>
+  <button data-tab="igek"><span class="ico">📖</span><span data-i="tabIgek">Igék</span></button>
   <button data-tab="cimlista"><span class="ico">📇</span><span data-i="tabCim">Címlista</span></button>
   <button data-tab="kozvetites"><span class="ico">▶️</span><span data-i="tabKozv">Közvetítések</span></button>
 </nav>

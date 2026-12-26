@@ -10,14 +10,14 @@
   var EN = window.VEZERFONAL_EN || { t: {}, r: {}, s: {} };
   var LANG = localStorage.getItem("vf-lang") || ((navigator.language || "hu").slice(0, 2) === "hu" ? "hu" : "en");
   var UI = {
-    hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabIgek: "Vezérfonal", tabCim: "Címlista", tabKozv: "Közvetítések",
+    hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabHome: "Iránytű", hPre: "ERDÉLYI", hT1: "BAPTISTA", hT2: "IRÁNYTŰ", hIgek: "Igék", hUt: "Útvonalak", hKozv: "Közvetítések", tabIgek: "Vezérfonal", tabCim: "Címlista", tabKozv: "Közvetítések",
       prevMonth: "Előző hónap", nextMonth: "Következő hónap", week: ". hét", morning: "Reggeli ige", evening: "Esti ige",
       prayer: "Imaóra", prayerWeek: "Imaóra – a hét imaórája", study: "Bibliaóra", golden: "Aranymondás: ",
       noToday: function (d) { return "A mai naphoz (" + d + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható."; },
       search: "Keresés: gyülekezet, település, lelkipásztor…", district: "Körzet", allSec: "Minden körzet és lista",
       items: " tétel", none: "Nincs találat.", hits: " találat", back: "‹ Vissza a listákhoz", map: "📍 Térkép", town: "📍 Település", yt: "▶ YouTube", sermons: "▶ Igehirdetései", roma: "roma",
       parent: function (x) { return x + " körzetéhez tartozik"; }, other: "🌐 English", otherLabel: "Switch to English" },
-    en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
+    en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabHome: "Compass", hPre: "TRANSYLVANIAN", hT1: "BAPTIST", hT2: "COMPASS", hIgek: "Scripture", hUt: "Directions", hKozv: "Live streams", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
       prevMonth: "Previous month", nextMonth: "Next month", week: "", morning: "Morning reading", evening: "Evening reading",
       prayer: "Prayer meeting", prayerWeek: "Prayer meeting – topic of the week", study: "Bible study", golden: "Memory verse: ",
       noToday: function (d) { return "There is no reading for today (" + d + ") in Vezérfonal 2027; the nearest day is shown."; },
@@ -355,7 +355,14 @@
   });
 
   /* ---------------- Fülek ---------------- */
-  function showTab(name) {
+  var curTab = null;
+  function showTab(name, fromHistory) {
+    if (!fromHistory && curTab && name !== curTab) {
+      if (curTab === "home") history.pushState({ tab: name }, ""); else history.replaceState({ tab: name }, "");
+    }
+    curTab = name;
+    document.body.classList.toggle("home", name === "home");
+    $("view-home").hidden = name !== "home";
     document.querySelectorAll(".tabbar button").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
     $("view-igek").hidden = name !== "igek";
     $("view-cimlista").hidden = name !== "cimlista";
@@ -364,6 +371,9 @@
     window.scrollTo(0, 0);
   }
   document.querySelectorAll(".tabbar button").forEach(function (b) { b.onclick = function () { showTab(b.dataset.tab); }; });
+  document.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { showTab(b.dataset.go); }; });
+  $("goHome").onclick = function () { if (history.state && history.state.tab) history.back(); else showTab("home"); };
+  window.addEventListener("popstate", function (e) { showTab(e.state && e.state.tab ? e.state.tab : "home", true); });
 
   /* ---------------- Offline ---------------- */
   function onlineState() { $("offline").hidden = navigator.onLine; }
@@ -388,9 +398,11 @@
     $("q").placeholder = L("search");
     sel.setAttribute("aria-label", L("district"));
     $("lang").textContent = L("other");
+    $("langHome").textContent = L("other");
     $("lang").title = L("otherLabel");
     fillSel();
   }
+  $("langHome").onclick = function () { $("lang").onclick(); };
   $("lang").onclick = function () {
     LANG = LANG === "en" ? "hu" : "en";
     localStorage.setItem("vf-lang", LANG);
@@ -401,6 +413,7 @@
   renderCalendar();
   renderDay();
   renderDir();
-  // Indításkor mindig az Igék fül (mai nap) nyílik meg
-  showTab("igek");
+  // Indításkor az Iránytű kezdőlap jelenik meg
+  history.replaceState(null, "");
+  showTab("home", true);
 })();
