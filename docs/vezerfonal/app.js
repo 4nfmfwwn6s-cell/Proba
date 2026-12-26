@@ -413,6 +413,29 @@
   renderCalendar();
   renderDay();
   renderDir();
+  /* ---------------- Látogatásszámláló (GoatCounter: sütit, személyes adatot nem tárol) ---------------- */
+  var GC_CODE = "vefraim";
+  var SITE = (location.pathname.split("/").filter(Boolean)[0] || "iranytu").toLowerCase();
+  var STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  function gc(path, title) {
+    if (!GC_CODE || !navigator.onLine || location.protocol !== "https:") return;
+    try {
+      var u = "https://" + GC_CODE + ".goatcounter.com/count?p=" + encodeURIComponent("/" + SITE + "/" + path) +
+        "&t=" + encodeURIComponent(title) + "&s=" + encodeURIComponent([screen.width, screen.height, window.devicePixelRatio || 1].join(",")) +
+        "&rnd=" + Math.random().toString(36).slice(2);
+      if (navigator.sendBeacon) navigator.sendBeacon(u); else new Image().src = u;
+    } catch (e) { /* nem baj */ }
+  }
+  gc(STANDALONE ? "megnyitas-telepitett" : "megnyitas-bongeszo", STANDALONE ? "Iránytű – megnyitás (telepített alkalmazás)" : "Iránytű – megnyitás (böngésző)");
+  window.addEventListener("appinstalled", function () { gc("telepites", "Iránytű – telepítés (kezdőképernyőre téve)"); });
+  var gcSeen = {};
+  document.querySelectorAll("[data-go], .tabbar button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.dataset.go || b.dataset.tab;
+      if (t && t !== "home" && !gcSeen[t]) { gcSeen[t] = 1; gc("ful-" + t, "Iránytű – " + ({ igek: "Igék", cimlista: "Útvonalak / címlista", kozvetites: "Közvetítések" }[t] || t)); }
+    });
+  });
+
   // Indításkor az Iránytű kezdőlap jelenik meg
   history.replaceState(null, "");
   showTab("home", true);
