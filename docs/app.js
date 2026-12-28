@@ -572,8 +572,9 @@
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Baptista Iranytu//HU", "BEGIN:VEVENT", "UID:" + x.id + "@iranytu", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "")];
     var t = (x.ido || "").match(/^(\d\d?):(\d\d)/);
     if (t && !x.ig) {
-      var hh = String(+t[1]).padStart(2, "0"), end = String(Math.min(23, +t[1] + 2)).padStart(2, "0");
-      lines.push("DTSTART:" + dt(x.tol) + "T" + hh + t[2] + "00", "DTEND:" + dt(x.tol) + "T" + end + t[2] + "00");
+      var hh = String(+t[1]).padStart(2, "0"), end = String(Math.min(23, +t[1] + 2)).padStart(2, "0") + t[2];
+      var te = (x.ido || "").match(/[–-]\s*(\d\d?):(\d\d)/); if (te) end = String(+te[1]).padStart(2, "0") + te[2];  // „9:30–18:00”
+      lines.push("DTSTART:" + dt(x.tol) + "T" + hh + t[2] + "00", "DTEND:" + dt(x.tol) + "T" + end + "00");
     } else lines.push("DTSTART;VALUE=DATE:" + dt(x.tol), "DTEND;VALUE=DATE:" + dt(addDays(x.ig || x.tol, 1)));
     function e(s) { return String(s).replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n"); }
     lines.push("SUMMARY:" + e(x.cim));

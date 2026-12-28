@@ -19,6 +19,7 @@ window.IRANYTU_ESEMENYEK={
 "Nőszövetség": "Baptista Nőszövetség"
 },
 "lista": [
+{"id": "zilah27-dicsoito", "tol": "2027-02-06", "ido": "9:30–18:00", "cim": "Dicsőítő szeminárium", "cim_en": "Worship seminar", "hely": "Zalău 450033, str. Nicolae Bălcescu nr. 2, jud. Sălaj", "terkep": {"c": [47.175987, 23.054671]}, "cimlista": "Zalău 450033, str. Nicolae Bălcescu nr. 2", "szervezo": "Zilahi Magyar Baptista Gyülekezet", "fajta": "konferencia", "leiras": "Dicsőítés – hogyan, mikor, hol? Mit is jelent igazán? Ezek voltak a Kolozsváron, Tordán és Marosvásárhelyen megszervezett szemináriumok központi kérdései.", "forras": "bek"},
 {
 "id": "rmbgysz27-01",
 "tol": "2027-01-16",
