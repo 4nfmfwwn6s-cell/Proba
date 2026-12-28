@@ -12,7 +12,7 @@
   var UI = {
     hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabHome: "Iránytű", hPre: "ERDÉLYI", hT1: "BAPTISTA", hT2: "IRÁNYTŰ", hIgek: "Igék", hUt: "Útvonalak", hKozv: "Közvetítések", hAlk: "Események", tabAlk: "Események", evPast: "Elmúlt események is", evSubmit: "+ Esemény beküldése", evIntroT: "Különleges alkalmak", evIntro: "Evangelizációk, konferenciák, táborok, bemerítések, hálaadó ünnepek, gyülekezeti jubileumok. A rendszeres vasárnapi és hétközi alkalmak a Címlistában találhatók.", evHint: "Csak különleges alkalmat küldj be, rendszeres istentiszteletet ne.", tabIgek: "Vezérfonal", tabCim: "Címlista", tabKozv: "Közvetítések",
       prevMonth: "Előző hónap", nextMonth: "Következő hónap", week: ". hét", morning: "Reggeli ige", evening: "Esti ige",
-      prayer: "Imaóra", prayerWeek: "Imaóra – a hét imaórája", study: "Bibliaóra", golden: "Aranymondás: ", bibOpen: "Az ige elolvasása (Károli)", bibBrowse: "Biblia olvasása (Károli)",
+      prayer: "Imaóra", prayerWeek: "Imaóra – a hét imaórája", study: "Bibliaóra", golden: "Aranymondás: ", bibOpen: "Az ige elolvasása (Károli)", hymns: "Ajánlott ének (Hit hangjai):", bibBrowse: "Biblia olvasása (Károli)",
       noToday: function (d) { return "A mai naphoz (" + d + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható."; },
       search: "Keresés: gyülekezet, település, lelkipásztor…", district: "Körzet", allSec: "Minden körzet és lista",
       items: " tétel", none: "Nincs találat.", hits: " találat", back: "‹ Vissza a listákhoz", map: "📍 Térkép", town: "📍 Település", yt: "▶ YouTube", sermons: "▶ Igehirdetései", roma: "roma",
@@ -21,7 +21,7 @@
       parent: function (x) { return x + " körzetéhez tartozik"; }, other: "🌐 English", otherLabel: "Switch to English" },
     en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabHome: "Compass", hPre: "TRANSYLVANIAN", hT1: "BAPTIST", hT2: "COMPASS", hIgek: "Scripture", hUt: "Directions", hKozv: "Live streams", hAlk: "Events", tabAlk: "Events", evPast: "Show past events", evSubmit: "+ Submit an event", evIntroT: "Special events", evIntro: "Evangelistic meetings, conferences, camps, baptisms, thanksgiving celebrations, church anniversaries. Regular Sunday and weekday services are listed in the Directory.", evHint: "Please submit only special events, not regular services.", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
       prevMonth: "Previous month", nextMonth: "Next month", week: "", morning: "Morning reading", evening: "Evening reading",
-      prayer: "Prayer meeting", prayerWeek: "Prayer meeting – topic of the week", study: "Bible study", golden: "Memory verse: ", bibOpen: "Read the passage (Hungarian Károli Bible)", bibBrowse: "Read the Bible (Hungarian Károli)",
+      prayer: "Prayer meeting", prayerWeek: "Prayer meeting – topic of the week", study: "Bible study", golden: "Memory verse: ", bibOpen: "Read the passage (Hungarian Károli Bible)", hymns: "Suggested hymns (Hit hangjai):", bibBrowse: "Read the Bible (Hungarian Károli)",
       noToday: function (d) { return "There is no reading for today (" + d + ") in Vezérfonal 2027; the nearest day is shown."; },
       search: "Search: church, town, pastor…", district: "District", allSec: "All districts and lists",
       items: " entries", none: "No results.", hits: " results", back: "‹ Back to lists", map: "📍 Map", town: "📍 Village", yt: "▶ YouTube", sermons: "▶ Sermons", roma: "Roma",
@@ -95,10 +95,16 @@
   function refBtn(raw, inner) {
     return '<button class="ref bibref" data-bib="' + esc(raw) + '" title="' + esc(L("bibOpen")) + '">' + (inner || esc(RF(raw))) + ' <span class="bibico">📖</span></button>';
   }
-  function block(label, ref, title, extra) {
+  function hymns(list) {
+    var EN_ = window.IRANYTU_ENEK; if (!EN_ || !list || !list.length) return "";
+    return '<div class="hymns"><span class="hl-lab">🎵 ' + L("hymns") + "</span> " + list.map(function (n) {
+      return '<span class="hymn"><u>' + n + "</u> " + esc(EN_.t[n] || "") + "</span>";
+    }).join('<span class="hsep"> · </span>') + "</div>";
+  }
+  function block(label, ref, title, extra, songs) {
     return '<div class="block' + (extra || "") + '"><div class="label">' + esc(label) + "</div>" +
       (ref ? refBtn(ref) : "") +
-      (title ? '<div class="title">' + esc(title) + "</div>" : "") + "</div>";
+      (title ? '<div class="title">' + esc(title) + "</div>" : "") + hymns(songs) + "</div>";
   }
 
   function renderDay() {
@@ -109,8 +115,9 @@
       h += '<div class="info">' + esc(L("noToday")(huDate(todayIso))) + "</div>";
     }
     if (e.unnep) h += '<div class="holiday">' + esc(T(e.unnep)) + "</div>";
-    if (e.reggel) h += block(L("morning"), e.reggel.ige, T(e.reggel.cim));
-    if (e.este) h += block(L("evening"), e.este.ige, T(e.este.cim));
+    var ej = (window.IRANYTU_ENEK && IRANYTU_ENEK.d[selected]) || {};
+    if (e.reggel) h += block(L("morning"), e.reggel.ige, T(e.reggel.cim), "", ej.r);
+    if (e.este) h += block(L("evening"), e.este.ige, T(e.este.cim), "", ej.e);
     (e.kulon_imaora || []).forEach(function (im) { h += block(L("prayer"), im.ige, T(im.szoveg)); });
     if (e.imaora) h += block(L("prayerWeek"), e.imaora.ige, T(e.imaora.szoveg), " sunday");
     if (e.bibliaora) {
