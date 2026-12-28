@@ -398,4 +398,4 @@ window.IRANYTU_ESEMENYEK={
 }
 ]
 };
-window.IRANYTU_BEKULDES={"urlap": "https://docs.google.com/forms/d/1RZT35JdhQOCT3RU5R2QtWu8AzfWh0fCHpP-2sWwLdC4/viewform", "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQjCl_WL14jVzVMpiA1KEnnlK8A4KROCZQ-AvqUHYOVwwgXZDE8WWyfWsa0IHchgdDmP9FMr33HAjO/pub?gid=1893233706&single=true&output=csv"};
+window.IRANYTU_BEKULDES={"urlap": "https://docs.google.com/forms/d/e/1FAIpQLSfRqAAeQf_EwoGW3EnCxyaSUtKKBqLW_MvoRbjz-0tnF0DKFA/viewform", "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQjCl_WL14jVzVMpiA1KEnnlK8A4KROCZQ-AvqUHYOVwwgXZDE8WWyfWsa0IHchgdDmP9FMr33HAjO/pub?gid=1893233706&single=true&output=csv"};
