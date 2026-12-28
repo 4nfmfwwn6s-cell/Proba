@@ -44,7 +44,7 @@
     el = document.createElement("div");
     el.id = "ene"; el.className = "bib"; el.hidden = true;
     el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
-    el.innerHTML = '<div class="bib-box"><div class="bib-head"><b id="eneTitle"></b><button id="eneClose" class="bib-x">✕</button></div>' +
+    el.innerHTML = '<div class="bib-box"><div class="bib-head"><button id="eneBack" class="bib-back"></button><b id="eneTitle"></b><button id="eneClose" class="bib-x">✕</button></div>' +
       '<div class="ene-search" id="eneSearch" hidden><input id="eneQ" type="text" autocomplete="off" inputmode="search"><button class="bib-btn" id="eneClr" hidden>✕</button></div>' +
       '<div class="ene-player" id="enePlayer" hidden><div class="ene-trk" id="eneTrk"></div>' +
       '<div class="ene-ctl"><button class="bib-btn ene-play" id="enePlay"></button><div class="ene-prog" id="eneProg"><i id="eneFill"></i></div>' +
@@ -53,6 +53,7 @@
     document.body.appendChild(el);
     el.addEventListener("click", function (e) {
       if (e.target === el || e.target.id === "eneClose") return close();
+      if (e.target.id === "eneBack") { if ($("eneSearch").hidden && fromList) browse(lang, true); else close(); return; }
       var s = e.target.closest("[data-song]"); if (s) { open(s.getAttribute("data-song"), lang, true); return; }
       if (e.target.closest("[data-list]")) browse(lang, true);
     });
@@ -104,7 +105,7 @@
     lang = lg === "en" ? "en" : "hu"; ui(); fromList = true;
     mStop(true); $("enePlayer").hidden = true;
     $("eneTitle").textContent = "🎵 " + t("book");
-    $("eneClose").setAttribute("aria-label", t("close"));
+    $("eneClose").setAttribute("aria-label", t("close")); $("eneBack").textContent = lang === "en" ? "‹ Back" : "‹ Vissza";
     $("eneQ").placeholder = t("ph"); $("eneSearch").hidden = false; foot();
     showBox();
     $("eneBody").innerHTML = '<div class="bib-msg">' + t("load") + "</div>";
@@ -118,7 +119,7 @@
     if (viaList && !$("eneSearch").hidden) listScroll = $("eneBody").scrollTop;
     if (!viaList) fromList = false;
     $("eneSearch").hidden = true;
-    $("eneClose").setAttribute("aria-label", t("close"));
+    $("eneClose").setAttribute("aria-label", t("close")); $("eneBack").textContent = lang === "en" ? "‹ Back" : "‹ Vissza";
     $("eneTitle").textContent = n + ".";
     $("enePlayer").hidden = true;
     showBox();

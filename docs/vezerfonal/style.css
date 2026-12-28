@@ -302,3 +302,9 @@ button.hymn:hover, button.hymn:focus-visible { color: var(--accent); }
 .ene-tt small { display: block; color: var(--muted); font-size: .82em; margin-top: 2px; }
 .ene-list mark { background: var(--today); color: inherit; border-radius: 3px; }
 .bib-sub { display: block; font-size: .75rem; color: var(--muted); margin-top: 1px; }
+/* Vissza gomb és iPhone-os biztonsági sáv az olvasóablakokban */
+.bib-head { padding-top: calc(12px + env(safe-area-inset-top)); }
+.bib-head b { flex: 1; min-width: 0; }
+.bib-back { flex: 0 0 auto; background: rgba(255,255,255,.18); border: 0; color: #fff; height: 34px; padding: 0 12px; border-radius: 17px; font: 600 .9rem system-ui, sans-serif; cursor: pointer; }
+.bib-foot { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+@media (min-width: 601px) { .bib-head { padding-top: 12px; } .bib-foot { padding-bottom: 10px; } }

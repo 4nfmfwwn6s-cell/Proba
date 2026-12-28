@@ -10,7 +10,7 @@
     hu: { load: "A Biblia betöltése…", fail: "A Biblia szövege még nincs a telefonon. Kapcsolódj egyszer az internethez, utána offline is olvasható.", chap: "Teljes fejezet", back: "‹ Vissza az igéhez", prev: "‹ Előző", next: "Következő ›", close: "Bezárás", nf: "Ezt az igehelyet nem találom:" },
     en: { load: "Loading the Bible…", fail: "The Bible text is not on this device yet. Connect to the internet once; after that it works offline.", chap: "Whole chapter", back: "‹ Back to the passage", prev: "‹ Previous", next: "Next ›", close: "Close", nf: "Passage not found:" }
   };
-  var lang = "hu", lastRef = null, el = null;
+  var lang = "hu", lastRef = null, el = null, mode = "pass";
   function t(k) { return TX[lang][k]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -97,12 +97,13 @@
     el = document.createElement("div");
     el.id = "bib"; el.className = "bib"; el.hidden = true;
     el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
-    el.innerHTML = '<div class="bib-box"><div class="bib-head"><b id="bibTitle"></b><button id="bibClose" class="bib-x"></button></div>' +
+    el.innerHTML = '<div class="bib-box"><div class="bib-head"><button id="bibBack" class="bib-back"></button><b id="bibTitle"></b><button id="bibClose" class="bib-x"></button></div>' +
       '<div class="bib-nav" id="bibNav" hidden><select id="bibBook"></select><select id="bibChap"></select></div>' +
       '<div class="bib-body" id="bibBody"></div><div class="bib-foot" id="bibFoot"></div></div>';
     document.body.appendChild(el);
     el.addEventListener("click", function (e) {
       if (e.target === el || e.target.id === "bibClose") return close();
+      if (e.target.id === "bibBack") { if (mode === "chap" && lastRef) open(lastRef, lang, true); else close(); return; }
       var b = e.target.closest("[data-bc]");
       if (b) { var p = b.getAttribute("data-bc").split(","); chapter(+p[0], +p[1], p[2] ? { c1: +p[2], v1: +p[3], c2: +p[4], v2: +p[5] } : null); return; }
       if (e.target.closest("[data-back]")) open(lastRef, lang, true);
@@ -115,6 +116,7 @@
   }
   function show(title) {
     ui();
+    el.querySelector("#bibBack").textContent = lang === "en" ? "‹ Back" : "‹ Vissza";
     el.querySelector("#bibClose").textContent = "✕"; el.querySelector("#bibClose").setAttribute("aria-label", t("close"));
     el.querySelector("#bibTitle").textContent = title;
     if (el.hidden) { el.hidden = false; document.body.classList.add("bib-open"); history.pushState({ tab: history.state && history.state.tab, bib: 1 }, ""); }
@@ -122,7 +124,7 @@
   function close() { if (el && !el.hidden) { if (history.state && history.state.bib) history.back(); else { el.hidden = true; document.body.classList.remove("bib-open"); } } }
 
   function open(ref, lg, keepHist) {
-    lang = lg === "en" ? "en" : "hu"; lastRef = ref;
+    lang = lg === "en" ? "en" : "hu"; lastRef = ref; mode = "pass";
     show(ref);
     var body = el.querySelector("#bibBody"), foot = el.querySelector("#bibFoot");
     el.querySelector("#bibNav").hidden = true; foot.innerHTML = "";
@@ -140,6 +142,7 @@
     }, function () { body.innerHTML = '<div class="bib-msg">' + t("fail") + "</div>"; });
   }
   function chapter(b, c, hl) {
+    mode = "chap";
     var body = el.querySelector("#bibBody"), nav = el.querySelector("#bibNav"), bs = el.querySelector("#bibBook"), cs = el.querySelector("#bibChap");
     if (!bs.options.length) bs.innerHTML = DATA.f.map(function (f, i) { return '<option value="' + i + '">' + esc(f) + "</option>"; }).join("");
     bs.value = b;
