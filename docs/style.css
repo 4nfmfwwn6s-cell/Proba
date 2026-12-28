@@ -263,6 +263,29 @@ body.bib-open { overflow: hidden; }
 @media (max-width: 600px) { .bib { padding: 0; } .bib-box { height: 100%; border-radius: 0; } }
 .hymns { margin-top: 6px; font-size: .88rem; color: var(--muted); line-height: 1.5; }
 .hymns .hl-lab { font-weight: 600; }
-.hymn { color: var(--text); white-space: nowrap; }
+button.hymn { all: unset; cursor: pointer; color: var(--text); white-space: nowrap; }
+button.hymn:hover, button.hymn:focus-visible { color: var(--accent); }
 .hymn u { font-weight: 700; color: var(--accent); text-underline-offset: 2px; }
-@media (max-width: 600px) { .hymn { white-space: normal; } }
+@media (max-width: 600px) { button.hymn { white-space: normal; } }
+/* Énekszöveg és kíséret */
+.ene-player { padding: 10px 14px; border-bottom: 1px solid var(--accent-light); display: flex; flex-direction: column; gap: 8px; }
+.ene-player[hidden] { display: none; }
+.ene-trk { display: flex; flex-wrap: wrap; gap: 6px; }
+.ene-trk[hidden] { display: none; }
+.ene-trk .bib-btn.on { background: #7a4b2a; color: #fff; }
+.ene-ctl { display: flex; align-items: center; gap: 10px; }
+.ene-play { min-width: 116px; background: #7a4b2a !important; color: #fff !important; }
+.ene-prog { flex: 1; height: 8px; background: var(--accent-light); border-radius: 4px; overflow: hidden; cursor: pointer; }
+.ene-prog i { display: block; height: 100%; width: 0; background: var(--gold); }
+.ene-tm { font-size: .75rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ene-tempo { display: flex; align-items: center; gap: 4px; font-size: .75rem; color: var(--muted); }
+.ene-tempo .bib-btn { padding: 4px 9px; }
+.ene-body { font-family: system-ui, sans-serif; font-size: 1.05rem; line-height: 1.55; }
+.ene-st { margin: 0 0 1em; }
+.ene-ref { padding-left: 14px; border-left: 3px solid var(--gold); font-style: italic; }
+.ene-rl { display: block; font-style: normal; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.ene-no { font-weight: 700; color: var(--accent); }
+.ene-r { color: var(--muted); font-size: .85em; }
+.ene-src { color: var(--muted); font-size: .8em; }
+.ene-var { font-size: .85rem; color: var(--accent); margin: 1.2em 0 .4em; text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 600px) { .ene-ctl { flex-wrap: wrap; } .ene-prog { flex-basis: 100%; order: 3; } }
