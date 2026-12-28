@@ -1,4 +1,4 @@
-/* Baptista Iránytű – A hit hangjai: énekszöveg és MIDI-kíséret.
+/* Baptista Iránytű – Énekeskönyv (kotta nélkül): énekszöveg és MIDI-kíséret.
    A szövegek (enekszoveg.json) és a kíséretek (midi/) első használatkor letöltődnek,
    a service worker elmenti őket, utána internet nélkül is működnek. */
 (function () {
@@ -69,7 +69,7 @@
   function close() { if (el && !el.hidden) { if (history.state && history.state.ene) history.back(); else hide(); } }
 
   var fromList = false, listScroll = 0;
-  function foot(html) { $("eneFoot").innerHTML = html || '<span class="bib-src">A hit hangjai – Romániai Magyar Baptista Gyülekezetek Szövetsége</span>'; }
+  function foot(html) { $("eneFoot").innerHTML = html || '<span></span>'; }
   function showBox() { if (el.hidden) { el.hidden = false; document.body.classList.add("bib-open"); history.pushState({ tab: history.state && history.state.tab, ene: 1 }, ""); } }
 
   /* ---------- énekkereső ---------- */
@@ -141,7 +141,7 @@
     }, function () { body.innerHTML = '<div class="bib-msg">' + t("fail") + "</div>"; });
   }
 
-  /* ---------- MIDI-kíséret: saját értelmező és orgonaszerű szintetizátor (a Hit hangjai alkalmazásból) ---------- */
+  /* ---------- MIDI-kíséret: saját értelmező és orgonaszerű szintetizátor ---------- */
   var actx = null, mrate = ls("hh-tempo", 100) / 100;
   function midiUrl(n, v) { return "midi/" + String(n).padStart(3, "0") + (v || "") + ".mid"; }
   function parseMidi(buf) {
