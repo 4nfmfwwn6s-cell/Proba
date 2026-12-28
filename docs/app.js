@@ -16,7 +16,7 @@
       noToday: function (d) { return "A mai naphoz (" + d + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható."; },
       search: "Keresés: gyülekezet, település, lelkipásztor…", district: "Körzet", allSec: "Minden körzet és lista",
       items: " tétel", none: "Nincs találat.", hits: " találat", back: "‹ Vissza a listákhoz", map: "📍 Térkép", town: "📍 Település", yt: "▶ YouTube", sermons: "▶ Igehirdetései", roma: "roma",
-      evAll: "Minden alkalom", evKorAll: "Minden missziókerület", evNone: "Ebben az időszakban nincs alkalom.", evToday: "Ma", evCal: "📅 Naptáramba", evDir: "📇 Címlista", evBy: "Szervező: ", evServes: "Szolgál: ", evLink: "🔗 Részletek", evDay: "Alkalom ezen a napon", evPlaceLater: "helyszín később", evSrcF: "RMBGYSZ eseménynaptár", evSrcG: "gyülekezeti beküldés",
+      evAll: "Minden alkalom", evKorAll: "Minden missziókerület", evNone: "Ebben az időszakban nincs alkalom.", evToday: "Ma", evCal: "📅 Naptáramba", evDir: "📇 Címlista", evBy: "Szervező: ", evChurch: "Gyülekezet: ", evServes: "Szolgál: ", evLink: "🔗 Részletek", evDay: "Alkalom ezen a napon", evPlaceLater: "helyszín később", evSrcF: "RMBGYSZ eseménynaptár", evSrcG: "gyülekezeti beküldés",
       evF: { konferencia: "Konferencia", noi: "Női alkalom", ifjusagi: "Ifjúsági, gyermek", tabor: "Tábor", lelkipasztori: "Lelkipásztori", valaszto: "Választó, kongresszus", unnep: "Hálaadó, ünnepély, koncert", evangelizacio: "Evangelizáció", bemerites: "Bemerítés", egyeb: "Egyéb" },
       parent: function (x) { return x + " körzetéhez tartozik"; }, other: "🌐 English", otherLabel: "Switch to English" },
     en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabHome: "Compass", hPre: "TRANSYLVANIAN", hT1: "BAPTIST", hT2: "COMPASS", hIgek: "Scripture", hUt: "Directions", hKozv: "Live streams", hAlk: "Events", tabAlk: "Events", evPast: "Show past events", evSubmit: "+ Submit an event", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
@@ -25,7 +25,7 @@
       noToday: function (d) { return "There is no reading for today (" + d + ") in Vezérfonal 2027; the nearest day is shown."; },
       search: "Search: church, town, pastor…", district: "District", allSec: "All districts and lists",
       items: " entries", none: "No results.", hits: " results", back: "‹ Back to lists", map: "📍 Map", town: "📍 Village", yt: "▶ YouTube", sermons: "▶ Sermons", roma: "Roma",
-      evAll: "All events", evKorAll: "All mission districts", evNone: "No events in this period.", evToday: "Today", evCal: "📅 Add to calendar", evDir: "📇 Directory", evBy: "Organiser: ", evServes: "Speaker: ", evLink: "🔗 Details", evDay: "Event on this day", evPlaceLater: "venue to be announced", evSrcF: "RMBGYSZ calendar", evSrcG: "submitted by a church",
+      evAll: "All events", evKorAll: "All mission districts", evNone: "No events in this period.", evToday: "Today", evCal: "📅 Add to calendar", evDir: "📇 Directory", evBy: "Organiser: ", evChurch: "Church: ", evServes: "Speaker: ", evLink: "🔗 Details", evDay: "Event on this day", evPlaceLater: "venue to be announced", evSrcF: "RMBGYSZ calendar", evSrcG: "submitted by a church",
       evF: { konferencia: "Conference", noi: "Women", ifjusagi: "Youth & children", tabor: "Camp", lelkipasztori: "Pastors", valaszto: "Elections, congress", unnep: "Thanksgiving, celebration, concert", evangelizacio: "Evangelism", bemerites: "Baptism", egyeb: "Other" },
       parent: function (x) { return "Belongs to the district of " + x; }, other: "🌐 Magyar", otherLabel: "Váltás magyarra" }
   };
@@ -446,6 +446,7 @@
       return (c.helyek || []).some(function (h) { if (norm(h.nev) === full && (!par || cn === par) && h.cim) { hit = h.cim; return true; } });
     });
     if (!hit) return;
+    x.gyul = sp.length > 1 ? sp[1] + " (" + sp[0] + ")" : sp[0];
     if (!x.hely) x.hely = hit;
     if (!x.terkep || x.hely === hit) { var g = GEO[hit]; x.terkep = g && g.c ? { c: g.c } : { q: g && g.q ? g.q : normAddr(hit) }; }
   }
@@ -502,7 +503,8 @@
     h += '<div class="evmeta">' + esc(rangeText(x)) + (x.ido ? " · " + esc(x.ido) : "") + "</div>";
     h += '<div class="evmeta">📍 ' + (x.hely ? abbrHtml(x.hely) : '<i>' + L("evPlaceLater") + "</i>") + "</div>";
     if (x.szolgal) h += '<div class="evmeta">' + L("evServes") + esc(x.szolgal) + "</div>";
-    if (x.szervezo && x.szervezo !== "RMBGYSZ") h += '<div class="evmeta">' + L("evBy") + abbrHtml(x.szervezo) + (ESD.rovid[x.szervezo] ? " – " + esc(ESD.rovid[x.szervezo]) : "") + "</div>";
+    if (x.gyul) h += '<div class="evmeta">' + L("evChurch") + esc(x.gyul) + (LANG === "en" ? " Baptist Church" : " – baptista gyülekezet") + "</div>";
+    else if (x.szervezo && x.szervezo !== "RMBGYSZ") h += '<div class="evmeta">' + L("evBy") + abbrHtml(x.szervezo) + (ESD.rovid[x.szervezo] ? " – " + esc(ESD.rovid[x.szervezo]) : "") + "</div>";
     if (x.leiras) h += '<p class="evdesc">' + esc(x.leiras) + "</p>";
     h += '<div class="evbtns"><span class="evtag">' + esc(L("evF")[x.fajta] || "") + "</span>" + evMapLink(x) +
       (x.cimlista ? '<button class="evbtn" data-dir="' + esc(x.cimlista) + '">' + L("evDir") + "</button>" : "") +
@@ -560,7 +562,7 @@
     function e(s) { return String(s).replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n"); }
     lines.push("SUMMARY:" + e(x.cim));
     if (x.hely) lines.push("LOCATION:" + e(x.hely));
-    var desc = [x.szolgal ? "Szolgál: " + x.szolgal : "", x.szervezo ? "Szervező: " + (ESD.rovid[x.szervezo] || x.szervezo) : "", x.leiras || "", x.link || "", "Baptista Iránytű – " + location.href.split("#")[0]].filter(Boolean).join("\n");
+    var desc = [x.szolgal ? "Szolgál: " + x.szolgal : "", x.gyul ? "Gyülekezet: " + x.gyul + " – baptista gyülekezet" : x.szervezo ? "Szervező: " + (ESD.rovid[x.szervezo] || x.szervezo) : "", x.leiras || "", x.link || "", "Baptista Iránytű – " + location.href.split("#")[0]].filter(Boolean).join("\n");
     lines.push("DESCRIPTION:" + e(desc), "END:VEVENT", "END:VCALENDAR");
     return lines.join("\r\n");
   }
