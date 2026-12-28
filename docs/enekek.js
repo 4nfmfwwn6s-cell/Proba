@@ -1,12 +1,12 @@
-/* Baptista Iránytű – Énekeskönyv (kotta nélkül): énekszöveg és MIDI-kíséret.
+/* Baptista Iránytű – Énekek (kotta nélkül): énekszöveg és MIDI-kíséret.
    A szövegek (enekszoveg.json) és a kíséretek (midi/) első használatkor letöltődnek,
    a service worker elmenti őket, utána internet nélkül is működnek. */
 (function () {
   "use strict";
   var DATA = null, loading = null, LIST = null, el = null, lang = "hu";
   var TX = {
-    hu: { load: "Az ének betöltése…", fail: "Az énekek még nincsenek a telefonon. Kapcsolódj egyszer az internethez, utána offline is elérhetők.", close: "Bezárás", play: "▶ Kíséret", canon: "▶ Kánon", pause: "❚❚ Szünet", loading: "Betöltés…", err: "A kíséret nem játszható le", song: "Ének", kanon: "Kánon", slow: "Lassabban", fast: "Gyorsabban", nf: "Ez az ének nem található:", ph: "Szám, cím vagy szövegrészlet…", list: "‹ Vissza a listához", prev: "‹ Előző", next: "Következő ›", none: "Nincs találat. Próbáld a cím elejét vagy egy szövegrészt.", hits: " találat", book: "Énekeskönyv (kotta nélkül)", inText: "szövegben" },
-    en: { load: "Loading the hymn…", fail: "The hymns are not on this device yet. Connect to the internet once; after that they work offline.", close: "Close", play: "▶ Accompaniment", canon: "▶ Canon", pause: "❚❚ Pause", loading: "Loading…", err: "Cannot play the accompaniment", song: "Hymn", kanon: "Canon", slow: "Slower", fast: "Faster", nf: "Hymn not found:", ph: "Number, title or words…", list: "‹ Back to the list", prev: "‹ Previous", next: "Next ›", none: "No results.", hits: " results", book: "Hymnbook (text only)", inText: "in text" }
+    hu: { load: "Az ének betöltése…", fail: "Az énekek még nincsenek a telefonon. Kapcsolódj egyszer az internethez, utána offline is elérhetők.", close: "Bezárás", play: "▶ Kíséret", canon: "▶ Kánon", pause: "❚❚ Szünet", loading: "Betöltés…", err: "A kíséret nem játszható le", song: "Ének", kanon: "Kánon", slow: "Lassabban", fast: "Gyorsabban", nf: "Ez az ének nem található:", ph: "Szám, cím vagy szövegrészlet…", list: "‹ Vissza a listához", prev: "‹ Előző", next: "Következő ›", none: "Nincs találat. Próbáld a cím elejét vagy egy szövegrészt.", hits: " találat", book: "Énekek (kotta nélkül)", inText: "szövegben" },
+    en: { load: "Loading the hymn…", fail: "The hymns are not on this device yet. Connect to the internet once; after that they work offline.", close: "Close", play: "▶ Accompaniment", canon: "▶ Canon", pause: "❚❚ Pause", loading: "Loading…", err: "Cannot play the accompaniment", song: "Hymn", kanon: "Canon", slow: "Slower", fast: "Faster", nf: "Hymn not found:", ph: "Number, title or words…", list: "‹ Back to the list", prev: "‹ Previous", next: "Next ›", none: "No results.", hits: " results", book: "Hymns (text only)", inText: "in text" }
   };
   function t(k) { return TX[lang][k]; }
   function $(id) { return document.getElementById(id); }
