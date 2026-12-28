@@ -230,3 +230,34 @@ abbr { text-decoration: underline dotted; cursor: help; }
 .evintro { padding: 10px 14px; margin-bottom: 4px; font-size: .9rem; color: var(--muted); line-height: 1.4; }
 .evintro b { color: var(--accent); }
 .ev-hint { font-size: .78rem; color: var(--muted); margin-top: 6px; text-align: center; }
+
+/* Bibliaolvasó */
+button.bibref { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border-bottom: 1px dashed currentColor; }
+.golden button.bibref { border-bottom-style: dotted; }
+.bibico { font-size: .85em; opacity: .75; }
+button.bibref:hover, button.bibref:focus-visible { color: var(--accent); outline: none; }
+.bib-browse { display: block; margin: 14px auto 2px; background: none; border: 1px solid var(--accent-light); border-radius: 10px; padding: 8px 14px; color: var(--accent); font: inherit; font-size: .9rem; cursor: pointer; }
+body.bib-open { overflow: hidden; }
+.bib { position: fixed; inset: 0; z-index: 1000; background: rgba(40, 24, 12, .55); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.bib[hidden] { display: none; }
+.bib-box { background: var(--panel); color: var(--text); width: min(720px, 100%); max-height: 100%; height: 92vh; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.bib-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #7a4b2a; color: #fff; }
+.bib-head b { font-size: 1.05rem; }
+.bib-x { background: rgba(255,255,255,.18); border: 0; color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+.bib-nav { display: flex; gap: 8px; padding: 10px 14px 0; }
+.bib-nav[hidden] { display: none; }
+.bib-nav select { flex: 1; min-width: 0; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--accent-light); background: var(--bg); color: var(--text); font: inherit; font-size: .9rem; }
+.bib-nav select:last-child { flex: 0 0 110px; }
+.bib-body { flex: 1; overflow-y: auto; padding: 12px 18px 16px; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.6; -webkit-overflow-scrolling: touch; }
+.bib-body p { margin: 0 0 .45em; }
+.bib-body sup { font-family: system-ui, sans-serif; font-size: .68em; font-weight: 700; color: var(--accent, #7a4b2a); margin-right: 4px; }
+.bib-body p.hl { background: color-mix(in srgb, var(--today) 35%, transparent); border-left: 3px solid var(--gold); padding: 1px 8px 1px 9px; margin: 0 -12px 0 -12px; }
+.bib-ref { font-family: system-ui, sans-serif; font-weight: 800; color: var(--accent, #7a4b2a); margin: 6px 0 6px; }
+.bib-ch { font-family: system-ui, sans-serif; font-size: .8rem; font-weight: 700; color: var(--muted, #8a7a6a); text-transform: uppercase; letter-spacing: .05em; margin: 10px 0 4px; }
+.bib-pass { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--accent-light); }
+.bib-pass:last-child { border-bottom: 0; }
+.bib-btn { background: var(--accent-light); color: var(--link); border: 0; border-radius: 9px; padding: 7px 12px; font: 600 .85rem system-ui, sans-serif; cursor: pointer; }
+.bib-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--accent-light); }
+.bib-src { font-size: .75rem; color: var(--muted, #8a7a6a); margin: 0 auto; }
+.bib-msg { color: var(--muted, #8a7a6a); padding: 30px 6px; text-align: center; font-family: system-ui, sans-serif; }
+@media (max-width: 600px) { .bib { padding: 0; } .bib-box { height: 100%; border-radius: 0; } }
