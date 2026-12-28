@@ -98,7 +98,7 @@
   function hymns(list) {
     var EN_ = window.IRANYTU_ENEK; if (!EN_ || !list || !list.length) return "";
     return '<div class="hymns"><span class="hl-lab">🎵 ' + L("hymns") + "</span> " + list.map(function (n) {
-      return '<button class="hymn" data-ene="' + n + '" title="' + esc(L("hymnOpen")) + '"><u>' + n + "</u> " + esc(EN_.t[n] || "") + "</button>";
+      return '<button class="hymn" data-ene="' + n + '" title="' + esc(L("hymnOpen")) + '"><u>' + esc(EN_.t[n] || n) + "</u></button>";
     }).join('<span class="hsep"> · </span>') + "</div>";
   }
   function block(label, ref, title, extra, songs) {

@@ -266,7 +266,7 @@ body.bib-open { overflow: hidden; }
 .hymns .hl-lab { font-weight: 600; }
 button.hymn { all: unset; cursor: pointer; color: var(--text); white-space: nowrap; }
 button.hymn:hover, button.hymn:focus-visible { color: var(--accent); }
-.hymn u { font-weight: 700; color: var(--accent); text-underline-offset: 2px; }
+.hymn u { font-weight: 600; color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 600px) { button.hymn { white-space: normal; } }
 /* Énekszöveg és kíséret */
 .ene-player { padding: 10px 14px; border-bottom: 1px solid var(--accent-light); display: flex; flex-direction: column; gap: 8px; }
