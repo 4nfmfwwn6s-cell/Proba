@@ -427,7 +427,7 @@
       var ig = isoOf(g("ig"));
       var x = { id: "bek-" + i + "-" + tol, tol: tol, cim: g("cim"), szervezo: g("sz") || g("sz2"), fajta: fajtaOf(g("fajta")), forras: "bek" };
       if (ig && ig > tol) x.ig = ig;
-      if (g("ido")) x.ido = g("ido").replace(/^(\d\d?:\d\d):\d\d$/, "$1");
+      var tm = g("ido").match(/(\d\d?):(\d\d)(?::\d\d)?\s*$/); if (tm) x.ido = (+tm[1]) + ":" + tm[2];
       if (g("hely")) { x.hely = g("hely"); x.terkep = { q: g("hely") }; }
       if (g("szolgal")) x.szolgal = g("szolgal");
       if (g("leiras")) x.leiras = g("leiras");
