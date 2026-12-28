@@ -301,3 +301,4 @@ button.hymn:hover, button.hymn:focus-visible { color: var(--accent); }
 .ene-tt { flex: 1; }
 .ene-tt small { display: block; color: var(--muted); font-size: .82em; margin-top: 2px; }
 .ene-list mark { background: var(--today); color: inherit; border-radius: 3px; }
+.bib-sub { display: block; font-size: .75rem; color: var(--muted); margin-top: 1px; }
