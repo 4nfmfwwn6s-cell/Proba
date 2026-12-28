@@ -5,8 +5,8 @@
   "use strict";
   var DATA = null, loading = null, LIST = null, el = null, lang = "hu";
   var TX = {
-    hu: { load: "Az ének betöltése…", fail: "Az énekek még nincsenek a telefonon. Kapcsolódj egyszer az internethez, utána offline is elérhetők.", close: "Bezárás", play: "▶ Kíséret", canon: "▶ Kánon", pause: "❚❚ Szünet", loading: "Betöltés…", err: "A kíséret nem játszható le", song: "Ének", kanon: "Kánon", slow: "Lassabban", fast: "Gyorsabban", nf: "Ez az ének nem található:" },
-    en: { load: "Loading the hymn…", fail: "The hymns are not on this device yet. Connect to the internet once; after that they work offline.", close: "Close", play: "▶ Accompaniment", canon: "▶ Canon", pause: "❚❚ Pause", loading: "Loading…", err: "Cannot play the accompaniment", song: "Hymn", kanon: "Canon", slow: "Slower", fast: "Faster", nf: "Hymn not found:" }
+    hu: { load: "Az ének betöltése…", fail: "Az énekek még nincsenek a telefonon. Kapcsolódj egyszer az internethez, utána offline is elérhetők.", close: "Bezárás", play: "▶ Kíséret", canon: "▶ Kánon", pause: "❚❚ Szünet", loading: "Betöltés…", err: "A kíséret nem játszható le", song: "Ének", kanon: "Kánon", slow: "Lassabban", fast: "Gyorsabban", nf: "Ez az ének nem található:", ph: "Énekszám, cím vagy szövegrész…", list: "‹ Vissza a listához", prev: "‹ Előző", next: "Következő ›", none: "Nincs találat. Próbáld a cím elejét vagy egy szövegrészt.", hits: " találat", book: "A hit hangjai – énekeskönyv", inText: "szövegben" },
+    en: { load: "Loading the hymn…", fail: "The hymns are not on this device yet. Connect to the internet once; after that they work offline.", close: "Close", play: "▶ Accompaniment", canon: "▶ Canon", pause: "❚❚ Pause", loading: "Loading…", err: "Cannot play the accompaniment", song: "Hymn", kanon: "Canon", slow: "Slower", fast: "Faster", nf: "Hymn not found:", ph: "Number, title or words…", list: "‹ Back to the list", prev: "‹ Previous", next: "Next ›", none: "No results.", hits: " results", book: "A hit hangjai – hymnbook", inText: "in text" }
   };
   function t(k) { return TX[lang][k]; }
   function $(id) { return document.getElementById(id); }
@@ -45,12 +45,20 @@
     el.id = "ene"; el.className = "bib"; el.hidden = true;
     el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
     el.innerHTML = '<div class="bib-box"><div class="bib-head"><b id="eneTitle"></b><button id="eneClose" class="bib-x">✕</button></div>' +
+      '<div class="ene-search" id="eneSearch" hidden><input id="eneQ" type="text" autocomplete="off" inputmode="search"><button class="bib-btn" id="eneClr" hidden>✕</button></div>' +
       '<div class="ene-player" id="enePlayer" hidden><div class="ene-trk" id="eneTrk"></div>' +
       '<div class="ene-ctl"><button class="bib-btn ene-play" id="enePlay"></button><div class="ene-prog" id="eneProg"><i id="eneFill"></i></div>' +
       '<span class="ene-tm" id="eneTime">0:00</span><span class="ene-tempo"><button class="bib-btn" id="eneSlow">−</button><span id="eneTempo">100%</span><button class="bib-btn" id="eneFast">+</button></span></div></div>' +
-      '<div class="bib-body ene-body" id="eneBody"></div><div class="bib-foot" id="eneFoot"><span class="bib-src">A hit hangjai – Romániai Magyar Baptista Gyülekezetek Szövetsége</span></div></div>';
+      '<div class="bib-body ene-body" id="eneBody"></div><div class="bib-foot" id="eneFoot"></div></div>';
     document.body.appendChild(el);
-    el.addEventListener("click", function (e) { if (e.target === el || e.target.id === "eneClose") close(); });
+    el.addEventListener("click", function (e) {
+      if (e.target === el || e.target.id === "eneClose") return close();
+      var s = e.target.closest("[data-song]"); if (s) { open(s.getAttribute("data-song"), lang, true); return; }
+      if (e.target.closest("[data-list]")) browse(lang, true);
+    });
+    var tmr = null;
+    $("eneQ").addEventListener("input", function () { $("eneClr").hidden = !this.value; clearTimeout(tmr); tmr = setTimeout(renderList, 120); });
+    $("eneClr").onclick = function () { $("eneQ").value = ""; this.hidden = true; renderList(); $("eneQ").focus(); };
     $("enePlay").onclick = mToggle; $("eneProg").onclick = mSeek;
     $("eneSlow").onclick = function () { mTempo(-0.05); }; $("eneFast").onclick = function () { mTempo(0.05); };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !el.hidden) close(); });
@@ -60,13 +68,60 @@
   function hide() { mStop(true); el.hidden = true; document.body.classList.remove("bib-open"); }
   function close() { if (el && !el.hidden) { if (history.state && history.state.ene) history.back(); else hide(); } }
 
-  function open(n, lg) {
+  var fromList = false, listScroll = 0;
+  function foot(html) { $("eneFoot").innerHTML = html || '<span class="bib-src">A hit hangjai – Romániai Magyar Baptista Gyülekezetek Szövetsége</span>'; }
+  function showBox() { if (el.hidden) { el.hidden = false; document.body.classList.add("bib-open"); history.pushState({ tab: history.state && history.state.tab, ene: 1 }, ""); } }
+
+  /* ---------- énekkereső ---------- */
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function squash(s) { return norm(s).replace(/[^a-z0-9]/g, ""); }
+  var IDX = null, NUMS = null;
+  function index() {
+    if (IDX) return;
+    NUMS = Object.keys(DATA.t).map(Number).sort(function (x, y) { return x - y; }).map(String);
+    IDX = {}; NUMS.forEach(function (n) { IDX[n] = { t: norm(DATA.t[n]), tq: squash(DATA.t[n]), s: squash((DATA.s[n] || "") + " " + (DATA.s[n + "a"] || "")) }; });
+  }
+  function hl(tt, q) { var i = norm(tt).indexOf(q); if (!q || i < 0) return esc(tt); return esc(tt.slice(0, i)) + "<mark>" + esc(tt.slice(i, i + q.length)) + "</mark>" + esc(tt.slice(i + q.length)); }
+  function snippet(n, qs) { var ls_ = (DATA.s[n] || "").split("\n"); for (var i = 0; i < ls_.length; i++) if (squash(ls_[i]).indexOf(qs) >= 0) return ls_[i].replace(/^\d+\.\s*/, "").trim(); return ""; }
+  function renderList() {
+    index();
+    var raw = $("eneQ").value.trim(), q = norm(raw), qs = squash(raw), out = [];
+    if (!raw) out = NUMS.map(function (n) { return [n, esc(DATA.t[n]), ""]; });
+    else if (/^\d+$/.test(raw)) out = NUMS.filter(function (n) { return n.indexOf(raw) === 0; }).map(function (n) { return [n, esc(DATA.t[n]), ""]; });
+    else {
+      var seen = {};
+      NUMS.forEach(function (n) { if (IDX[n].t.indexOf(q) === 0) { out.push([n, hl(DATA.t[n], q), ""]); seen[n] = 1; } });
+      NUMS.forEach(function (n) { if (!seen[n] && (IDX[n].t.indexOf(q) >= 0 || (qs && IDX[n].tq.indexOf(qs) >= 0))) { out.push([n, hl(DATA.t[n], q), ""]); seen[n] = 1; } });
+      if (qs.length >= 3) NUMS.forEach(function (n) { if (!seen[n] && IDX[n].s.indexOf(qs) >= 0) out.push([n, esc(DATA.t[n]), "…" + esc(snippet(n, qs)) + "…"]); });
+    }
+    var h = raw ? '<p class="ene-meta">' + out.length + t("hits") + "</p>" : "";
+    h += out.length ? '<ul class="ene-list">' + out.map(function (r) {
+      return '<li><button data-song="' + r[0] + '"><span class="ene-num">' + r[0] + '.</span><span class="ene-tt">' + r[1] + (r[2] ? "<small>" + r[2] + "</small>" : "") + "</span></button></li>";
+    }).join("") + "</ul>" : '<p class="bib-msg">' + t("none") + "</p>";
+    $("eneBody").innerHTML = h;
+  }
+  function browse(lg, back) {
+    lang = lg === "en" ? "en" : "hu"; ui(); fromList = true;
+    mStop(true); $("enePlayer").hidden = true;
+    $("eneTitle").textContent = "🎵 " + t("book");
+    $("eneClose").setAttribute("aria-label", t("close"));
+    $("eneQ").placeholder = t("ph"); $("eneSearch").hidden = false; foot();
+    showBox();
+    $("eneBody").innerHTML = '<div class="bib-msg">' + t("load") + "</div>";
+    load().then(function () { renderList(); $("eneBody").scrollTop = back ? listScroll : 0; if (!back && window.innerWidth > 700) $("eneQ").focus(); },
+      function () { $("eneBody").innerHTML = '<div class="bib-msg">' + t("fail") + "</div>"; });
+  }
+
+  function open(n, lg, viaList) {
     lang = lg === "en" ? "en" : "hu"; n = String(n);
     ui();
+    if (viaList && !$("eneSearch").hidden) listScroll = $("eneBody").scrollTop;
+    if (!viaList) fromList = false;
+    $("eneSearch").hidden = true;
     $("eneClose").setAttribute("aria-label", t("close"));
     $("eneTitle").textContent = n + ".";
     $("enePlayer").hidden = true;
-    if (el.hidden) { el.hidden = false; document.body.classList.add("bib-open"); history.pushState({ tab: history.state && history.state.tab, ene: 1 }, ""); }
+    showBox();
     var body = $("eneBody");
     body.innerHTML = '<div class="bib-msg">' + t("load") + "</div>";
     load().then(function () {
@@ -78,6 +133,10 @@
         if (DATA.s[n + v]) h += '<h4 class="ene-var">' + n + v + ". " + t("kanon").toLowerCase() + "</h4>" + lyricsHtml(DATA.s[n + v]);
       });
       body.innerHTML = h; body.scrollTop = 0;
+      index(); var i = NUMS.indexOf(n), pv = NUMS[i - 1], nx = NUMS[i + 1];
+      foot((pv ? '<button class="bib-btn" data-song="' + pv + '">' + t("prev") + "</button>" : "<span></span>") +
+        (fromList ? '<button class="bib-btn" data-list="1">' + t("list") + "</button>" : "") +
+        (nx ? '<button class="bib-btn" data-song="' + nx + '">' + t("next") + "</button>" : "<span></span>"));
       midiSong(n);
     }, function () { body.innerHTML = '<div class="bib-msg">' + t("fail") + "</div>"; });
   }
@@ -185,5 +244,5 @@
     $("enePlayer").hidden = false; mUi();
   }
 
-  window.Enekek = { open: open, preload: function () { return load().catch(function () {}); } };
+  window.Enekek = { open: open, browse: browse, preload: function () { return load().catch(function () {}); } };
 })();

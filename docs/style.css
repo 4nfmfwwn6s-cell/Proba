@@ -236,7 +236,8 @@ button.bibref { all: unset; cursor: pointer; display: inline-flex; align-items: 
 .golden button.bibref { border-bottom-style: dotted; }
 .bibico { font-size: .85em; opacity: .75; }
 button.bibref:hover, button.bibref:focus-visible { color: var(--accent); outline: none; }
-.bib-browse { display: block; margin: 14px auto 2px; background: none; border: 1px solid var(--accent-light); border-radius: 10px; padding: 8px 14px; color: var(--accent); font: inherit; font-size: .9rem; cursor: pointer; }
+.bib-browses { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 2px; }
+.bib-browse { display: block; margin: 0; background: none; border: 1px solid var(--accent-light); border-radius: 10px; padding: 8px 14px; color: var(--accent); font: inherit; font-size: .9rem; cursor: pointer; }
 body.bib-open { overflow: hidden; }
 .bib { position: fixed; inset: 0; z-index: 1000; background: rgba(40, 24, 12, .55); display: flex; align-items: center; justify-content: center; padding: 12px; }
 .bib[hidden] { display: none; }
@@ -289,3 +290,14 @@ button.hymn:hover, button.hymn:focus-visible { color: var(--accent); }
 .ene-src { color: var(--muted); font-size: .8em; }
 .ene-var { font-size: .85rem; color: var(--accent); margin: 1.2em 0 .4em; text-transform: uppercase; letter-spacing: .04em; }
 @media (max-width: 600px) { .ene-ctl { flex-wrap: wrap; } .ene-prog { flex-basis: 100%; order: 3; } }
+.ene-search { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--accent-light); }
+.ene-search[hidden] { display: none; }
+.ene-search input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--accent-light); background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+.ene-meta { font-size: .8rem; color: var(--muted); margin: 0 0 6px; }
+.ene-list { list-style: none; margin: 0; padding: 0; }
+.ene-list button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 10px; width: 100%; padding: 9px 4px; border-bottom: 1px solid var(--accent-light); }
+.ene-list button:hover, .ene-list button:focus-visible { background: var(--accent-light); }
+.ene-num { flex: 0 0 44px; text-align: right; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ene-tt { flex: 1; }
+.ene-tt small { display: block; color: var(--muted); font-size: .82em; margin-top: 2px; }
+.ene-list mark { background: var(--today); color: inherit; border-radius: 3px; }
