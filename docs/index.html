@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Baptista Iránytű – Erdély</title>
-<meta name="description" content="Erdélyi magyar baptista iránytű: Vezérfonal 2027 bibliaolvasó naptár, gyülekezeti címlista térképpel, YouTube-közvetítések">
+<meta name="description" content="Erdélyi magyar baptista iránytű: Vezérfonal 2027 bibliaolvasó naptár, gyülekezeti címlista térképpel, YouTube-közvetítések, szövetségi és gyülekezeti alkalmak">
 <meta name="theme-color" content="#7a4b2a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -39,11 +39,13 @@
         <button class="hot n" data-go="igek" aria-label="Igék"></button>
         <button class="hot w" data-go="cimlista" aria-label="Útvonalak"></button>
         <button class="hot e" data-go="kozvetites" aria-label="Közvetítések"></button>
+        <button class="hot s" data-go="alkalmak" aria-label="Alkalmak"></button>
       </div>
       <div class="h-btns">
         <button data-go="igek"><span class="i">📖</span><span data-i="hIgek">Igék</span></button>
         <button data-go="cimlista"><span class="i">📍</span><span data-i="hUt">Útvonalak</span></button>
         <button data-go="kozvetites"><span class="i">▶️</span><span data-i="hKozv">Közvetítések</span></button>
+        <button data-go="alkalmak"><span class="i">📅</span><span data-i="hAlk">Alkalmak</span></button>
       </div>
     </div>
   </section>
@@ -68,6 +70,27 @@
     </div>
   </section>
 
+  <!-- ALKALMAK -->
+  <section id="view-alkalmak" class="view" hidden>
+    <div class="layout">
+      <div class="calendar card">
+        <div class="cal-nav">
+          <button id="evPrev" aria-label="Előző hónap">‹</button>
+          <div id="evMonth" class="month-label"></div>
+          <button id="evNext" aria-label="Következő hónap">›</button>
+        </div>
+        <div class="cal-grid" id="evGrid"></div>
+        <div class="ev-filters">
+          <select id="evFajta" aria-label="Fajta"></select>
+          <select id="evKor" aria-label="Missziókerület"></select>
+        </div>
+        <label class="ev-past"><input type="checkbox" id="evPast"> <span data-i="evPast">Elmúlt alkalmak is</span></label>
+        <button id="evSubmit" class="ev-submit" hidden data-i="evSubmit">+ Alkalom beküldése</button>
+      </div>
+      <div id="evList" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- CÍMLISTA -->
   <section id="view-cimlista" class="view" hidden>
     <div class="search-bar card">
@@ -86,6 +109,7 @@
 <nav class="tabbar">
   <button data-tab="home"><span class="ico">🧭</span><span data-i="tabHome">Iránytű</span></button>
   <button data-tab="igek"><span class="ico">📖</span><span data-i="tabIgek">Igék</span></button>
+  <button data-tab="alkalmak"><span class="ico">📅</span><span data-i="tabAlk">Alkalmak</span></button>
   <button data-tab="cimlista"><span class="ico">📇</span><span data-i="tabCim">Címlista</span></button>
   <button data-tab="kozvetites"><span class="ico">▶️</span><span data-i="tabKozv">Közvetítések</span></button>
 </nav>
@@ -93,6 +117,7 @@
 <script src="data.js"></script>
 <script src="en.js"></script>
 <script src="geo.js"></script>
+<script src="esemenyek.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

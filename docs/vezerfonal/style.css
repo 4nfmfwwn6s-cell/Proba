@@ -190,3 +190,40 @@ body.home main { max-width: none; padding: 0; }
   font-size: clamp(14px, 4.2vw, 22px); font-weight: 800; }
 .h-btns button .i { font-size: 1.6em; }
 @media (hover: hover) { .h-btns button:hover { background: rgba(255,255,255,.2); } }
+
+/* Alkalmak */
+.cal-grid button.ev::before { content: ""; position: absolute; left: 22%; right: 22%; bottom: 2px; height: 3px; border-radius: 2px; background: var(--gold); }
+.cal-grid button.sel.ev::before { background: #f1d98a; }
+#evGrid button:disabled { color: var(--muted); opacity: .55; }
+#evGrid button.ev { font-weight: 700; color: var(--text); }
+#evGrid button.ev.sun { color: var(--sunday); }
+#evGrid button.sel { color: #fff; }
+.ev-filters { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.ev-filters select { font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--accent-light); border-radius: 10px; padding: 8px 10px; }
+.ev-past { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.ev-submit { width: 100%; margin-top: 10px; border: 0; border-radius: 10px; padding: 11px; background: var(--accent); color: #fff; font-weight: 700; }
+#evList .group-title:first-child { margin-top: 4px; }
+.evcard { display: flex; gap: 12px; padding: 12px 14px; margin-bottom: 10px; scroll-margin-top: 70px; }
+.evcard.past { opacity: .6; }
+.evcard.now { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(154,106,0,.25); }
+.evcard.hit { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.evdate { flex: 0 0 56px; text-align: center; background: var(--accent-light); border-radius: 10px; padding: 6px 2px; align-self: flex-start; }
+.evdate b { display: block; font-size: 1.5rem; line-height: 1.1; color: var(--accent); }
+.evdate span { font-size: .8rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.evdate i { display: block; font-style: normal; font-size: .72rem; color: var(--muted); margin-top: 2px; }
+.evbody { flex: 1; min-width: 0; }
+.evbody h4 { margin: 0 0 3px; font-size: 1.05rem; }
+.evmeta { font-size: .9rem; color: var(--muted); margin-top: 2px; }
+.evdesc { margin: 6px 0 0; font-size: .92rem; line-height: 1.4; white-space: pre-line; }
+.evbtns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.evbtns a.maps.sm, .evbtn { display: inline-block; padding: 3px 9px; border-radius: 8px; background: rgba(122,75,42,.1); border: 0; color: var(--link);
+  font-size: .82rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.evtag { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: var(--gold); }
+.evsrc { font-size: .72rem; color: var(--faint); margin-top: 6px; }
+.nowb { font-size: .7rem; background: var(--gold); color: #fff; border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
+abbr { text-decoration: underline dotted; cursor: help; }
+.evday .evlink { display: block; width: 100%; text-align: left; margin-top: 6px; border: 1px solid var(--accent-light); background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: .95rem; }
+.h-compass .hot.s { left: 38%; top: 70%; }
+.h-btns { flex-wrap: wrap; }
+.h-btns button { flex: 1 1 22%; min-width: 0; }
+@media (max-width: 480px) { .h-btns button { flex: 1 1 40%; } }

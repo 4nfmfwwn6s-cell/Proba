@@ -10,19 +10,23 @@
   var EN = window.VEZERFONAL_EN || { t: {}, r: {}, s: {} };
   var LANG = localStorage.getItem("vf-lang") || ((navigator.language || "hu").slice(0, 2) === "hu" ? "hu" : "en");
   var UI = {
-    hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabHome: "Iránytű", hPre: "ERDÉLYI", hT1: "BAPTISTA", hT2: "IRÁNYTŰ", hIgek: "Igék", hUt: "Útvonalak", hKozv: "Közvetítések", tabIgek: "Vezérfonal", tabCim: "Címlista", tabKozv: "Közvetítések",
+    hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabHome: "Iránytű", hPre: "ERDÉLYI", hT1: "BAPTISTA", hT2: "IRÁNYTŰ", hIgek: "Igék", hUt: "Útvonalak", hKozv: "Közvetítések", hAlk: "Alkalmak", tabAlk: "Alkalmak", evPast: "Elmúlt alkalmak is", evSubmit: "+ Alkalom beküldése", tabIgek: "Vezérfonal", tabCim: "Címlista", tabKozv: "Közvetítések",
       prevMonth: "Előző hónap", nextMonth: "Következő hónap", week: ". hét", morning: "Reggeli ige", evening: "Esti ige",
       prayer: "Imaóra", prayerWeek: "Imaóra – a hét imaórája", study: "Bibliaóra", golden: "Aranymondás: ",
       noToday: function (d) { return "A mai naphoz (" + d + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható."; },
       search: "Keresés: gyülekezet, település, lelkipásztor…", district: "Körzet", allSec: "Minden körzet és lista",
       items: " tétel", none: "Nincs találat.", hits: " találat", back: "‹ Vissza a listákhoz", map: "📍 Térkép", town: "📍 Település", yt: "▶ YouTube", sermons: "▶ Igehirdetései", roma: "roma",
+      evAll: "Minden alkalom", evKorAll: "Minden missziókerület", evNone: "Ebben az időszakban nincs alkalom.", evToday: "Ma", evCal: "📅 Naptáramba", evDir: "📇 Címlista", evBy: "Szervező: ", evServes: "Szolgál: ", evLink: "🔗 Részletek", evDay: "Alkalom ezen a napon", evPlaceLater: "helyszín később", evSrcF: "RMBGYSZ eseménynaptár", evSrcG: "gyülekezeti beküldés",
+      evF: { konferencia: "Konferencia", noi: "Női alkalom", ifjusagi: "Ifjúsági, gyermek", tabor: "Tábor", lelkipasztori: "Lelkipásztori", valaszto: "Választó, kongresszus", unnep: "Hálaadó, ünnepély, koncert", evangelizacio: "Evangelizáció", bemerites: "Bemerítés", egyeb: "Egyéb" },
       parent: function (x) { return x + " körzetéhez tartozik"; }, other: "🌐 English", otherLabel: "Switch to English" },
-    en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabHome: "Compass", hPre: "TRANSYLVANIAN", hT1: "BAPTIST", hT2: "COMPASS", hIgek: "Scripture", hUt: "Directions", hKozv: "Live streams", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
+    en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabHome: "Compass", hPre: "TRANSYLVANIAN", hT1: "BAPTIST", hT2: "COMPASS", hIgek: "Scripture", hUt: "Directions", hKozv: "Live streams", hAlk: "Events", tabAlk: "Events", evPast: "Show past events", evSubmit: "+ Submit an event", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
       prevMonth: "Previous month", nextMonth: "Next month", week: "", morning: "Morning reading", evening: "Evening reading",
       prayer: "Prayer meeting", prayerWeek: "Prayer meeting – topic of the week", study: "Bible study", golden: "Memory verse: ",
       noToday: function (d) { return "There is no reading for today (" + d + ") in Vezérfonal 2027; the nearest day is shown."; },
       search: "Search: church, town, pastor…", district: "District", allSec: "All districts and lists",
       items: " entries", none: "No results.", hits: " results", back: "‹ Back to lists", map: "📍 Map", town: "📍 Village", yt: "▶ YouTube", sermons: "▶ Sermons", roma: "Roma",
+      evAll: "All events", evKorAll: "All mission districts", evNone: "No events in this period.", evToday: "Today", evCal: "📅 Add to calendar", evDir: "📇 Directory", evBy: "Organiser: ", evServes: "Speaker: ", evLink: "🔗 Details", evDay: "Event on this day", evPlaceLater: "venue to be announced", evSrcF: "RMBGYSZ calendar", evSrcG: "submitted by a church",
+      evF: { konferencia: "Conference", noi: "Women", ifjusagi: "Youth & children", tabor: "Camp", lelkipasztori: "Pastors", valaszto: "Elections, congress", unnep: "Thanksgiving, celebration, concert", evangelizacio: "Evangelism", bemerites: "Baptism", egyeb: "Other" },
       parent: function (x) { return "Belongs to the district of " + x; }, other: "🌐 Magyar", otherLabel: "Váltás magyarra" }
   };
   function L(k) { return UI[LANG][k]; }
@@ -78,6 +82,7 @@
       if (k === todayIso) cls.push("today");
       if (k === selected) cls.push("sel");
       if (e && (e.unnep || e.kulon_imaora)) cls.push("special");
+      if (eventsOn(k).length) cls.push("ev");
       html += '<button data-d="' + k + '" class="' + cls.join(" ") + '"' + (e ? "" : " disabled") +
         ' aria-label="' + huDate(k) + '">' + d.getDate() + "</button>";
     }
@@ -112,8 +117,15 @@
         (b.aranymondas ? '<div class="golden"><span class="label">' + L("golden") + "</span><b>" + esc(RF(b.aranymondas)) + "</b></div>" : "") +
         "</div>";
     }
+    var evs = eventsOn(selected);
+    if (evs.length) h += '<div class="block evday"><div class="label">' + L("evDay") + "</div>" + evs.map(function (x) {
+      return '<button class="evlink" data-ev="' + esc(x.id) + '">📅 <b>' + esc(evTitle(x)) + "</b>" + (x.ido ? " · " + esc(x.ido) : "") + (x.hely ? " · " + esc(x.hely) : "") + "</button>";
+    }).join("") + "</div>";
     $("day").innerHTML = h;
   }
+  $("day").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-ev]"); if (b) openEvent(b.getAttribute("data-ev"));
+  });
 
   function select(k, scroll) {
     if (!IGEK[k]) return;
@@ -355,6 +367,228 @@
     if (t) { sel.value = t.getAttribute("data-si"); renderDir(); window.scrollTo(0, 0); }
   });
 
+
+  /* ---------------- Alkalmak (eseménynaptár) ---------------- */
+  var ESD = window.IRANYTU_ESEMENYEK || { rovid: {}, lista: [] };
+  var BEK = window.IRANYTU_BEKULDES || {};
+  var EVENTS = [];
+  var KOR = { NMK: "Nagyváradi Missziókerület", SZIMK: "Szilágysági Missziókerület", SZEMK: "Székelyföldi Missziókerület", KMK: "Kolozsvári Missziókerület" };
+  var KOR_EN = { NMK: "Oradea Mission District", SZIMK: "Sălaj Mission District", SZEMK: "Szeklerland Mission District", KMK: "Cluj Mission District" };
+  function evTitle(x) { return LANG === "en" && x.cim_en ? x.cim_en : x.cim; }
+  function evKor(x) {
+    if (x.korzet) return x.korzet;
+    var m = (x.szervezo + " " + x.cim).match(/\b(NMK|SZIMK|SZEMK|KMK)\b/); if (m) return m[1];
+    if (/CsJOK|Szilágy|Hadad|Bagos|Perecsen|Nagyfalu|SziBB/.test(x.hely || "")) return "SZIMK";
+    if (/Nagyvárad|Paptamási|Sólyomkő/.test(x.hely || "")) return "NMK";
+    if (/Hargita/.test(x.hely || "")) return "SZEMK";
+    if (/Kolozsvár|Magyarlóna/.test(x.hely || "")) return "KMK";
+    return "";
+  }
+  function eventsOn(k) { return EVENTS.filter(function (x) { return x.tol <= k && k <= (x.ig || x.tol); }); }
+  function evById(id) { for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i]; return null; }
+  function rebuildEvents(extra) {
+    EVENTS = ESD.lista.concat(extra || []).filter(function (x) { return /^\d{4}-\d\d-\d\d$/.test(x.tol); });
+    EVENTS.sort(function (a, b) { return a.tol < b.tol ? -1 : a.tol > b.tol ? 1 : (a.ido || "") < (b.ido || "") ? -1 : 1; });
+  }
+  rebuildEvents();
+
+  // Gyülekezetek által beküldött, jóváhagyott alkalmak (közzétett Google Táblázat, CSV)
+  function parseCsv(t) {
+    var rows = [], row = [], f = "", q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function isoOf(v) {
+    var n = (v || "").match(/\d+/g); if (!n || n.length < 3) return "";
+    var y, m, d;
+    if (n[0].length === 4) { y = n[0]; m = n[1]; d = n[2]; } else if (n[2].length === 4) { y = n[2]; d = n[0]; m = n[1]; } else return "";
+    return y + "-" + String(+m).padStart(2, "0") + "-" + String(+d).padStart(2, "0");
+  }
+  var FAJTA_KEY = { konferencia: "konferencia", "női": "noi", "noi": "noi", "ifjúsági": "ifjusagi", gyermek: "ifjusagi", "tábor": "tabor", "lelkipásztori": "lelkipasztori", "evangelizáció": "evangelizacio", "hitmélyítő": "evangelizacio", "bemerítés": "bemerites", "hálaadó": "unnep", "ünnep": "unnep", koncert: "unnep" };
+  function fajtaOf(v) { v = (v || "").toLowerCase(); for (var k in FAJTA_KEY) if (v.indexOf(k) !== -1) return FAJTA_KEY[k]; return "egyeb"; }
+  function fromCsv(text) {
+    var rows = parseCsv(text); if (rows.length < 2) return [];
+    var h = rows[0].map(function (x) { return norm(x.trim()); });
+    function col(re) { for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; }
+    var C = { tol: col(/^kezd|^mettol|^datum/), ig: col(/^utolso|^meddig|^veg/), ido: col(/^idopont|^ora/), cim: col(/^alkalom|^cim|^esemeny/), fajta: col(/^fajta|^tipus/),
+      sz: col(/^gyulekezet/), sz2: col(/^szervezo/), hely: col(/^helyszin|^hely/), szolgal: col(/^szolgal|^igehirdeto|^eloado/), leiras: col(/^leiras/), link: col(/^link|^plakat/) };
+    var out = [];
+    rows.slice(1).forEach(function (r, i) {
+      function g(k) { return C[k] >= 0 ? (r[C[k]] || "").trim() : ""; }
+      var tol = isoOf(g("tol")); if (!tol || !g("cim")) return;
+      var ig = isoOf(g("ig"));
+      var x = { id: "bek-" + i + "-" + tol, tol: tol, cim: g("cim"), szervezo: g("sz") || g("sz2"), fajta: fajtaOf(g("fajta")), forras: "bek" };
+      if (ig && ig > tol) x.ig = ig;
+      if (g("ido")) x.ido = g("ido").replace(/^(\d\d?:\d\d):\d\d$/, "$1");
+      if (g("hely")) { x.hely = g("hely"); x.terkep = { q: g("hely") }; }
+      if (g("szolgal")) x.szolgal = g("szolgal");
+      if (g("leiras")) x.leiras = g("leiras");
+      if (/^https?:\/\//.test(g("link"))) x.link = g("link");
+      if (g("sz")) { x.cimlista = g("sz").split(" / ").pop(); churchPlace(x, g("sz")); }
+      out.push(x);
+    });
+    return out;
+  }
+  // Ha a beküldő a listából választott gyülekezetet, és nem írt más helyszínt, az imaház címe és térképe kerül az alkalomhoz
+  function churchPlace(x, name) {
+    var hit = null, sp = name.split(" / "), full = norm(sp[sp.length - 1]), par = sp.length > 1 ? norm(sp[0]) : null;
+    ALL.some(function (y) {
+      var c = y.c, cn = norm(c.cim);
+      if (!par && cn === full && c.cim_cim) { hit = c.cim_cim.split(/\s(?:Tel|Mob|E-mail)/)[0]; return true; }
+      return (c.helyek || []).some(function (h) { if (norm(h.nev) === full && (!par || cn === par) && h.cim) { hit = h.cim; return true; } });
+    });
+    if (!hit) return;
+    if (!x.hely) x.hely = hit;
+    if (!x.terkep || x.hely === hit) { var g = GEO[hit]; x.terkep = g && g.c ? { c: g.c } : { q: g && g.q ? g.q : normAddr(hit) }; }
+  }
+  function loadSubmitted() {
+    if (!BEK.csv) return;
+    var cached = localStorage.getItem("ir-bek");
+    if (cached) { rebuildEvents(fromCsv(cached)); }
+    if (!navigator.onLine) return;
+    fetch(BEK.csv + (BEK.csv.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now()).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+      if (!/^\s*[^\n]*,/.test(t) || /<html/i.test(t.slice(0, 200))) return;
+      localStorage.setItem("ir-bek", t); rebuildEvents(fromCsv(t));
+      renderEvents(); renderCalendar(); renderDay();
+    }).catch(function () { /* offline vagy nem elérhető: marad a tárolt példány */ });
+  }
+
+  var evView = fromIso(todayIso < "2027-01-01" ? "2027-01-01" : todayIso); evView.setDate(1);
+  var evSel = null;
+  function fillEvSel() {
+    var f = $("evFajta"), k = $("evKor"), fv = f.value, kv = k.value, F = L("evF");
+    var used = {}; EVENTS.forEach(function (x) { used[x.fajta] = 1; });
+    f.innerHTML = '<option value="">' + L("evAll") + "</option>" + Object.keys(F).filter(function (x) { return used[x]; }).map(function (x) { return '<option value="' + x + '">' + esc(F[x]) + "</option>"; }).join("");
+    k.innerHTML = '<option value="">' + L("evKorAll") + "</option>" + Object.keys(KOR).map(function (x) { return '<option value="' + x + '">' + esc((LANG === "en" ? KOR_EN : KOR)[x]) + " (" + x + ")</option>"; }).join("");
+    f.value = fv; k.value = kv;
+  }
+  function evFiltered() {
+    var fv = $("evFajta").value, kv = $("evKor").value;
+    return EVENTS.filter(function (x) { return (!fv || x.fajta === fv) && (!kv || evKor(x) === kv); });
+  }
+  function shortDate(k) {
+    var d = fromIso(k);
+    return LANG === "en" ? MONTHS_EN[d.getMonth()].slice(0, 3) + " " + d.getDate() : HONAPOK[d.getMonth()].slice(0, 3) + ". " + d.getDate() + ".";
+  }
+  function rangeText(x) {
+    if (!x.ig) return huDate(x.tol);
+    var a = fromIso(x.tol), b = fromIso(x.ig);
+    if (LANG === "en") return MONTHS_EN[a.getMonth()] + " " + a.getDate() + " – " + (a.getMonth() !== b.getMonth() ? MONTHS_EN[b.getMonth()] + " " : "") + b.getDate() + ", " + b.getFullYear();
+    return a.getFullYear() + ". " + HONAPOK[a.getMonth()] + " " + a.getDate() + "–" + (a.getMonth() !== b.getMonth() ? HONAPOK[b.getMonth()] + " " : "") + b.getDate() + ".";
+  }
+  function abbrHtml(t) {
+    return esc(t).replace(/\b(RMBGYSZ|UBR|EBF|MABAVISZ|EMABISZ|EBAVISZ|LMK|NMK|SZEMK|SZIMK|KMK|TELEK|SziBB|CsJOK)\b/g, function (m) {
+      return ESD.rovid[m] ? '<abbr title="' + esc(ESD.rovid[m]) + '">' + m + "</abbr>" : m;
+    });
+  }
+  function evMapLink(x) {
+    if (!x.terkep) return "";
+    var q = x.terkep.c ? x.terkep.c[0] + "," + x.terkep.c[1] : x.terkep.q;
+    return '<a class="maps sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '">' + L("map") + "</a>";
+  }
+  function evCard(x) {
+    var d = fromIso(x.tol), past = (x.ig || x.tol) < todayIso, now = x.tol <= todayIso && todayIso <= (x.ig || x.tol);
+    var h = '<div class="evcard card' + (past ? " past" : "") + (now ? " now" : "") + (evSel && x.tol <= evSel && evSel <= (x.ig || x.tol) ? " hit" : "") + '" id="ev-' + esc(x.id) + '">';
+    h += '<div class="evdate"><b>' + d.getDate() + "</b><span>" + (LANG === "en" ? MONTHS_EN[d.getMonth()].slice(0, 3) : HONAPOK[d.getMonth()].slice(0, 3)) + "</span>" + (x.ig ? '<i>–' + shortDate(x.ig) + "</i>" : "") + "</div>";
+    h += '<div class="evbody"><h4>' + abbrHtml(evTitle(x)) + (now ? ' <span class="nowb">' + L("evToday") + "</span>" : "") + "</h4>";
+    h += '<div class="evmeta">' + esc(rangeText(x)) + (x.ido ? " · " + esc(x.ido) : "") + "</div>";
+    h += '<div class="evmeta">📍 ' + (x.hely ? abbrHtml(x.hely) : '<i>' + L("evPlaceLater") + "</i>") + "</div>";
+    if (x.szolgal) h += '<div class="evmeta">' + L("evServes") + esc(x.szolgal) + "</div>";
+    if (x.szervezo && x.szervezo !== "RMBGYSZ") h += '<div class="evmeta">' + L("evBy") + abbrHtml(x.szervezo) + (ESD.rovid[x.szervezo] ? " – " + esc(ESD.rovid[x.szervezo]) : "") + "</div>";
+    if (x.leiras) h += '<p class="evdesc">' + esc(x.leiras) + "</p>";
+    h += '<div class="evbtns"><span class="evtag">' + esc(L("evF")[x.fajta] || "") + "</span>" + evMapLink(x) +
+      (x.cimlista ? '<button class="evbtn" data-dir="' + esc(x.cimlista) + '">' + L("evDir") + "</button>" : "") +
+      (x.link ? '<a class="evbtn" target="_blank" rel="noopener" href="' + esc(x.link) + '">' + L("evLink") + "</a>" : "") +
+      (past ? "" : '<button class="evbtn" data-ics="' + esc(x.id) + '">' + L("evCal") + "</button>") + "</div>";
+    h += '<div class="evsrc">' + (x.forras === "bek" ? L("evSrcG") : L("evSrcF")) + "</div>";
+    return h + "</div></div>";
+  }
+  function renderEvCal() {
+    var y = evView.getFullYear(), m = evView.getMonth(), list = evFiltered();
+    $("evMonth").textContent = LANG === "en" ? MONTHS_EN[m] + " " + y : y + ". " + HONAPOK[m];
+    var html = (LANG === "en" ? DOW_EN : DOW).map(function (n, i) { return '<div class="dow' + (i === 6 ? " sun" : "") + '">' + n + "</div>"; }).join("");
+    var start = new Date(y, m, 1), offset = (start.getDay() + 6) % 7; start.setDate(1 - offset);
+    var cells = Math.ceil((offset + new Date(y, m + 1, 0).getDate()) / 7) * 7;
+    for (var i = 0; i < cells; i++) {
+      var d = new Date(start); d.setDate(start.getDate() + i);
+      var k = iso(d), n = list.filter(function (x) { return x.tol <= k && k <= (x.ig || x.tol); }).length, cls = [];
+      if (d.getMonth() !== m) cls.push("out");
+      if (d.getDay() === 0) cls.push("sun");
+      if (k === todayIso) cls.push("today");
+      if (k === evSel) cls.push("sel");
+      if (n) cls.push("ev");
+      html += '<button data-d="' + k + '" class="' + cls.join(" ") + '"' + (n ? "" : " disabled") + ' aria-label="' + huDate(k) + '">' + d.getDate() + "</button>";
+    }
+    $("evGrid").innerHTML = html;
+  }
+  function renderEvents() {
+    fillEvSel(); renderEvCal();
+    var past = $("evPast").checked, list = evFiltered().filter(function (x) { return past || (x.ig || x.tol) >= todayIso; });
+    if (!list.length) { $("evList").innerHTML = '<div class="empty card">' + L("evNone") + "</div>"; return; }
+    var h = "", lastM = null;
+    list.forEach(function (x) {
+      var mk = x.tol.slice(0, 7);
+      if (mk !== lastM) { var d = fromIso(x.tol); h += '<h3 class="group-title">' + (LANG === "en" ? MONTHS_EN[d.getMonth()] + " " + d.getFullYear() : d.getFullYear() + ". " + HONAPOK[d.getMonth()]) + "</h3>"; lastM = mk; }
+      h += evCard(x);
+    });
+    $("evList").innerHTML = h;
+  }
+  function openEvent(id) {
+    var x = evById(id); if (!x) return;
+    if ((x.ig || x.tol) < todayIso) $("evPast").checked = true;
+    $("evFajta").value = ""; $("evKor").value = "";
+    evSel = x.tol; evView = fromIso(x.tol); evView.setDate(1);
+    showTab("alkalmak"); renderEvents();
+    var el = $("ev-" + id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function icsFor(x) {
+    function dt(k) { return k.replace(/-/g, ""); }
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Baptista Iranytu//HU", "BEGIN:VEVENT", "UID:" + x.id + "@iranytu", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "")];
+    var t = (x.ido || "").match(/^(\d\d?):(\d\d)/);
+    if (t && !x.ig) {
+      var hh = String(+t[1]).padStart(2, "0"), end = String(Math.min(23, +t[1] + 2)).padStart(2, "0");
+      lines.push("DTSTART:" + dt(x.tol) + "T" + hh + t[2] + "00", "DTEND:" + dt(x.tol) + "T" + end + t[2] + "00");
+    } else lines.push("DTSTART;VALUE=DATE:" + dt(x.tol), "DTEND;VALUE=DATE:" + dt(addDays(x.ig || x.tol, 1)));
+    function e(s) { return String(s).replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n"); }
+    lines.push("SUMMARY:" + e(x.cim));
+    if (x.hely) lines.push("LOCATION:" + e(x.hely));
+    var desc = [x.szolgal ? "Szolgál: " + x.szolgal : "", x.szervezo ? "Szervező: " + (ESD.rovid[x.szervezo] || x.szervezo) : "", x.leiras || "", x.link || "", "Baptista Iránytű – " + location.href.split("#")[0]].filter(Boolean).join("\n");
+    lines.push("DESCRIPTION:" + e(desc), "END:VEVENT", "END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+  $("evGrid").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-d]"); if (!b || b.disabled) return;
+    var k = b.getAttribute("data-d"); evSel = evSel === k ? null : k;
+    var x = evFiltered().filter(function (e) { return e.tol <= k && k <= (e.ig || e.tol); })[0];
+    if (x && (x.ig || x.tol) < todayIso) $("evPast").checked = true;
+    renderEvents();
+    if (x && evSel) { var el = $("ev-" + x.id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  });
+  $("evPrev").onclick = function () { evView.setMonth(evView.getMonth() - 1); renderEvCal(); };
+  $("evNext").onclick = function () { evView.setMonth(evView.getMonth() + 1); renderEvCal(); };
+  $("evFajta").onchange = $("evKor").onchange = $("evPast").onchange = function () { evSel = null; renderEvents(); };
+  $("evList").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-ics]");
+    if (b) {
+      var x = evById(b.getAttribute("data-ics"));
+      var blob = new Blob([icsFor(x)], { type: "text/calendar;charset=utf-8" }), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = x.id + ".ics"; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      return;
+    }
+    var d = ev.target.closest("[data-dir]");
+    if (d) { $("q").value = d.getAttribute("data-dir"); sel.value = ""; showTab("cimlista"); renderDir(); }
+  });
+  if (BEK.urlap) { $("evSubmit").hidden = false; $("evSubmit").onclick = function () { window.open(BEK.urlap, "_blank", "noopener"); }; }
+
   /* ---------------- Fülek ---------------- */
   var curTab = null;
   function showTab(name, fromHistory) {
@@ -368,6 +602,7 @@
     $("view-igek").hidden = name !== "igek";
     $("view-cimlista").hidden = name !== "cimlista";
     $("view-kozvetites").hidden = name !== "kozvetites";
+    $("view-alkalmak").hidden = name !== "alkalmak";
     if (name === "kozvetites" && !$("ktFrame").src) $("ktFrame").src = "kozvetitesek.html#regio=erdely";
     window.scrollTo(0, 0);
   }
@@ -407,13 +642,15 @@
   $("lang").onclick = function () {
     LANG = LANG === "en" ? "hu" : "en";
     localStorage.setItem("vf-lang", LANG);
-    applyLang(); renderCalendar(); renderDay(); renderDir();
+    applyLang(); renderCalendar(); renderDay(); renderDir(); renderEvents();
   };
 
   applyLang();
   renderCalendar();
   renderDay();
   renderDir();
+  renderEvents();
+  loadSubmitted();
   /* ---------------- Látogatásszámláló (GoatCounter: sütit, személyes adatot nem tárol) ---------------- */
   var GC_CODE = "vefraim";
   var SITE = (location.pathname.split("/").filter(Boolean)[0] || "iranytu").toLowerCase();
@@ -433,7 +670,7 @@
   document.querySelectorAll("[data-go], .tabbar button").forEach(function (b) {
     b.addEventListener("click", function () {
       var t = b.dataset.go || b.dataset.tab;
-      if (t && t !== "home" && !gcSeen[t]) { gcSeen[t] = 1; gc("ful-" + t, "Iránytű – " + ({ igek: "Igék", cimlista: "Útvonalak / címlista", kozvetites: "Közvetítések" }[t] || t)); }
+      if (t && t !== "home" && !gcSeen[t]) { gcSeen[t] = 1; gc("ful-" + t, "Iránytű – " + ({ igek: "Igék", cimlista: "Útvonalak / címlista", kozvetites: "Közvetítések", alkalmak: "Alkalmak" }[t] || t)); }
     });
   });
 
