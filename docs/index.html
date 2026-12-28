@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Baptista Iránytű – Erdély</title>
-<meta name="description" content="Erdélyi magyar baptista iránytű: Vezérfonal 2027 bibliaolvasó naptár, gyülekezeti címlista térképpel, YouTube-közvetítések, szövetségi és gyülekezeti alkalmak">
+<meta name="description" content="Erdélyi magyar baptista iránytű: Vezérfonal 2027 bibliaolvasó naptár, gyülekezeti címlista térképpel, YouTube-közvetítések, szövetségi és gyülekezeti események">
 <meta name="theme-color" content="#7a4b2a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -39,13 +39,13 @@
         <button class="hot n" data-go="igek" aria-label="Igék"></button>
         <button class="hot w" data-go="cimlista" aria-label="Útvonalak"></button>
         <button class="hot e" data-go="kozvetites" aria-label="Közvetítések"></button>
-        <button class="hot s" data-go="alkalmak" aria-label="Alkalmak"></button>
+        <button class="hot s" data-go="alkalmak" aria-label="Események"></button>
       </div>
       <div class="h-btns">
         <button data-go="igek"><span class="i">📖</span><span data-i="hIgek">Igék</span></button>
         <button data-go="cimlista"><span class="i">📍</span><span data-i="hUt">Útvonalak</span></button>
         <button data-go="kozvetites"><span class="i">▶️</span><span data-i="hKozv">Közvetítések</span></button>
-        <button data-go="alkalmak"><span class="i">📅</span><span data-i="hAlk">Alkalmak</span></button>
+        <button data-go="alkalmak"><span class="i">📅</span><span data-i="hAlk">Események</span></button>
       </div>
     </div>
   </section>
@@ -70,7 +70,7 @@
     </div>
   </section>
 
-  <!-- ALKALMAK -->
+  <!-- ESEMÉNYEK (különleges alkalmak) -->
   <section id="view-alkalmak" class="view" hidden>
     <div class="layout">
       <div class="calendar card">
@@ -84,8 +84,9 @@
           <select id="evFajta" aria-label="Fajta"></select>
           <select id="evKor" aria-label="Missziókerület"></select>
         </div>
-        <label class="ev-past"><input type="checkbox" id="evPast"> <span data-i="evPast">Elmúlt alkalmak is</span></label>
-        <button id="evSubmit" class="ev-submit" hidden data-i="evSubmit">+ Alkalom beküldése</button>
+        <label class="ev-past"><input type="checkbox" id="evPast"> <span data-i="evPast">Elmúlt események is</span></label>
+        <button id="evSubmit" class="ev-submit" hidden data-i="evSubmit">+ Esemény beküldése</button>
+        <div id="evHint" class="ev-hint" hidden data-i="evHint">Csak különleges alkalmat küldj be, rendszeres istentiszteletet ne.</div>
       </div>
       <div id="evList" aria-live="polite"></div>
     </div>
@@ -109,7 +110,7 @@
 <nav class="tabbar">
   <button data-tab="home"><span class="ico">🧭</span><span data-i="tabHome">Iránytű</span></button>
   <button data-tab="igek"><span class="ico">📖</span><span data-i="tabIgek">Igék</span></button>
-  <button data-tab="alkalmak"><span class="ico">📅</span><span data-i="tabAlk">Alkalmak</span></button>
+  <button data-tab="alkalmak"><span class="ico">📅</span><span data-i="tabAlk">Események</span></button>
   <button data-tab="cimlista"><span class="ico">📇</span><span data-i="tabCim">Címlista</span></button>
   <button data-tab="kozvetites"><span class="ico">▶️</span><span data-i="tabKozv">Közvetítések</span></button>
 </nav>

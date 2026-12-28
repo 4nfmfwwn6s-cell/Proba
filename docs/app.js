@@ -10,16 +10,16 @@
   var EN = window.VEZERFONAL_EN || { t: {}, r: {}, s: {} };
   var LANG = localStorage.getItem("vf-lang") || ((navigator.language || "hu").slice(0, 2) === "hu" ? "hu" : "en");
   var UI = {
-    hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabHome: "Iránytű", hPre: "ERDÉLYI", hT1: "BAPTISTA", hT2: "IRÁNYTŰ", hIgek: "Igék", hUt: "Útvonalak", hKozv: "Közvetítések", hAlk: "Alkalmak", tabAlk: "Alkalmak", evPast: "Elmúlt alkalmak is", evSubmit: "+ Alkalom beküldése", tabIgek: "Vezérfonal", tabCim: "Címlista", tabKozv: "Közvetítések",
+    hu: { prevDay: "‹ Előző nap", today: "Ma", nextDay: "Következő ›", tabHome: "Iránytű", hPre: "ERDÉLYI", hT1: "BAPTISTA", hT2: "IRÁNYTŰ", hIgek: "Igék", hUt: "Útvonalak", hKozv: "Közvetítések", hAlk: "Események", tabAlk: "Események", evPast: "Elmúlt események is", evSubmit: "+ Esemény beküldése", evIntroT: "Különleges alkalmak", evIntro: "Evangelizációk, konferenciák, táborok, bemerítések, hálaadó ünnepek. A rendszeres vasárnapi és hétközi alkalmak a Címlistában találhatók.", evHint: "Csak különleges alkalmat küldj be, rendszeres istentiszteletet ne.", tabIgek: "Vezérfonal", tabCim: "Címlista", tabKozv: "Közvetítések",
       prevMonth: "Előző hónap", nextMonth: "Következő hónap", week: ". hét", morning: "Reggeli ige", evening: "Esti ige",
       prayer: "Imaóra", prayerWeek: "Imaóra – a hét imaórája", study: "Bibliaóra", golden: "Aranymondás: ",
       noToday: function (d) { return "A mai naphoz (" + d + ") nincs ige a Vezérfonal 2027-ben; a legközelebbi nap látható."; },
       search: "Keresés: gyülekezet, település, lelkipásztor…", district: "Körzet", allSec: "Minden körzet és lista",
       items: " tétel", none: "Nincs találat.", hits: " találat", back: "‹ Vissza a listákhoz", map: "📍 Térkép", town: "📍 Település", yt: "▶ YouTube", sermons: "▶ Igehirdetései", roma: "roma",
-      evAll: "Minden alkalom", evKorAll: "Minden missziókerület", evNone: "Ebben az időszakban nincs alkalom.", evToday: "Ma", evCal: "📅 Naptáramba", evDir: "📇 Címlista", evBy: "Szervező: ", evChurch: "Gyülekezet: ", evServes: "Szolgál: ", evLink: "🔗 Részletek", evDay: "Alkalom ezen a napon", evPlaceLater: "helyszín később", evSrcF: "RMBGYSZ eseménynaptár", evSrcG: "gyülekezeti beküldés",
+      evAll: "Minden esemény", evKorAll: "Minden missziókerület", evNone: "Ebben az időszakban nincs esemény.", evToday: "Ma", evCal: "📅 Naptáramba", evDir: "📇 Címlista", evBy: "Szervező: ", evChurch: "Gyülekezet: ", evServes: "Szolgál: ", evLink: "🔗 Részletek", evDay: "Esemény ezen a napon", evPlaceLater: "helyszín később", evSrcF: "RMBGYSZ eseménynaptár", evSrcG: "gyülekezeti beküldés",
       evF: { konferencia: "Konferencia", noi: "Női alkalom", ifjusagi: "Ifjúsági, gyermek", tabor: "Tábor", lelkipasztori: "Lelkipásztori", valaszto: "Választó, kongresszus", unnep: "Hálaadó, ünnepély, koncert", evangelizacio: "Evangelizáció", bemerites: "Bemerítés", egyeb: "Egyéb" },
       parent: function (x) { return x + " körzetéhez tartozik"; }, other: "🌐 English", otherLabel: "Switch to English" },
-    en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabHome: "Compass", hPre: "TRANSYLVANIAN", hT1: "BAPTIST", hT2: "COMPASS", hIgek: "Scripture", hUt: "Directions", hKozv: "Live streams", hAlk: "Events", tabAlk: "Events", evPast: "Show past events", evSubmit: "+ Submit an event", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
+    en: { prevDay: "‹ Previous day", today: "Today", nextDay: "Next ›", tabHome: "Compass", hPre: "TRANSYLVANIAN", hT1: "BAPTIST", hT2: "COMPASS", hIgek: "Scripture", hUt: "Directions", hKozv: "Live streams", hAlk: "Events", tabAlk: "Events", evPast: "Show past events", evSubmit: "+ Submit an event", evIntroT: "Special events", evIntro: "Evangelistic meetings, conferences, camps, baptisms, thanksgiving celebrations. Regular Sunday and weekday services are listed in the Directory.", evHint: "Please submit only special events, not regular services.", tabIgek: "Readings", tabCim: "Directory", tabKozv: "Live streams",
       prevMonth: "Previous month", nextMonth: "Next month", week: "", morning: "Morning reading", evening: "Evening reading",
       prayer: "Prayer meeting", prayerWeek: "Prayer meeting – topic of the week", study: "Bible study", golden: "Memory verse: ",
       noToday: function (d) { return "There is no reading for today (" + d + ") in Vezérfonal 2027; the nearest day is shown."; },
@@ -534,8 +534,9 @@
   function renderEvents() {
     fillEvSel(); renderEvCal();
     var past = $("evPast").checked, list = evFiltered().filter(function (x) { return past || (x.ig || x.tol) >= todayIso; });
-    if (!list.length) { $("evList").innerHTML = '<div class="empty card">' + L("evNone") + "</div>"; return; }
-    var h = "", lastM = null;
+    var intro = '<div class="evintro card"><b>' + L("evIntroT") + "</b> – " + esc(L("evIntro")) + "</div>";
+    if (!list.length) { $("evList").innerHTML = intro + '<div class="empty card">' + L("evNone") + "</div>"; return; }
+    var h = intro, lastM = null;
     list.forEach(function (x) {
       var mk = x.tol.slice(0, 7);
       if (mk !== lastM) { var d = fromIso(x.tol); h += '<h3 class="group-title">' + (LANG === "en" ? MONTHS_EN[d.getMonth()] + " " + d.getFullYear() : d.getFullYear() + ". " + HONAPOK[d.getMonth()]) + "</h3>"; lastM = mk; }
@@ -589,7 +590,7 @@
     var d = ev.target.closest("[data-dir]");
     if (d) { $("q").value = d.getAttribute("data-dir"); sel.value = ""; showTab("cimlista"); renderDir(); }
   });
-  if (BEK.urlap) { $("evSubmit").hidden = false; $("evSubmit").onclick = function () { window.open(BEK.urlap, "_blank", "noopener"); }; }
+  if (BEK.urlap) { $("evSubmit").hidden = false; $("evHint").hidden = false; $("evSubmit").onclick = function () { window.open(BEK.urlap, "_blank", "noopener"); }; }
 
   /* ---------------- Fülek ---------------- */
   var curTab = null;
@@ -672,7 +673,7 @@
   document.querySelectorAll("[data-go], .tabbar button").forEach(function (b) {
     b.addEventListener("click", function () {
       var t = b.dataset.go || b.dataset.tab;
-      if (t && t !== "home" && !gcSeen[t]) { gcSeen[t] = 1; gc("ful-" + t, "Iránytű – " + ({ igek: "Igék", cimlista: "Útvonalak / címlista", kozvetites: "Közvetítések", alkalmak: "Alkalmak" }[t] || t)); }
+      if (t && t !== "home" && !gcSeen[t]) { gcSeen[t] = 1; gc("ful-" + t, "Iránytű – " + ({ igek: "Igék", cimlista: "Útvonalak / címlista", kozvetites: "Közvetítések", alkalmak: "Események" }[t] || t)); }
     });
   });
 
