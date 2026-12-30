@@ -5,8 +5,8 @@
   "use strict";
   var DATA = null, loading = null, LIST = null, el = null, lang = "hu";
   var TX = {
-    hu: { load: "Az ének betöltése…", fail: "Az énekek még nincsenek a telefonon. Kapcsolódj egyszer az internethez, utána offline is elérhetők.", close: "Bezárás", play: "▶ Kíséret", canon: "▶ Kánon", pause: "❚❚ Szünet", loading: "Betöltés…", err: "A kíséret nem játszható le", song: "Ének", kanon: "Kánon", slow: "Lassabban", fast: "Gyorsabban", nf: "Ez az ének nem található:", ph: "Szám, cím vagy szövegrészlet…", list: "‹ Vissza a listához", prev: "‹ Előző", next: "Következő ›", none: "Nincs találat. Próbáld a cím elejét vagy egy szövegrészt.", hits: " találat", book: "Énekek (dallammal)", inText: "szövegben" },
-    en: { load: "Loading the hymn…", fail: "The hymns are not on this device yet. Connect to the internet once; after that they work offline.", close: "Close", play: "▶ Accompaniment", canon: "▶ Canon", pause: "❚❚ Pause", loading: "Loading…", err: "Cannot play the accompaniment", song: "Hymn", kanon: "Canon", slow: "Slower", fast: "Faster", nf: "Hymn not found:", ph: "Number, title or words…", list: "‹ Back to the list", prev: "‹ Previous", next: "Next ›", none: "No results.", hits: " results", book: "Hymns (with melody)", inText: "in text" }
+    hu: { link: "🔗 Link másolása", linkok: "✓ Kimásolva", load: "Az ének betöltése…", fail: "Az énekek még nincsenek a telefonon. Kapcsolódj egyszer az internethez, utána offline is elérhetők.", close: "Bezárás", play: "▶ Kíséret", canon: "▶ Kánon", pause: "❚❚ Szünet", loading: "Betöltés…", err: "A kíséret nem játszható le", song: "Ének", kanon: "Kánon", slow: "Lassabban", fast: "Gyorsabban", nf: "Ez az ének nem található:", ph: "Szám, cím vagy szövegrészlet…", list: "‹ Vissza a listához", prev: "‹ Előző", next: "Következő ›", none: "Nincs találat. Próbáld a cím elejét vagy egy szövegrészt.", hits: " találat", book: "Énekek (dallammal)", inText: "szövegben" },
+    en: { link: "🔗 Copy link", linkok: "✓ Copied", load: "Loading the hymn…", fail: "The hymns are not on this device yet. Connect to the internet once; after that they work offline.", close: "Close", play: "▶ Accompaniment", canon: "▶ Canon", pause: "❚❚ Pause", loading: "Loading…", err: "Cannot play the accompaniment", song: "Hymn", kanon: "Canon", slow: "Slower", fast: "Faster", nf: "Hymn not found:", ph: "Number, title or words…", list: "‹ Back to the list", prev: "‹ Previous", next: "Next ›", none: "No results.", hits: " results", book: "Hymns (with melody)", inText: "in text" }
   };
   function t(k) { return TX[lang][k]; }
   function $(id) { return document.getElementById(id); }
@@ -55,6 +55,7 @@
       if (e.target === el || e.target.id === "eneClose") return close();
       if (e.target.id === "eneBack") { if ($("eneSearch").hidden && fromList) browse(lang, true); else close(); return; }
       var s = e.target.closest("[data-song]"); if (s) { open(s.getAttribute("data-song"), lang, true); return; }
+      var lk = e.target.closest("[data-link]"); if (lk) { copyLink(lk); return; }
       if (e.target.closest("[data-list]")) browse(lang, true);
     });
     var tmr = null;
@@ -65,6 +66,13 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !el.hidden) close(); });
     window.addEventListener("popstate", function () { if (!el.hidden) hide(); });
     return el;
+  }
+  /* az ének saját linkje (…/iranytu/?enek=746) a vágólapra */
+  function copyLink(b) {
+    var u = location.origin + location.pathname.replace(/index\.html$/, "") + "?enek=" + b.getAttribute("data-link");
+    function ok() { b.textContent = t("linkok"); setTimeout(function () { b.textContent = t("link"); }, 2000); }
+    function ask() { window.prompt(t("link"), u); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, ask); else ask();
   }
   function hide() { mStop(true); el.hidden = true; document.body.classList.remove("bib-open"); }
   function close() { if (el && !el.hidden) { if (history.state && history.state.ene) history.back(); else hide(); } }
@@ -137,6 +145,7 @@
       index(); var i = NUMS.indexOf(n), pv = NUMS[i - 1], nx = NUMS[i + 1];
       foot((pv ? '<button class="bib-btn" data-song="' + pv + '">' + t("prev") + "</button>" : "<span></span>") +
         (fromList ? '<button class="bib-btn" data-list="1">' + t("list") + "</button>" : "") +
+        '<button class="bib-btn" data-link="' + esc(n) + '">' + t("link") + "</button>" +
         (nx ? '<button class="bib-btn" data-song="' + nx + '">' + t("next") + "</button>" : "<span></span>"));
       midiSong(n);
     }, function () { body.innerHTML = '<div class="bib-msg">' + t("fail") + "</div>"; });

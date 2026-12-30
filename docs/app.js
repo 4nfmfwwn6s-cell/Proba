@@ -705,4 +705,8 @@
   // Indításkor az Iránytű kezdőlap jelenik meg
   history.replaceState(null, "");
   showTab("home", true);
+
+  // Közvetlen énekhivatkozás: …/iranytu/?enek=746 rögtön az éneket nyitja meg (szöveg + kíséret)
+  var enekLink = /[?&]enek=0*(\d{1,3})(?!\d)/.exec(location.search);
+  if (enekLink && window.Enekek) Enekek.open(enekLink[1], LANG);
 })();
