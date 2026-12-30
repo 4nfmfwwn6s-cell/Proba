@@ -1,9 +1,11 @@
-/* Baptista Iránytű – Bibliaolvasó (Revideált Károli Biblia, 1908 – közkincs).
+/* Baptista Iránytű – Bibliaolvasó: magyarul a Revideált Károli Biblia (1908), angolul a King James Version (1769) – mindkettő közkincs.
    A szöveg (biblia-karoli.json) első használatkor letöltődik, a service worker
    elmenti, utána internet nélkül is olvasható. */
 (function () {
   "use strict";
-  var DATA = null, loading = null;
+  var DATA = null, STORE = {}, LOADING = {}, bsLang = null;
+  var FILE = { hu: "biblia-karoli.json", en: "bible-kjv.json" };   // angolul a King James (1769, közkincs)
+  var ALIAS_EN = { "Psalms": "Psalm", "SongofSongs": "SongofSolomon", "Song": "SongofSolomon", "Revelations": "Revelation" };
   var ALIAS = { "Bírák": "Bír", "Rút": "Ruth", "Én": "Énekek", "Énekek éneke": "Énekek", "Siral": "JSir", "JerSir": "JSir", "Csel": "ApCsel",
     "1Thess": "1Thessz", "2Thess": "2Thessz", "1Pét": "1Pt", "2Pét": "2Pt", "Fm": "Filem", "Filemon": "Filem", "Zof": "Zof", "Sof": "Zof" };
   var TX = {
@@ -14,14 +16,16 @@
   function t(k) { return TX[lang][k]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  function load() {
-    if (DATA) return Promise.resolve(DATA);
-    if (!loading) loading = fetch("biblia-karoli.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { DATA = d; return d; }, function (e) { loading = null; throw e; });
-    return loading;
+  function load(lg) {
+    var k = lg || lang;
+    if (STORE[k]) { if (k === lang) DATA = STORE[k]; return Promise.resolve(STORE[k]); }
+    if (!LOADING[k]) LOADING[k] = fetch(FILE[k]).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { STORE[k] = d; return d; }, function (e) { LOADING[k] = null; throw e; });
+    return LOADING[k].then(function (d) { if (k === lang) DATA = d; return d; });
   }
   function bookIdx(name) {
     name = name.replace(/\s+/g, "");
+    if (lang === "en") { name = ALIAS_EN[name] || name; return DATA.n.map(function (x) { return x.replace(/\s+/g, ""); }).indexOf(name); }
     name = ALIAS[name] || name;
     return DATA.n.indexOf(name);
   }
@@ -51,12 +55,14 @@
   function parse(ref) {
     var res = [], book = null;
     ref = ref.replace(/\s*[–-]\s*Károli:\s*([^;]+)/g, " (Károli: $1)")            // „Neh 4:8b – Károli: 4:14b”
-      .replace(/(\d)\s+(?=(?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+\s*\d)/g, "$1; "); // hiányzó pontosvessző két könyv között
+      .replace(/(\d)\s+(?=(?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+\s*\d)/g, function (m, d, i, s) { // hiányzó pontosvessző két könyv között
+        return /(^|;)\s*[1-5]$/.test(s.slice(0, i + 1)) ? m : d + "; ";                     // de az „1 Corinthians” sorszáma marad
+      });
     ref.split(";").forEach(function (seg) {
       seg = seg.trim(); if (!seg) return;
       var paren = null, pm = seg.match(/\(([^)]*)\)\s*$/);
       if (pm) { paren = pm[1]; seg = seg.slice(0, pm.index).trim(); }
-      var bm = seg.match(/^((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüű]*)\s*(\d.*)$/);
+      var bm = seg.match(/^((?:[1-5]\s?)?[A-ZÁÉÍÓÖŐÚÜŰ][A-Za-záéíóöőúüű]*(?:\s(?:of\s)?[A-Z][a-z]+)*)\s*(\d.*)$/);
       var nums = seg;
       if (bm) { var bi = bookIdx(bm[1]); if (bi < 0) return; book = bi; nums = bm[2]; }
       if (book === null) return;
@@ -69,7 +75,9 @@
         for (var k = parts.length - 1; k >= 0; k--) if (alt.length && parts[k].c1 === alt[0].c1) { at = k; break; }
         var hit = alt.length && parts.some(function (x) { return x.c1 === alt[0].c1; });
         if (alt.length && !hit) {                       // a zárójel egy korábbi szakaszra vonatkozik (pl. Náh … 2:2–7; 3:1–3 (Károli: 2:1–6))
-          for (var j = res.length - 1; j >= 0; j--) if (res[j].b === book && res[j].c1 === alt[0].c1) { alt[0].b = book; if (valid(book, clamp(book, alt[0]))) res[j] = alt[0]; break; }
+          var done = false;
+          for (var j = res.length - 1; j >= 0; j--) if (res[j].b === book && res[j].c1 === alt[0].c1) { alt[0].b = book; if (valid(book, clamp(book, alt[0]))) res[j] = alt[0]; done = true; break; }
+          if (!done && parts.length && valid(book, clamp(book, alt[0]))) parts.splice(parts.length - 1, 1, alt[0]);   // „Mal 3:19–21 (4:1–3)”
         } else if (alt.length && at >= 0 && valid(book, clamp(book, alt[0]))) parts.splice(at, 1, alt[0]);
       }
       parts.forEach(function (r) { r.b = book; r = clamp(book, r); if (valid(book, r)) res.push(r); });
@@ -144,7 +152,7 @@
   function chapter(b, c, hl) {
     mode = "chap";
     var body = el.querySelector("#bibBody"), nav = el.querySelector("#bibNav"), bs = el.querySelector("#bibBook"), cs = el.querySelector("#bibChap");
-    if (!bs.options.length) bs.innerHTML = DATA.f.map(function (f, i) { return '<option value="' + i + '">' + esc(f) + "</option>"; }).join("");
+    if (!bs.options.length || bsLang !== lang) bsLang = lang, bs.innerHTML = DATA.f.map(function (f, i) { return '<option value="' + i + '">' + esc(f) + "</option>"; }).join("");
     bs.value = b;
     cs.innerHTML = DATA.b[b].map(function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + ". " + (lang === "en" ? "chapter" : "rész") + "</option>"; }).join("");
     cs.value = c; nav.hidden = false;
@@ -166,7 +174,7 @@
     if (first) { var p = body.querySelector("#bv" + first); body.scrollTop = Math.max(0, p.offsetTop - body.offsetTop - 12); } else body.scrollTop = 0;
   }
   /* Könyvtől függetlenül: a Biblia elejéről, vagy a megadott könyv/fejezet */
-  function browse(lg, b, c) { lang = lg === "en" ? "en" : "hu"; lastRef = null; show("Biblia"); el.querySelector("#bibBody").innerHTML = '<div class="bib-msg">' + t("load") + "</div>"; load().then(function () { chapter(b || 0, c || 1); }, function () { el.querySelector("#bibBody").innerHTML = '<div class="bib-msg">' + t("fail") + "</div>"; }); }
+  function browse(lg, b, c) { lang = lg === "en" ? "en" : "hu"; lastRef = null; show(lang === "en" ? "Bible" : "Biblia"); el.querySelector("#bibBody").innerHTML = '<div class="bib-msg">' + t("load") + "</div>"; load().then(function () { chapter(b || 0, c || 1); }, function () { el.querySelector("#bibBody").innerHTML = '<div class="bib-msg">' + t("fail") + "</div>"; }); }
 
-  window.Biblia = { open: open, browse: browse, preload: function () { return load().catch(function () {}); }, _parse: function (r) { return load().then(function () { return parse(r).map(label); }); } };
+  window.Biblia = { open: open, browse: browse, preload: function (lg) { return load(lg === "en" ? "en" : "hu").catch(function () {}); }, _parse: function (r) { return load().then(function () { return parse(r).map(label); }); } };
 })();

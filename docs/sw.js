@@ -1,5 +1,5 @@
 // Baptista Iránytű – service worker: minden fájl a telefonon tárolódik, így internet nélkül is működik.
-const CACHE = "vezerfonal2027-ir51";
+const CACHE = "vezerfonal2027-ir52";
 const BIBLIA = "karoli-biblia-v1";
 const ENEK = "hithangjai-enekek-v1";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "en.js", "geo.js", "esemenyek.js", "biblia.js", "enekjavaslat.js", "enekek.js", "kozvetitesek.html", "kozvetites-data.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/compass.svg"];
@@ -25,7 +25,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(caches.open(ENEK).then((c) => c.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => { if (res.ok) c.put(e.request, res.clone()); return res; }))));
     return;
   }
-  if (e.request.url.indexOf("biblia-karoli.json") >= 0) {
+  if (/biblia-karoli\.json|bible-kjv\.json/.test(e.request.url)) {
     e.respondWith(caches.open(BIBLIA).then((c) => c.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => { if (res.ok) c.put(e.request, res.clone()); return res; }))));
     return;
   }
